@@ -40,11 +40,111 @@ export const INITIAL_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 20
 
 export const INITIAL_LINK_ITEMS: LinkItem[] = [
   {
-    "id": "link-mstation-20261127",
-    "title": "＝LOVE、11月27日放送『Mステ』に出演！AKB48とのスペシャルコラボも",
+    "id": "link-flash-20261201",
+    "title": "瀧脇笙古、12月1日発売の光文社『FLASH』に登場！",
+    "sourceName": "光文社 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12510",
+    "publishedDate": "2026-12-01",
+    "year": 2026,
+    "category": "ニュース",
+    "tags": [
+      "瀧脇笙古",
+      "＝LOVE",
+      "FLASH",
+      "光文社",
+      "相川七瀬",
+      "対談",
+      "ニュース"
+    ],
+    "description": "2026年12月1日（火）発売の光文社『FLASH』（2026年12月15・22・29日号／創刊40周年増ページ合併号）に瀧脇笙古さんが登場。誌面には歌手・相川七瀬さんとの対談企画「BIG BANG対談［前編］」が掲載されています。",
+    "contentType": "magazine",
+    "thumbnailURL": "/images/logo.png",
+    "verified": true,
+    "lastCheckedAt": "2026-12-02T12:45:00.000Z",
+    "isFeatured": true,
+    "isHighlight": true
+  },
+  {
+    "id": "link-cdtv-christmas-20261130",
+    "title": "＝LOVE、CDTVクリスマス特番で『とくべチュ、して』『ラブソングに襲われる』を披露へ！",
+    "sourceName": "TBS / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12506",
+    "publishedDate": "2026-11-30",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "CDTVライブ！ライブ！",
+      "TBS",
+      "とくべチュ、して",
+      "ラブソングに襲われる",
+      "テレビ・ラジオ"
+    ],
+    "description": "2026年12月14日（月）18:30〜21:30放送のTBS系『CDTVライブ！ライブ！クリスマス LOVE SONG Fes.』に＝LOVEの出演が決定（11月30日発表）。番組では『とくべチュ、して』と『ラブソングに襲われる』の2曲をスペシャルメドレーで披露予定です。",
+    "contentType": "tv",
+    "thumbnailURL": "/images/logo.png",
+    "verified": true,
+    "lastCheckedAt": "2026-12-02T12:45:00.000Z",
+    "isFeatured": true,
+    "isHighlight": false
+  },
+  {
+    "id": "link-adomachi-20261127",
+    "title": "瀧脇笙古、テレビ東京『出没！アド街ック天国』に出演決定！",
+    "sourceName": "テレビ東京 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12504",
+    "publishedDate": "2026-11-27",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "瀧脇笙古",
+      "＝LOVE",
+      "出没！アド街ック天国",
+      "テレビ東京",
+      "横浜",
+      "バラエティ",
+      "テレビ・ラジオ"
+    ],
+    "description": "2026年12月12日（土）21:00〜21:54放送のテレビ東京『出没！アド街ック天国』に瀧脇笙古さんの出演が決定（11月27日発表）。番組公式サイトの次回予告によると、12月12日放送回で紹介される街は「横浜 日本大通り」となっています。",
+    "contentType": "tv",
+    "thumbnailURL": "/images/logo.png",
+    "verified": true,
+    "lastCheckedAt": "2026-12-02T12:45:00.000Z",
+    "isFeatured": true,
+    "isHighlight": true
+  },
+  {
+    "id": "link-mstation-superlive-20261127",
+    "title": "＝LOVE『MUSIC STATION SUPER LIVE 2026』出演決定！",
     "sourceName": "テレビ朝日 / ＝LOVE Official",
-    "sourceURL": "https://equal-love.jp/news/detail/12476",
-    "publishedDate": "2026-11-26",
+    "sourceURL": "https://equal-love.jp/news/detail/12502",
+    "publishedDate": "2026-11-27",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "Mステ",
+      "MUSIC STATION SUPER LIVE 2026",
+      "テレビ朝日",
+      "音楽・ライブ",
+      "テレビ・ラジオ"
+    ],
+    "description": "2026年12月25日（金）16:30〜23:10放送のテレビ朝日系大型音楽特番『MUSIC STATION SUPER LIVE 2026』に＝LOVEの出演が決定（11月27日発表）。11月27日放送の通常回に続き、年末の特番ステージへ出演予定です。",
+    "contentType": "tv",
+    "thumbnailURL": "/images/logo.png",
+    "verified": true,
+    "lastCheckedAt": "2026-12-02T12:45:00.000Z",
+    "isFeatured": true,
+    "isHighlight": false
+  },
+  {
+    "id": "link-mstation-20261127",
+    "title": "＝LOVE、11月27日放送『Mステ』に生中継出演！『絶対アイドル辞めないで』＆4グループSPコラボ披露",
+    "sourceName": "ソニーミュージック（PR TIMES） / テレビ朝日",
+    "sourceURL": "https://prtimes.jp/main/html/rd/p/000005087.000013546.html",
+    "publishedDate": "2026-11-27",
     "year": 2026,
     "category": "テレビ・ラジオ",
     "tags": [
@@ -57,13 +157,13 @@ export const INITIAL_LINK_ITEMS: LinkItem[] = [
       "GIFT",
       "テレビ・ラジオ"
     ],
-    "description": "2026年11月27日（金）21:00〜21:54放送のテレビ朝日系「ミュージックステーション」に＝LOVEの生出演が決定。SGCホール有明で開催されるアイドルフェス「GIFT ～Girls Idol Festival Tokyo～」の会場から生中継で、『絶対アイドル辞めないで』を披露予定。さらにAKB48の名曲『ヘビーローテーション』でのスペシャルコラボレーションも予定されています。",
+    "description": "2026年11月27日（金）放送のテレビ朝日系『ミュージックステーション』に、東京・SGCホール有明で開催された「GIFT ～Girls Idol Festival Tokyo～」の会場から生中継で出演。『絶対アイドル辞めないで』を披露したほか、＝LOVE、超ときめき♡宣伝部、FRUITS ZIPPER、モーニング娘。'26の4グループによるスペシャルコラボレーションでAKB48のカバー『ヘビーローテーション』を披露し、SNSでも大きな話題となりました。",
     "contentType": "tv",
     "thumbnailURL": "/images/logo.png",
     "verified": true,
-    "lastCheckedAt": "2026-11-26T18:00:00.000Z",
+    "lastCheckedAt": "2026-12-02T12:45:00.000Z",
     "isFeatured": true,
-    "isHighlight": true
+    "isHighlight": false
   },
   {
     "id": "link-tokyodome-goods-20261125",
@@ -81,11 +181,11 @@ export const INITIAL_LINK_ITEMS: LinkItem[] = [
       "グッズ",
       "公式情報"
     ],
-    "description": "2027年1月19日・20日に開催される＝LOVE初の東京ドーム単独公演『＝LOVE in TOKYO DOME「全ては＝LOVE」』の公式グッズラインナップが公開！瀧脇笙古さんの個別マフラータオル、個別うちわ、個別生写真セットなどの個別アイテムも充実。事前配送受付は11月25日(水)18:30〜12月1日(火)23:59まで（15,000円以上購入で限定ミニフォトカード特典）。2027年1月8日〜11日には池袋サンシャインシティでの事前販売も実施されます。",
+    "description": "2027年1月19日・20日に開催される＝LOVE初の東京ドーム単独公演『＝LOVE in TOKYO DOME「全ては＝LOVE」』の公式グッズラインナップが公開（11月25日発表）。瀧脇笙古さんの個別マフラータオル、個別うちわ、個別生写真セットなどの個別アイテムも充実しています。事前配送受付（11月25日〜12月1日）は終了しましたが、2027年1月8日〜11日には池袋サンシャインシティでの事前販売、および公演当日販売（詳細後日発表）が予定されています。",
     "contentType": "news",
     "thumbnailURL": "/images/logo.png",
     "verified": true,
-    "lastCheckedAt": "2026-11-26T18:00:00.000Z",
+    "lastCheckedAt": "2026-12-02T12:45:00.000Z",
     "isFeatured": true,
     "isHighlight": false
   },
@@ -162,10 +262,10 @@ export const INITIAL_LINK_ITEMS: LinkItem[] = [
   },
   {
     "id": "link-ntv-best-artist-20261108",
-    "title": "日本テレビ系「ベストアーティスト2026」に＝LOVE生出演！披露曲は『恋、はじめました。』＆ディズニー企画『雪だるまつくろう』",
-    "sourceName": "日本テレビ / ＝LOVE Official",
-    "sourceURL": "https://equal-love.jp/news/detail/12486",
-    "publishedDate": "2026-11-08",
+    "title": "日本テレビ系「ベストアーティスト 2026」に＝LOVE生出演！『恋、はじめました。』＆ディズニー企画『雪だるまつくろう』を披露",
+    "sourceName": "ソニーミュージック（PR TIMES） / 日本テレビ",
+    "sourceURL": "https://prtimes.jp/main/html/rd/p/000005089.000013546.html",
+    "publishedDate": "2026-11-28",
     "year": 2026,
     "category": "テレビ・ラジオ",
     "tags": [
@@ -178,11 +278,11 @@ export const INITIAL_LINK_ITEMS: LinkItem[] = [
       "音楽番組",
       "テレビ・ラジオ"
     ],
-    "description": "2026年11月28日（土）19:00〜22:54放送の日本テレビ系大型音楽特番『ベストアーティスト2026』に＝LOVEが出演。11月25日の追加発表により、披露曲が『恋、はじめました。』に決定！さらに東京ディズニーシー25周年特別企画として『雪だるまつくろう』を披露するスペシャルパフォーマンスも予定されています。",
+    "description": "2026年11月28日（土）放送の日本テレビ系『ベストアーティスト 2026』に＝LOVEが2年連続で生出演（11月8日出演発表）。最新シングル表題曲『恋、はじめました。』を生歌唱したほか、「東京ディズニーシー 25周年特別企画」に参加し、『雪だるまつくろう』（ディズニー映画『アナと雪の女王』より）を披露。番組出演後にはSNSでイコラブ関連ワードがトレンド入りするなど大きな盛り上がりを見せました。",
     "contentType": "tv",
     "thumbnailURL": "/images/logo.png",
     "verified": true,
-    "lastCheckedAt": "2026-11-26T18:00:00.000Z",
+    "lastCheckedAt": "2026-12-02T12:45:00.000Z",
     "isFeatured": true,
     "isHighlight": true
   },
@@ -212,10 +312,10 @@ export const INITIAL_LINK_ITEMS: LinkItem[] = [
   },
   {
     "id": "link-cx-fns-20261103",
-    "title": "フジテレビ系列「2026 FNS歌謡祭 第1夜」に＝LOVEの出演が決定！",
+    "title": "フジテレビ系列『2026 FNS歌謡祭 第1夜』に＝LOVE出演！12月2日放送で相川七瀬コラボ＆2曲メドレー披露予定",
     "sourceName": "フジテレビ / ＝LOVE Official",
     "sourceURL": "https://equal-love.jp/news/detail/12385",
-    "publishedDate": "2026-11-03",
+    "publishedDate": "2026-12-02",
     "year": 2026,
     "category": "テレビ・ラジオ",
     "tags": [
@@ -223,16 +323,20 @@ export const INITIAL_LINK_ITEMS: LinkItem[] = [
       "瀧脇笙古",
       "FNS歌謡祭",
       "フジテレビ",
+      "相川七瀬",
+      "夢見る少女じゃいられない",
+      "お姫様の作り方",
+      "恋、はじめました。",
       "音楽番組",
       "テレビ・ラジオ"
     ],
-    "description": "2026年12月2日（水）生放送のフジテレビ系列大型音楽特番『2026 FNS歌謡祭 第1夜』に＝LOVEの出演が決定。年末を彩る華やかなステージでパフォーマンスを披露します。",
+    "description": "2026年12月2日（水）18:30〜23:18生放送（一部地域を除く）のフジテレビ系列『2026 FNS歌謡祭 第1夜』に＝LOVEが出演予定（11月3日出演発表）。公式発表によると、18:30頃に相川七瀬さんとのスペシャルコラボ『夢見る少女じゃいられない』、22:00頃に『お姫様の作り方』と『恋、はじめました。』のスペシャルメドレーを披露予定です。",
     "contentType": "tv",
     "thumbnailURL": "/images/logo.png",
     "verified": true,
-    "lastCheckedAt": "2026-11-16T14:00:00.000Z",
-    "isFeatured": false,
-    "isHighlight": false
+    "lastCheckedAt": "2026-12-02T12:45:00.000Z",
+    "isFeatured": true,
+    "isHighlight": true
   },
   {
     "id": "link-mtv-vmaj-20261029",
