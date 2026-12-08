@@ -28,91 +28,91 @@ type PickupTopic = {
 
 const PICKUP_TOPICS: PickupTopic[] = [
   {
-    id: "fns-20261202",
+    id: "tv-dec12-14-2026",
     cardClassName: "bg-[#FFF9ED] border-2 border-[#F6C744] p-4 rounded-xl space-y-2.5 shadow-2xs flex flex-col justify-between",
     badgeClassName: "px-2.5 py-0.5 bg-[#F6C744] text-[#191919] font-mono font-black text-[10px] rounded-full flex items-center gap-1",
     icon: "tv",
-    activeBadge: "12/2 18:30〜生放送",
-    endedBadge: "年末音楽特番ラッシュ",
-    dateLabel: "2026.12.02 放送",
+    activeBadge: "12/12 地上波2番組＆12/14 CDTV",
+    endedBadge: "12月メディア出演トピック",
+    dateLabel: "12.12(土) / 12.14(月)",
     activeTitle: (
       <>
-        『2026 FNS歌謡祭 第1夜』出演！<br />
-        相川七瀬コラボ＆2曲メドレー予定
+        12/12『アド街』＆『Venue101』出演！<br />
+        12/14はCDTVクリスマス特番へ
       </>
     ),
     endedTitle: (
       <>
-        『2026 FNS歌謡祭 第1夜』ほか<br />
-        年末大型音楽特番への出演が続く！
+        『アド街』『Venue101』＆<br />
+        CDTVクリスマス特番に出演！
       </>
     ),
     activeDescription:
-      "12/2（水）18:30〜生放送の『2026 FNS歌謡祭 第1夜』に出演予定！18:30頃に相川七瀬×＝LOVE『夢見る少女じゃいられない』、22:00頃に『お姫様の作り方』『恋、はじめました。』メドレー披露予定。11/27 Mステ・11/28 ベストアーティスト出演に続き、12/14 CDTV・12/25 Mステ SUPER LIVE・大晦日の紅白初出場へ続きます。",
+      "12/12（土）21:00〜テレ東『出没！アド街ック天国』（横浜・日本大通り特集）に瀧脇笙古がゲスト出演、同日23:00〜NHK総合『Venue101』で＝LOVE『ラストノートしか知らない』を披露予定！さらに12/14（月）TBS系『CDTVクリスマス特番』で2曲メドレー披露予定です。",
     endedDescription:
-      "11/27 Mステ、11/28 ベストアーティスト、12/2 FNS歌謡祭と大型音楽特番への出演を重ねる＝LOVE。今後も12/14『CDTVクリスマス特番』、12/25『Mステ SUPER LIVE』、大晦日の『第77回NHK紅白歌合戦』初出場と注目ステージが続きます。",
-    footerLabel: "2026 FNS歌謡祭 第1夜",
-    linkLabel: "出演詳細 ↗",
-    linkHref: "https://equal-love.jp/news/detail/12385",
-    endAt: "2026-12-02T23:18:00+09:00",
+      "12/12（土）テレ東『出没！アド街ック天国』（横浜・日本大通り回）＆NHK総合『Venue101』、12/14（月）TBS系『CDTVクリスマス特番』と注目のテレビ出演が続きました。今後は12/25『Mステ SUPER LIVE』、大晦日の紅白初出場へ続きます。",
+    footerLabel: "アド街 / Venue101 / CDTV",
+    linkLabel: "Venue101詳細 ↗",
+    linkHref: "https://equal-love.jp/news/detail/12522",
+    endAt: "2026-12-14T21:30:00+09:00",
   },
   {
-    id: "adomachi-flash-202612",
+    id: "dome-tickets-20261213",
     cardClassName: "bg-white border-2 border-[#E99A32] p-4 rounded-xl space-y-2.5 shadow-2xs flex flex-col justify-between",
     badgeClassName: "px-2.5 py-0.5 bg-[#191919] text-[#F6C744] font-mono font-extrabold text-[10px] rounded-full flex items-center gap-1",
-    icon: "sparkles",
-    activeBadge: "瀧脇笙古 個人出演・掲載",
-    endedBadge: "瀧脇笙古 メディア掲載・出演",
-    dateLabel: "12.01 FLASH / 12.12 放送",
+    icon: "disc",
+    activeBadge: "12/13(日)23:59締切",
+    endedBadge: "ドーム公演チケット情報",
+    dateLabel: "〜2026.12.13 23:59",
     activeTitle: (
       <>
-        テレ東『出没！アド街ック天国』<br />
-        出演決定＆『FLASH』対談掲載！
+        東京ドーム追加席種＆名古屋ドーム<br />
+        FC先行チケット12/13まで受付中！
       </>
     ),
     endedTitle: (
       <>
-        テレ東『出没！アド街ック天国』<br />
-        出演＆『FLASH』対談掲載！
+        東京ドーム＆名古屋ドーム公演<br />
+        FC抽選先行受付は12/13終了
       </>
     ),
     activeDescription:
-      "12/12（土）21:00〜放送のテレビ東京『出没！アド街ック天国』（特集：横浜 日本大通り）に瀧脇笙古が出演決定！さらに12/1発売の光文社『FLASH』（合併号）では、相川七瀬さんとの対談企画「BIG BANG対談［前編］」が掲載されています。",
+      "2027年1月東京ドーム公演の追加席種（特殊席・注釈付き・見切れ・ステージバック席／今回受付限り）と、2月24・25日バンテリンドーム ナゴヤ公演のFC抽選先行が12月13日（日）23:59まで受付中です。",
     endedDescription:
-      "12/12（土）放送のテレビ東京『出没！アド街ック天国』（特集：横浜 日本大通り）に瀧脇笙古が出演。さらに12/1発売の光文社『FLASH』（合併号）では、相川七瀬さんとの対談企画「BIG BANG対談［前編］」が掲載されています。",
-    footerLabel: "アド街ック天国 / FLASH",
-    linkLabel: "公式ニュース ↗",
-    linkHref: "https://equal-love.jp/news/detail/12504",
-    endAt: "2026-12-12T21:54:00+09:00",
+      "2027年1月19・20日東京ドーム公演（追加席種）および2月24・25日バンテリンドーム ナゴヤ公演のFC抽選先行受付は12月13日をもって終了しました。最新情報は公式サイトをご確認ください。",
+    footerLabel: "東京＆名古屋ドーム FC先行",
+    linkLabel: "名古屋ドーム詳細 ↗",
+    linkHref: "https://equal-love.jp/news/detail/12515",
+    endAt: "2026-12-13T23:59:59+09:00",
   },
   {
-    id: "tokyodome-goods-20261201",
+    id: "fns-smartflash-202612",
     cardClassName: "bg-white border border-[#F0E4CE] hover:border-[#F6C744] p-4 rounded-xl space-y-2.5 shadow-2xs flex flex-col justify-between transition-colors",
     badgeClassName: "px-2 py-0.5 bg-[#FFF4C7] text-[#5C4533] font-mono font-bold text-[10px] rounded-full flex items-center gap-1 border border-[#F6C744]/40",
-    icon: "disc",
-    activeBadge: "事前配送終了・1月販売予定",
-    endedBadge: "東京ドーム公演グッズ情報",
-    dateLabel: "2027.01.19 — 01.20",
+    icon: "sparkles",
+    activeBadge: "瀧脇笙古 対談公開＆FNS出演",
+    endedBadge: "瀧脇笙古 対談＆年末特番",
+    dateLabel: "12.02 FNS / 12.05 公開",
     activeTitle: (
       <>
-        東京ドーム『全ては＝LOVE』<br />
-        グッズ事前配送終了・1月事前販売へ
+        Smart FLASH 相川七瀬対談公開＆<br />
+        FNS歌謡祭コラボ・年末特番へ！
       </>
     ),
     endedTitle: (
       <>
-        東京ドーム『全ては＝LOVE』<br />
-        公式グッズラインナップ公開中
+        Smart FLASH 相川七瀬対談公開＆<br />
+        FNS歌謡祭コラボ・年末特番まとめ
       </>
     ),
     activeDescription:
-      "初の東京ドーム単独公演公式グッズの事前配送受付（11/25〜12/1）は終了しました。瀧脇笙古の個別マフラータオルやうちわ等は、2027年1月8日〜11日の池袋サンシャインシティ事前販売および公演当日販売（詳細後日発表）が予定されています。",
+      "12/2『2026 FNS歌謡祭 第1夜』で相川七瀬コラボ『夢見る少女じゃいられない』＆2曲メドレーを披露！12/5にはSmart FLASHで相川七瀬×瀧脇笙古「BIG BANG対談」が公開。12/25 Mステ SUPER LIVE、大晦日の紅白初出場へ続きます。",
     endedDescription:
-      "初の東京ドーム単独公演『全ては＝LOVE』公式グッズラインナップが公開中。瀧脇笙古の個別マフラータオルやうちわ、個別生写真セットなどの個別アイテムも展開されています。",
-    footerLabel: "東京ドーム公演グッズ",
-    linkLabel: "グッズ詳細 ↗",
-    linkHref: "https://equal-love.jp/news/detail/12499",
-    endAt: "2027-01-11T23:59:59+09:00",
+      "12/2『2026 FNS歌謡祭 第1夜』で相川七瀬コラボ『夢見る少女じゃいられない』＆2曲メドレーを披露。12/5公開のSmart FLASH「BIG BANG対談」ではコラボや国立競技場公演について語り合っています。",
+    footerLabel: "Smart FLASH / FNS歌謡祭",
+    linkLabel: "対談記事を読む ↗",
+    linkHref: "https://smart-flash.jp/entertainment/interview/441608/",
+    endAt: "2026-12-31T23:59:59+09:00",
   },
 ];
 
@@ -123,15 +123,15 @@ export const NowPickupSection: React.FC = () => {
     setNow(new Date());
   }, []);
 
-  // 2027年1月21日以降はセクション自体を自動非表示
-  if (now && now > new Date("2027-01-21T23:59:59+09:00")) {
+  // 2027年2月26日以降はセクション自体を自動非表示
+  if (now && now > new Date("2027-02-26T23:59:59+09:00")) {
     return null;
   }
 
   const renderIcon = (icon: PickupTopic["icon"]) => {
     if (icon === "tv") return <Tv className="w-3 h-3 text-[#191919]" />;
-    if (icon === "sparkles") return <Sparkles className="w-3 h-3 text-[#F6C744]" />;
-    return <Disc className="w-3 h-3 text-[#E99A32]" />;
+    if (icon === "sparkles") return <Sparkles className="w-3 h-3 text-[#E99A32]" />;
+    return <Disc className="w-3 h-3 text-[#F6C744]" />;
   };
 
   return (
@@ -144,7 +144,7 @@ export const NowPickupSection: React.FC = () => {
             <span className="px-2 py-0.5 bg-[#F6C744] text-[#191919] font-mono font-black text-[10px] rounded-full uppercase">
               NOW / PICK UP
             </span>
-            <span>最新出演・重要トピック (2026.12.02時点)</span>
+            <span>最新出演・重要トピック (2026.12.09時点)</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-wider font-mono text-[#191919]">
             NOW / PICK UP
