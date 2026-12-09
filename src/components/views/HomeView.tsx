@@ -5,7 +5,6 @@ import Link from "next/link";
 import { LinkItem, Category } from "@/types/blog";
 import { getLinkItems } from "@/lib/store";
 import { Sidebar } from "@/components/Sidebar";
-import { AdBanner } from "@/components/AdBanner";
 import { DiscoverRandomModal } from "@/components/DiscoverRandomModal";
 import { ExternalLink, ArrowRight, Film, User, ArrowUpRight, Sparkles, Trophy, HelpCircle } from "lucide-react";
 import { extractYouTubeVideoId } from "@/lib/youtube";
@@ -464,10 +463,10 @@ export function HomeView() {
                 <FashionArticleRow key={item.id} item={item} />
               ))}
             </div>
-
-            {/* ARTICLESセクション終了後 広告スロット */}
-            <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} />
           </Reveal>
+
+          {/* ARTICLESセクション終了後 広告スロット */}
+          <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} />
 
           {/* ======================================================== */}
           {/* 6. PROFILE (人物特集 ＋ 右上統一CTA) */}

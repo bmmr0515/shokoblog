@@ -54,17 +54,23 @@ export function NewsView() {
         {/* メインカラム (720px〜800px 相当) */}
         <div className="lg:col-span-8 space-y-4">
           <div className="divide-y divide-[#F0E4CE] bg-white border border-[#F0E4CE] rounded-2xl px-6 sm:px-8 shadow-2xs">
-            {items.map((item, index) => (
-              <React.Fragment key={item.id}>
-                <FashionArticleRow item={item} />
-                {index === 5 && (
-                  <div className="py-2">
-                    <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_NEWS} />
-                  </div>
-                )}
-              </React.Fragment>
+            {items.slice(0, 6).map((item) => (
+              <FashionArticleRow key={item.id} item={item} />
             ))}
           </div>
+
+          {items.length > 6 && (
+            <>
+              {/* 一覧中間の広告スロット */}
+              <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_NEWS} />
+
+              <div className="divide-y divide-[#F0E4CE] bg-white border border-[#F0E4CE] rounded-2xl px-6 sm:px-8 shadow-2xs">
+                {items.slice(6).map((item) => (
+                  <FashionArticleRow key={item.id} item={item} />
+                ))}
+              </div>
+            </>
+          )}
 
           {/* 一覧末尾の広告スロット */}
           <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_NEWS} />

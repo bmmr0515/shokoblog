@@ -94,3 +94,8 @@ body {
     transition: none !important;
   }
 }
+
+/* Google AdSense 未配信（unfilled）時に空白枠を残さない */
+ins.adsbygoogle[data-ad-status="unfilled"] {
+  display: none !important;
+}
