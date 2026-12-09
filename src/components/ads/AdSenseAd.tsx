@@ -59,7 +59,7 @@ export const AdSenseAd: React.FC<AdSenseAdProps> = ({
 
     const syncStatusFromDom = () => {
       const status = insEl.getAttribute("data-ad-status");
-      if (status === "filled") {
+      if (status === "filled" || status === "unfill-optimized") {
         setAdStatus("filled");
       } else if (status === "unfilled") {
         setAdStatus("unfilled");
@@ -119,8 +119,8 @@ export const AdSenseAd: React.FC<AdSenseAdProps> = ({
     adStatus === "unfilled"
       ? "hidden"
       : adStatus === "filled"
-        ? `my-6 sm:my-8 py-3 sm:py-4 px-2 w-full min-w-0 text-center bg-[#FCFAF6] border-y border-zinc-200/70 rounded-md overflow-hidden ${className}`
-        : `w-full min-w-0 text-center overflow-hidden ${className}`;
+        ? `my-6 sm:my-8 py-3 sm:py-4 px-0 sm:px-2 w-full min-w-0 text-center bg-[#FCFAF6] border-y border-zinc-200/70 rounded-md ${className}`
+        : `w-full min-w-0 text-center ${className}`;
 
   return (
     <div
