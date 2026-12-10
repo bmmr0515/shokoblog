@@ -1,5 +1,136 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": null,
-  "candidates": []
+  "lastRunAtJst": "2026-12-11T08:32:21+09:00",
+  "candidates": [
+    {
+      "articleId": "auto-equal-love-news-12530",
+      "title": "【出演情報】テレビ朝日系「くりぃむクイズ ミラクル9」※音嶋莉沙、瀧脇笙古",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12530",
+      "sourceName": "テレビ朝日系 / ＝LOVE Official",
+      "publishedAt": "2026-12-09",
+      "eventDate": "2026-12-23",
+      "summary": "＝LOVE公式サイト発表（2026-12-09）。放送・開催日: 2026-12-23（19:00〜21:54）／放送局・媒体: テレビ朝日系／出演: 音嶋莉沙、瀧脇笙古。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 100,
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12530",
+      "detectedAtJst": "2026-12-11T08:32:21+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報から取得・確認済み",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12530"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12530",
+        "title": "【出演情報】テレビ朝日系「くりぃむクイズ ミラクル9」※音嶋莉沙、瀧脇笙古",
+        "sourceName": "テレビ朝日系 / ＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12530",
+        "publishedDate": "2026-12-09",
+        "year": 2026,
+        "category": "テレビ・ラジオ",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "テレビ・ラジオ",
+          "くりぃむクイズ ミラクル9"
+        ],
+        "description": "＝LOVE公式サイト発表（2026-12-09）。放送・開催日: 2026-12-23（19:00〜21:54）／放送局・媒体: テレビ朝日系／出演: 音嶋莉沙、瀧脇笙古。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "tv",
+        "verified": true,
+        "lastCheckedAt": "2026-12-11T08:32:21+09:00",
+        "isFeatured": true,
+        "isHighlight": true
+      }
+    },
+    {
+      "articleId": "auto-equal-love-news-12528",
+      "title": "【出演情報】日本テレビ系「発表！今年イチバン聴いた歌〜年間ミュージックアワード2026〜」※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12528",
+      "sourceName": "日本テレビ系 / ＝LOVE Official",
+      "publishedAt": "2026-12-11",
+      "eventDate": "2026-12-28",
+      "summary": "＝LOVE公式サイト発表（2026-12-11）。放送・開催日: 2026-12-28（17:30〜22:54）／放送局・媒体: 日本テレビ系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 80,
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12528",
+      "detectedAtJst": "2026-12-11T08:32:21+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報から取得・確認済み",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12528"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12528",
+        "title": "【出演情報】日本テレビ系「発表！今年イチバン聴いた歌〜年間ミュージックアワード2026〜」※＝LOVE",
+        "sourceName": "日本テレビ系 / ＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12528",
+        "publishedDate": "2026-12-11",
+        "year": 2026,
+        "category": "テレビ・ラジオ",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "テレビ・ラジオ",
+          "今年イチバン聴いた歌"
+        ],
+        "description": "＝LOVE公式サイト発表（2026-12-11）。放送・開催日: 2026-12-28（17:30〜22:54）／放送局・媒体: 日本テレビ系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "tv",
+        "verified": true,
+        "lastCheckedAt": "2026-12-11T08:32:21+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
+    {
+      "articleId": "auto-20261210-d7263ce90820",
+      "title": "＝ＬＯＶＥ・瀧脇笙古、“バブーシュカ”をかぶった姿が「過去一すぎるこのビジュ」「この時代に生きれて嬉しい」ファンもん絶",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeFFDSHh4SkZjUmNtS2tLMmxzOU9OX1EtejhEbjVIbGdHQU1hb1JUMXc5LVRQak5raXFlVGZfWl9CVUNSc1VSQ0lrUzRZZmZpbUNyVXBYbktmWGNaUWtqeTd3VWxJOUJTMnhjZXJQMjlNd1dhVHNETS1HTkJxNGpMc2R2Q25LbUJHYTZySWtR",
+      "sourceName": "Yahoo!ニュース",
+      "publishedAt": "2026-12-10",
+      "eventDate": null,
+      "summary": "Yahoo!ニュースによる報道（公開日: 2026-12-10）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 90,
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-11T08:32:21+09:00",
+      "verificationNotes": "SNS発の報道記事のため、本人公式Instagram/Xの該当投稿を運営者が目視確認したうえで公開可否を判断してください（自動公開下書きには未反映）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeFFDSHh4SkZjUmNtS2tLMmxzOU9OX1EtejhEbjVIbGdHQU1hb1JUMXc5LVRQak5raXFlVGZfWl9CVUNSc1VSQ0lrUzRZZmZpbUNyVXBYbktmWGNaUWtqeTd3VWxJOUJTMnhjZXJQMjlNd1dhVHNETS1HTkJxNGpMc2R2Q25LbUJHYTZySWtR"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-20261127-217234888da1",
+      "title": "ＬＯＶＥ・瀧脇笙古、“お姉さん”なヘアスタイル×スポーティーコーデが「尊い」「お姉さんみがえぐい」「ビジュ良すぎる」",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1lQm9aaGoxRHBHcmU0bkVQYnZOYlR3SUc4YkR2bXRFanpJVWljX0dZeXB4UExLSXdmMXVqNkRLVkxCNlBBbm84ZVQwWldjdlg5UEJQUG9LbXRaZkUyYVpzSmdUeHFTbWpXd2hF",
+      "sourceName": "スポーツ報知",
+      "publishedAt": "2026-11-27",
+      "eventDate": null,
+      "summary": "スポーツ報知による報道（公開日: 2026-11-27）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 90,
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-11T08:32:21+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMia0FVX3lxTE1lQm9aaGoxRHBHcmU0bkVQYnZOYlR3SUc4YkR2bXRFanpJVWljX0dZeXB4UExLSXdmMXVqNkRLVkxCNlBBbm84ZVQwWldjdlg5UEJQUG9LbXRaZkUyYVpzSmdUeHFTbWpXd2hF"
+      ],
+      "draftLinkItem": null
+    }
+  ]
 }

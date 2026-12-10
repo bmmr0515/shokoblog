@@ -1,1 +1,46 @@
-[]
+[
+  {
+    "id": "auto-equal-love-news-12530",
+    "title": "【出演情報】テレビ朝日系「くりぃむクイズ ミラクル9」※音嶋莉沙、瀧脇笙古",
+    "sourceName": "テレビ朝日系 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12530",
+    "publishedDate": "2026-12-09",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ",
+      "くりぃむクイズ ミラクル9"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-09）。放送・開催日: 2026-12-23（19:00〜21:54）／放送局・媒体: テレビ朝日系／出演: 音嶋莉沙、瀧脇笙古。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-11T08:32:21+09:00",
+    "isFeatured": true,
+    "isHighlight": true
+  },
+  {
+    "id": "auto-equal-love-news-12528",
+    "title": "【出演情報】日本テレビ系「発表！今年イチバン聴いた歌〜年間ミュージックアワード2026〜」※＝LOVE",
+    "sourceName": "日本テレビ系 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12528",
+    "publishedDate": "2026-12-11",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ",
+      "今年イチバン聴いた歌"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-11）。放送・開催日: 2026-12-28（17:30〜22:54）／放送局・媒体: 日本テレビ系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-11T08:32:21+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  }
+]
