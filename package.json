@@ -10,7 +10,10 @@
     "content:fetch": "npx tsx scripts/fetch-pending-content.ts",
     "content:check": "npx tsx scripts/manage-content.ts check",
     "content:approve": "npx tsx scripts/manage-content.ts approve",
-    "content:reject": "npx tsx scripts/manage-content.ts reject"
+    "content:reject": "npx tsx scripts/manage-content.ts reject",
+    "news:collect": "npx tsx scripts/news-collector/index.ts",
+    "news:collect:dry": "npx tsx scripts/news-collector/index.ts --dry-run",
+    "news:test": "npx tsx --test scripts/news-collector/news-collector.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^1.4.1",

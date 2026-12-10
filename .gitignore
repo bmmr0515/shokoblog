@@ -28,3 +28,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# news collector run logs (uploaded as GitHub Actions artifacts)
+/reports/

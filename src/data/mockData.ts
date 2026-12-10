@@ -1,4 +1,5 @@
 import { LinkItem, AdSettings, DraftCandidate } from "@/types/blog";
+import publishedAutoNewsData from "./publishedAutoNews.json";
 
 export const INITIAL_TAGS = [
   "瀧脇笙古",
@@ -38,7 +39,7 @@ export const INITIAL_TAGS = [
 
 export const INITIAL_YEARS = [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017];
 
-export const INITIAL_LINK_ITEMS: LinkItem[] = [
+const BASE_LINK_ITEMS: LinkItem[] = [
   {
     "id": "link-nhk-venue101-20261205",
     "title": "＝LOVE、12月12日放送のNHK総合『Venue101』に出演決定！『ラストノートしか知らない』を披露予定",
@@ -6100,6 +6101,20 @@ export const INITIAL_LINK_ITEMS: LinkItem[] = [
     lastCheckedAt: "2026-08-21 12:45"
   }
 ];
+
+const PUBLISHED_AUTO_NEWS: LinkItem[] = Array.isArray(publishedAutoNewsData)
+  ? (publishedAutoNewsData as LinkItem[])
+  : [];
+
+const seenLinkIds = new Set<string>();
+export const INITIAL_LINK_ITEMS: LinkItem[] = [
+  ...PUBLISHED_AUTO_NEWS,
+  ...BASE_LINK_ITEMS,
+].filter((item) => {
+  if (seenLinkIds.has(item.id)) return false;
+  seenLinkIds.add(item.id);
+  return true;
+});
 
 export const INITIAL_AD_SETTINGS: AdSettings = {
   enabled: true,

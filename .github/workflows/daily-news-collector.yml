@@ -1,0 +1,139 @@
+name: Daily News Collector & Draft PR
+
+on:
+  schedule:
+    # 毎日 日本時間 08:00 = UTC 23:00 (JST = UTC + 9h)
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run（ファイル更新・PR作成を行わない）'
+        required: false
+        default: false
+        type: boolean
+      lookback_days:
+        description: '過去何日以内の新着を対象にするか（遅延耐性）'
+        required: false
+        default: '14'
+        type: string
+      seed_urls:
+        description: '追加で照合したいURL（カンマ区切り・任意）'
+        required: false
+        default: ''
+        type: string
+
+# 同時実行によるブランチ・PR競合を防止
+concurrency:
+  group: daily-news-collector
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  collect-news:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Asia/Tokyo
+      PR_BRANCH: auto/news-candidates
+
+    steps:
+      - name: Checkout main repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync existing open PR branch state if present
+        id: sync_branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OPEN_PR_NUMBER=$(gh pr list --base main --head "$PR_BRANCH" --state open --json number --jq '.[0].number // empty')
+          echo "open_pr_number=$OPEN_PR_NUMBER" >> "$GITHUB_OUTPUT"
+          if [ -n "$OPEN_PR_NUMBER" ]; then
+            echo "既存のオープンPR #$OPEN_PR_NUMBER を検出しました。既存候補ファイルを引き継いで重複収集を防止します。"
+            git fetch origin "$PR_BRANCH" || true
+            git checkout "origin/$PR_BRANCH" -- src/data/newsCandidates.json src/data/publishedAutoNews.json || true
+          else
+            echo "既存のオープンPRはありません。main ブランチ基準で収集を開始します。"
+          fi
+
+      - name: Run news collector
+        id: collect
+        run: |
+          ARGS="--lookback=${{ inputs.lookback_days || '14' }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          if [ -n "${{ inputs.seed_urls }}" ]; then
+            ARGS="$ARGS --seed-urls=${{ inputs.seed_urls }}"
+          fi
+          npx tsx scripts/news-collector/index.ts $ARGS
+
+      - name: Run TypeScript type check on updated draft data
+        if: steps.collect.outputs.should_create_pr == 'true' && inputs.dry_run != true
+        run: npx tsc --noEmit
+
+      - name: Upload collector run logs (artifact)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: news-collector-logs-${{ github.run_id }}
+          path: |
+            reports/news-collector-latest.json
+            reports/pr-body.md
+            reports/pr-title.txt
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Create or update Pull Request (never push directly to main)
+        if: steps.collect.outputs.should_create_pr == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git checkout -B "$PR_BRANCH"
+          git add src/data/newsCandidates.json src/data/publishedAutoNews.json
+
+          if git diff --staged --quiet; then
+            echo "データ差分がないため空のPRは作成しません。"
+            exit 0
+          fi
+
+          RUN_DATE="${{ steps.collect.outputs.run_date_jst }}"
+          git commit -m "chore(news): 新着記事候補を自動収集 (${RUN_DATE})"
+          git push --force-with-lease origin "$PR_BRANCH"
+
+          PR_TITLE=$(cat reports/pr-title.txt)
+          OPEN_PR_NUMBER="${{ steps.sync_branch.outputs.open_pr_number }}"
+
+          if [ -n "$OPEN_PR_NUMBER" ]; then
+            echo "既存PR #$OPEN_PR_NUMBER を更新します（重複PR作成を防止）。"
+            gh pr edit "$OPEN_PR_NUMBER" \
+              --title "$PR_TITLE" \
+              --body-file reports/pr-body.md
+          else
+            echo "新規レビューPRを作成します。"
+            gh pr create \
+              --base main \
+              --head "$PR_BRANCH" \
+              --title "$PR_TITLE" \
+              --body-file reports/pr-body.md
+          fi
+
+      - name: Skip PR creation when 0 new candidates
+        if: steps.collect.outputs.should_create_pr != 'true'
+        run: |
+          echo "新着・更新・要確認候補が0件のため、空のPull Requestは作成しませんでした。"
