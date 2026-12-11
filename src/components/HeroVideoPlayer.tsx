@@ -5,13 +5,14 @@ import React from "react";
 interface HeroVideoPlayerProps {
   videoId?: string;
   className?: string;
+  lazy?: boolean;
 }
 
 export const HeroVideoPlayer: React.FC<HeroVideoPlayerProps> = ({
   videoId = "0dJb1WGsK2Q",
   className = "",
+  lazy = false,
 }) => {
-  // 指定されたパラメータ付きの公式組み込み URL (FILA 2026FW Lookbook Video)
   const embedUrl = `https://www.youtube.com/embed/${videoId}?si=uDjoiyZsF1_NVCRs&controls=0&autoplay=1&mute=1&playsinline=1&loop=1&playlist=${videoId}`;
 
   return (
@@ -24,10 +25,10 @@ export const HeroVideoPlayer: React.FC<HeroVideoPlayerProps> = ({
       }}
       className={`bg-zinc-950 rounded-sm border border-zinc-200/80 shadow-2xs ${className}`}
     >
-      {/* 指定された YouTube iframe を JSX 正式記法で直接描画 */}
       <iframe
         src={embedUrl}
         title="YouTube video player"
+        loading={lazy ? "lazy" : "eager"}
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
         allowFullScreen
         referrerPolicy="strict-origin-when-cross-origin"

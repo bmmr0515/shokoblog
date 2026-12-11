@@ -4,7 +4,6 @@
 
 :root {
   --font-sans: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
-  --font-maru-gothic: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
   --bg-primary: #FFFDF7;
 }
 
@@ -18,7 +17,7 @@ body {
 
 /* 丸みのある上品な和文タイポグラフィ */
 .font-maru {
-  font-family: var(--font-maru-gothic);
+  font-family: var(--font-maru-gothic), 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', sans-serif;
 }
 
 /* Strict Clean Scrollbar */

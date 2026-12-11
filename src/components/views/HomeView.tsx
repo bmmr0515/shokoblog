@@ -328,7 +328,7 @@ export function HomeView() {
           </div>
 
           <div className="bg-[#191919] p-2.5 sm:p-4 rounded-xl border border-[#F0E4CE] shadow-2xs space-y-3">
-            <HeroVideoPlayer videoId={LATEST_MOVIE_ID} />
+            <HeroVideoPlayer videoId={LATEST_MOVIE_ID} lazy />
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2 text-xs text-zinc-300">
               <div className="flex items-center gap-2">

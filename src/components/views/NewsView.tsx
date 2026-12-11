@@ -11,6 +11,7 @@ import { Newspaper } from "lucide-react";
 import { sortItemsByDate } from "@/lib/date-sort";
 
 import { AdSenseAd } from "@/components/ads/AdSenseAd";
+import { RelatedHubLinks } from "@/components/RelatedHubLinks";
 
 function filterNewsItems(all: LinkItem[]): LinkItem[] {
   const newsList = all.filter(
@@ -74,6 +75,12 @@ export function NewsView() {
               </div>
             </>
           )}
+
+          {/* ニュースから関連する活動記録・テーマまとめへ誘導 */}
+          <RelatedHubLinks
+            title="ニュースとあわせて見たい活動記録・まとめ"
+            subtitle="EXPLORE MORE ARCHIVES"
+          />
 
           {/* 一覧末尾の広告スロット */}
           <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_NEWS} />

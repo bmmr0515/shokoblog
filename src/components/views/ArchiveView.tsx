@@ -7,6 +7,7 @@ import { getLinkItems } from "@/lib/store";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Sidebar } from "@/components/Sidebar";
 import { ArticleListWithAds } from "@/components/ArticleListWithAds";
+import { RelatedHubLinks } from "@/components/RelatedHubLinks";
 import { Calendar } from "lucide-react";
 
 interface ArchiveViewProps {
@@ -40,7 +41,7 @@ export function ArchiveView({ yearNum }: ArchiveViewProps) {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="lg:col-span-2">
+        <div className="lg:col-span-2 space-y-6">
           {yearItems.length === 0 ? (
             <div className="bg-white rounded-2xl p-12 text-center border border-shoko-beige-border text-shoko-text-sub">
               {yearNum}年の登録記事はまだありません。
@@ -48,6 +49,11 @@ export function ArchiveView({ yearNum }: ArchiveViewProps) {
           ) : (
             <ArticleListWithAds items={yearItems} />
           )}
+
+          <RelatedHubLinks
+            title="テーマ別まとめ・活動年表を見る"
+            subtitle="RELATED GUIDES"
+          />
         </div>
 
         <div>

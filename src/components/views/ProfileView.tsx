@@ -6,6 +6,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { getLinkItems } from "@/lib/store";
 import { INITIAL_LINK_ITEMS } from "@/data/mockData";
 import { LinkItem } from "@/types/blog";
+import { RelatedHubLinks } from "@/components/RelatedHubLinks";
 import { ExternalLink, Award, Trophy, User, Heart, Sparkles, Flame, Users } from "lucide-react";
 
 export function ProfileView() {
@@ -211,6 +212,38 @@ export function ProfileView() {
               ))}
             </div>
           </div>
+
+          {/* 4. プロフィールから関連テーマまとめ・年表・検定へ誘導 */}
+          <RelatedHubLinks
+            title="プロフィールから気になる活動記録を詳しく見る"
+            subtitle="EXPLORE BY THEME"
+            links={[
+              {
+                href: "/category/%E3%83%99%E3%82%A4%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA",
+                label: "横浜DeNAベイスターズまとめ",
+                badge: "BASEBALL",
+                description: "BAY☆スタ連載・始球式・プロ野球ニュースMCなど野球関連の記録",
+              },
+              {
+                href: "/category/%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84",
+                label: "マラソン・スポーツ活動記録",
+                badge: "MARATHON",
+                description: "東京マラソン2023サブ4達成・横浜マラソン・SASUKE挑戦の記録",
+              },
+              {
+                href: "/category/%E3%83%86%E3%83%AC%E3%83%93%E3%83%BB%E3%83%A9%E3%82%B8%E3%82%AA",
+                label: "テレビ・ラジオ出演情報まとめ",
+                badge: "TV / RADIO",
+                description: "地上波バラエティ・大型音楽特番・レギュラー番組の出演記録",
+              },
+              {
+                href: "/history",
+                label: "HISTORY（2017〜現在の年表）",
+                badge: "TIMELINE",
+                description: "ダンス未経験から東京ドーム・紅白決定までの軌跡を映像で辿る",
+              },
+            ]}
+          />
 
         </div>
 

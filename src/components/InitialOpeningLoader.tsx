@@ -50,9 +50,9 @@ export const InitialOpeningLoader: React.FC = () => {
         <div className="text-[10px] sm:text-xs tracking-widest text-[#F6C744] font-bold uppercase font-sans">
           瀧脇笙古 非公式ファンサイト
         </div>
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-maru font-extrabold text-white tracking-tight">
+        <p className="text-3xl sm:text-4xl lg:text-5xl font-maru font-extrabold text-white tracking-tight">
           しょこらの部屋
-        </h1>
+        </p>
       </div>
     </div>
   );

@@ -11,6 +11,7 @@ import { FileText } from "lucide-react";
 import { sortItemsByDate } from "@/lib/date-sort";
 
 import { AdSenseAd } from "@/components/ads/AdSenseAd";
+import { RelatedHubLinks } from "@/components/RelatedHubLinks";
 
 function filterArticleItems(all: LinkItem[]): LinkItem[] {
   const articleList = all.filter((i) => i.contentType !== "youtube" && !i.youtubeURL && i.category !== "YouTube");
@@ -68,6 +69,12 @@ export function ArticlesView() {
               </div>
             </>
           )}
+
+          {/* 記事一覧からテーマ別の活動記録・年表へ誘導 */}
+          <RelatedHubLinks
+            title="テーマ別の独自まとめ・活動年表を見る"
+            subtitle="FEATURED TOPIC GUIDES"
+          />
 
           {/* 一覧末尾の広告スロット */}
           <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLES} />
