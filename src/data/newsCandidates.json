@@ -1,7 +1,50 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-11T08:32:21+09:00",
+  "lastRunAtJst": "2026-12-11T09:16:21+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-schedule-12393",
+      "title": "小学館「美的 2027年2月号」※＝LOVE",
+      "category": "ニュース",
+      "sourceUrl": "https://equal-love.jp/schedule/detail/12393",
+      "sourceName": "小学館 / ＝LOVE Official",
+      "publishedAt": "2026-12-11",
+      "eventDate": "2026-12-22",
+      "summary": "＝LOVE公式スケジュール掲載。＝LOVEが表紙を担当。放送・発売日: 2026-12-22／放送局・出版社: 小学館／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 80,
+      "sourceKind": "equal_love_schedule",
+      "sourceArticleId": "equal-love-schedule:12393",
+      "detectedAtJst": "2026-12-11T09:16:21+09:00",
+      "verificationNotes": "＝LOVE公式SCHEDULE詳細ページを直接取得し一次情報で確認済み",
+      "evidenceUrls": [
+        "https://equal-love.jp/schedule/detail/12393"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-schedule-12393",
+        "title": "小学館「美的 2027年2月号」※＝LOVE",
+        "sourceName": "小学館 / ＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/schedule/detail/12393",
+        "publishedDate": "2026-12-11",
+        "year": 2026,
+        "category": "ニュース",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "ニュース",
+          "美的"
+        ],
+        "description": "＝LOVE公式スケジュール掲載。＝LOVEが表紙を担当。放送・発売日: 2026-12-22／放送局・出版社: 小学館／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "magazine",
+        "verified": true,
+        "lastCheckedAt": "2026-12-11T09:16:21+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
     {
       "articleId": "auto-equal-love-news-12530",
       "title": "【出演情報】テレビ朝日系「くりぃむクイズ ミラクル9」※音嶋莉沙、瀧脇笙古",
