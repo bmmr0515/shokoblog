@@ -1,4 +1,4 @@
-name: Daily News Collector & Draft PR
+name: Daily News Auto Collector & Publisher
 
 on:
   schedule:
@@ -7,36 +7,36 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run（ファイル更新・PR作成を行わない）'
+        description: 'ドライラン（収集・検証・ビルド確認のみ行い、mainへ反映しない）'
         required: false
         default: false
         type: boolean
+      max_publish:
+        description: '今回1回の自動公開上限件数（空欄時は newsCollectorConfig.json の値を使用）'
+        required: false
+        default: ''
+        type: string
       lookback_days:
         description: '過去何日以内の新着を対象にするか（遅延耐性）'
         required: false
         default: '14'
         type: string
-      seed_urls:
-        description: '追加で照合したいURL（カンマ区切り・任意）'
-        required: false
-        default: ''
-        type: string
 
-# 同時実行によるブランチ・PR競合を防止
+# 同時実行による競合を防止
 concurrency:
   group: daily-news-collector
   cancel-in-progress: false
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
-  collect-news:
+  auto-collect-and-publish:
     runs-on: ubuntu-latest
     env:
       TZ: Asia/Tokyo
-      PR_BRANCH: auto/news-candidates
+      # リポジトリ変数 AUTO_PUBLISH_ENABLED=false で即座に自動公開を停止可能
+      AUTO_PUBLISH_ENABLED: ${{ vars.AUTO_PUBLISH_ENABLED || 'true' }}
 
     steps:
       - name: Checkout main repository
@@ -53,87 +53,79 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Sync existing open PR branch state if present
-        id: sync_branch
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          OPEN_PR_NUMBER=$(gh pr list --base main --head "$PR_BRANCH" --state open --json number --jq '.[0].number // empty')
-          echo "open_pr_number=$OPEN_PR_NUMBER" >> "$GITHUB_OUTPUT"
-          if [ -n "$OPEN_PR_NUMBER" ]; then
-            echo "既存のオープンPR #$OPEN_PR_NUMBER を検出しました。既存候補ファイルを引き継いで重複収集を防止します。"
-            git fetch origin "$PR_BRANCH" || true
-            git checkout "origin/$PR_BRANCH" -- src/data/newsCandidates.json src/data/publishedAutoNews.json || true
-          else
-            echo "既存のオープンPRはありません。main ブランチ基準で収集を開始します。"
-          fi
-
-      - name: Run news collector
+      - name: Run news collector & strict fact verification
         id: collect
         run: |
           ARGS="--lookback=${{ inputs.lookback_days || '14' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             ARGS="$ARGS --dry-run"
           fi
-          if [ -n "${{ inputs.seed_urls }}" ]; then
-            ARGS="$ARGS --seed-urls=${{ inputs.seed_urls }}"
+          if [ -n "${{ inputs.max_publish }}" ]; then
+            ARGS="$ARGS --max-publish=${{ inputs.max_publish }}"
           fi
           npx tsx scripts/news-collector/index.ts $ARGS
 
-      - name: Run TypeScript type check on updated draft data
-        if: steps.collect.outputs.should_create_pr == 'true' && inputs.dry_run != true
+      - name: Guard - Ensure ONLY allowed data files were modified
+        run: |
+          CHANGED_FILES=$(git diff --name-only)
+          if [ -n "$CHANGED_FILES" ]; then
+            echo "変更ファイル一覧:"
+            echo "$CHANGED_FILES"
+            while IFS= read -r file; do
+              if [ "$file" != "src/data/publishedAutoNews.json" ] && [ "$file" != "src/data/newsCandidates.json" ]; then
+                echo "❌ 安全停止: 許可されていないファイルが変更されています: $file"
+                exit 1
+              fi
+            done <<< "$CHANGED_FILES"
+          fi
+          echo "✅ 変更ファイルホワイトリスト検証OK"
+
+      - name: Gate 1 - Validate JSON schema, domain rules & no deletions
+        run: npm run news:validate -- --check-no-deletions-from-git
+
+      - name: Gate 2 - Run collector unit & integration tests
+        run: npm run news:test
+
+      - name: Gate 3 - Run TypeScript type check
         run: npx tsc --noEmit
 
-      - name: Upload collector run logs (artifact)
+      - name: Gate 4 - Run Next.js production build
+        if: steps.collect.outputs.should_commit == 'true' || inputs.dry_run == true
+        run: npm run build
+
+      - name: Upload execution logs & publish summary (artifact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: news-collector-logs-${{ github.run_id }}
+          name: news-auto-publish-logs-${{ github.run_id }}
           path: |
             reports/news-collector-latest.json
-            reports/pr-body.md
-            reports/pr-title.txt
+            reports/auto-publish-summary.md
+            reports/commit-title.txt
           retention-days: 30
           if-no-files-found: warn
 
-      - name: Create or update Pull Request (never push directly to main)
-        if: steps.collect.outputs.should_create_pr == 'true' && inputs.dry_run != true
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit and push verified data to main (triggers Vercel Production deploy)
+        if: steps.collect.outputs.should_commit == 'true' && inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git checkout -B "$PR_BRANCH"
-          git add src/data/newsCandidates.json src/data/publishedAutoNews.json
-
+          git add src/data/publishedAutoNews.json src/data/newsCandidates.json
           if git diff --staged --quiet; then
-            echo "データ差分がないため空のPRは作成しません。"
+            echo "反映すべきデータ差分はありません。"
             exit 0
           fi
 
-          RUN_DATE="${{ steps.collect.outputs.run_date_jst }}"
-          git commit -m "chore(news): 新着記事候補を自動収集 (${RUN_DATE})"
-          git push --force-with-lease origin "$PR_BRANCH"
+          COMMIT_TITLE=$(cat reports/commit-title.txt)
+          git commit -m "$COMMIT_TITLE"
+          git pull --rebase origin main
+          git push origin main
 
-          PR_TITLE=$(cat reports/pr-title.txt)
-          OPEN_PR_NUMBER="${{ steps.sync_branch.outputs.open_pr_number }}"
+          echo "✅ 検証済み記事データを main ブランチへ自動反映しました（Vercel Production 自動デプロイ開始）"
+          echo "公開サイトURL: https://shokoblog.vercel.app/"
 
-          if [ -n "$OPEN_PR_NUMBER" ]; then
-            echo "既存PR #$OPEN_PR_NUMBER を更新します（重複PR作成を防止）。"
-            gh pr edit "$OPEN_PR_NUMBER" \
-              --title "$PR_TITLE" \
-              --body-file reports/pr-body.md
-          else
-            echo "新規レビューPRを作成します。"
-            gh pr create \
-              --base main \
-              --head "$PR_BRANCH" \
-              --title "$PR_TITLE" \
-              --body-file reports/pr-body.md
-          fi
-
-      - name: Skip PR creation when 0 new candidates
-        if: steps.collect.outputs.should_create_pr != 'true'
+      - name: Skip main push (dry-run or no updates)
+        if: steps.collect.outputs.should_commit != 'true' || inputs.dry_run == true
         run: |
-          echo "新着・更新・要確認候補が0件のため、空のPull Requestは作成しませんでした。"
+          echo "dry_run=${{ inputs.dry_run }} / should_commit=${{ steps.collect.outputs.should_commit }} のため main への反映はスキップしました。"

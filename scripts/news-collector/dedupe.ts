@@ -101,10 +101,30 @@ export class DuplicateDetector {
   public classify(
     item: RawFetchedItem,
     referenceDate: Date,
-    lookbackDays: number
+    lookbackDays: number,
+    scheduleForwardDays = 31
   ): DuplicateDecision {
-    // 0. 過去記事の誤登録防止（ルックバック期間外は除外）
-    if (!isWithinLookbackWindow(item.publishedAt, referenceDate, lookbackDays)) {
+    // 0. 過去記事の誤登録防止
+    if (item.sourceKind === "equal_love_schedule") {
+      // 公式スケジュールは eventDate が今日〜今後 scheduleForwardDays 日以内の予定のみ対象
+      if (!item.eventDate || !/^\d{4}-\d{2}-\d{2}$/.test(item.eventDate)) {
+        return {
+          kind: "stale_past",
+          duplicateOf: null,
+          reason: "公式スケジュールでイベント日が特定できないため除外",
+        };
+      }
+      const eventMs = new Date(`${item.eventDate}T23:59:59+09:00`).getTime();
+      const nowMs = referenceDate.getTime();
+      const maxFutureMs = nowMs + scheduleForwardDays * 24 * 60 * 60 * 1000;
+      if (eventMs < nowMs || eventMs > maxFutureMs) {
+        return {
+          kind: "stale_past",
+          duplicateOf: null,
+          reason: `スケジュール開催日(${item.eventDate})が対象範囲（今日〜${scheduleForwardDays}日後）外のため除外`,
+        };
+      }
+    } else if (!isWithinLookbackWindow(item.publishedAt, referenceDate, lookbackDays)) {
       return {
         kind: "stale_past",
         duplicateOf: null,
@@ -169,10 +189,25 @@ export class DuplicateDetector {
               "fns歌謡祭",
               "ベストアーティスト",
               "相川七瀬",
+              "beyondkyun",
+              "美的",
+              "flash",
+              "cdtv",
+              "紅白歌合戦",
+              "superlive",
             ].includes(t)
           ));
 
       if (!isStrongTitleMatch && !isSameEventMatch) continue;
+
+      // 公式スケジュールは既存NEWSの別ページであることが多いため、同一イベントなら続報ではなく重複として扱う
+      if (item.sourceKind === "equal_love_schedule") {
+        return {
+          kind: "duplicate",
+          duplicateOf: rec.id,
+          reason: `公式スケジュールが既存記事(${rec.id})と同一イベントのため重複除外`,
+        };
+      }
 
       // 候補台帳（未公開）に既に同じ話題がある場合は重複として1件に集約
       if (rec.origin === "candidate") {

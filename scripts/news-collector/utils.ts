@@ -290,6 +290,12 @@ export function extractEventSignatureTokens(text: string): string[] {
     "横浜マラソン",
     "相川七瀬",
     "bigbang対談",
+    "beyondkyun",
+    "美的",
+    "flash",
+    "superlive",
+    "ミュージックステーション",
+    "mステ",
   ];
   for (const kw of knownEvents) {
     if (normalized.includes(kw)) {

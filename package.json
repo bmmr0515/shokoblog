@@ -13,6 +13,7 @@
     "content:reject": "npx tsx scripts/manage-content.ts reject",
     "news:collect": "npx tsx scripts/news-collector/index.ts",
     "news:collect:dry": "npx tsx scripts/news-collector/index.ts --dry-run",
+    "news:validate": "npx tsx scripts/news-collector/validate.ts",
     "news:test": "npx tsx --test scripts/news-collector/news-collector.test.ts"
   },
   "dependencies": {

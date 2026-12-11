@@ -1,84 +1,124 @@
 import type { CollectorRunReport, NewsCandidate } from "./types";
 
+const SITE_BASE_URL = "https://shokoblog.vercel.app";
+
 function escapeMd(text: string): string {
   return text.replace(/\|/g, "\\|").replace(/\n/g, " ");
 }
 
-function renderCandidateTable(candidates: NewsCandidate[]): string {
+function getPublishedPageUrls(category: string): string {
+  if (category === "YouTube") {
+    return `${SITE_BASE_URL}/youtube`;
+  }
+  if (
+    category === "ニュース" ||
+    category === "公式情報" ||
+    category === "テレビ・ラジオ"
+  ) {
+    return `${SITE_BASE_URL}/news , ${SITE_BASE_URL}/articles`;
+  }
+  return `${SITE_BASE_URL}/articles`;
+}
+
+function renderCandidateTable(
+  candidates: NewsCandidate[],
+  showPublicUrl = false
+): string {
   if (candidates.length === 0) {
     return "_該当なし_\n";
   }
 
-  const lines = [
-    "| 区分 | 関連度 | 発表日 | 放送/開催日 | タイトル | 検証状態 | 出典 |",
-    "| :--- | :---: | :---: | :---: | :--- | :---: | :--- |",
-  ];
+  const header = showPublicUrl
+    ? "| 区分 | 関連度 | 発表日 | 放送/開催日 | タイトル | 公開先URL | 出典 |"
+    : "| 区分 | 関連度 | 発表日 | 放送/開催日 | タイトル | 検証状態 | 出典 |";
+  const sep = showPublicUrl
+    ? "| :--- | :---: | :---: | :---: | :--- | :--- | :--- |"
+    : "| :--- | :---: | :---: | :---: | :--- | :---: | :--- |";
+
+  const lines = [header, sep];
 
   for (const c of candidates) {
     const kindLabel =
-      c.reviewStatus === "update_candidate"
-        ? `続報更新 (${c.duplicateOf ?? "-"})`
-        : c.verificationStatus === "verified"
-          ? "新規（公開下書き済）"
-          : "要確認（公開保留）";
-    lines.push(
-      `| ${kindLabel} | ${c.relevanceScore} | ${c.publishedAt} | ${c.eventDate ?? "-"} | ${escapeMd(c.title)} | \`${c.verificationStatus}\` | [${escapeMd(c.sourceName)}](${c.sourceUrl}) |`
-    );
+      c.reviewStatus === "auto_published"
+        ? "自動公開"
+        : c.reviewStatus === "update_candidate"
+          ? `続報保留 (${c.duplicateOf ?? "-"})`
+          : c.verificationStatus === "verified"
+            ? "次回繰り越し"
+            : "要確認（保留）";
+
+    if (showPublicUrl) {
+      lines.push(
+        `| ${kindLabel} | ${c.relevanceScore} | ${c.publishedAt} | ${c.eventDate ?? "-"} | ${escapeMd(c.title)} | ${getPublishedPageUrls(c.category)} | [${escapeMd(c.sourceName)}](${c.sourceUrl}) |`
+      );
+    } else {
+      lines.push(
+        `| ${kindLabel} | ${c.relevanceScore} | ${c.publishedAt} | ${c.eventDate ?? "-"} | ${escapeMd(c.title)} | \`${c.verificationStatus}\` | [${escapeMd(c.sourceName)}](${c.sourceUrl}) |`
+      );
+    }
   }
 
   return `${lines.join("\n")}\n`;
 }
 
 export function buildPrTitle(report: CollectorRunReport): string {
-  const newCount = report.newCandidates.length;
-  const verifyCount = report.needsVerificationCandidates.length;
-  const updateCount = report.updateCandidates.length;
-  return `chore(news): 新着記事候補の自動収集 (${report.runDateJst} / 新規${newCount}・要確認${verifyCount}・更新${updateCount})`;
+  return `chore(news): 自動公開・収集レポート (${report.runDateJst} / 公開${report.autoPublishedCandidates.length}・保留${report.needsVerificationCandidates.length + report.updateCandidates.length})`;
 }
 
 export function buildPrBody(report: CollectorRunReport): string {
   const sections: string[] = [];
 
-  sections.push(`# しょこらの部屋｜新着記事候補レビュー PR`);
+  sections.push(`# しょこらの部屋｜ニュース自動収集・自動公開 実行ログ`);
   sections.push(
-    `- **取得日時（JST）**: \`${report.runAtJst}\`\n- **収集対象期間**: 過去 ${report.lookbackDays} 日間（遅延耐性あり・過去記事誤登録防止）\n- **公開承認ルール**: この PR が \`main\` にマージされるまで本番サイトには反映されません。`
+    [
+      `- **実行日時（JST）**: \`${report.runAtJst}\``,
+      `- **モード**: \`${report.dryRun ? "DRY RUN（本番反映なし）" : report.autoPublishEnabled ? "AUTO PUBLISH（全テスト通過後に自動公開）" : "STOPPED（自動公開停止スイッチ有効）"}\``,
+      `- **1回あたりの公開上限**: 最大 \`${report.maxPublishPerRun}\` 件`,
+      `- **サイトURL**: ${SITE_BASE_URL}/`,
+    ].join("\n")
   );
 
-  // 1. 新規記事候補（一次確認済み・公開下書き反映済み）
-  sections.push(`## 1. 新規記事候補（一次確認済み・マージで公開対象）`);
-  sections.push(renderCandidateTable(report.newCandidates));
-
-  // 2. 要確認候補（二次報道・SNS直接確認待ち・公開保留）
-  sections.push(`## 2. 要確認候補（一次確認待ち・公開データ未反映）`);
-  if (report.needsVerificationCandidates.length > 0) {
+  if (report.abortedReason) {
     sections.push(
-      `> [!WARNING]\n> 以下の候補は二次報道またはSNS投稿引用のため、\`src/data/publishedAutoNews.json\`（公開データ）には**含めていません**。運営者が本人公式SNS（Instagram/X）や一次出典を確認できた場合のみ公開データへ追記してください。\n`
+      `> [!CAUTION]\n> **異常検知または安全停止により自動公開を中止しました**: ${report.abortedReason}`
     );
   }
-  sections.push(renderCandidateTable(report.needsVerificationCandidates));
 
-  // 3. 既存記事の更新候補（続報）
-  sections.push(`## 3. 既存記事の更新候補（続報検出）`);
-  sections.push(renderCandidateTable(report.updateCandidates));
+  // 1. 今回自動公開した記事（またはドライラン時の公開予定記事）
+  const publishHeading = report.dryRun
+    ? "## 1. 自動公開対象（DRY RUN のため未反映）"
+    : "## 1. 本番自動公開した記事";
+  sections.push(publishHeading);
+  sections.push(renderCandidateTable(report.autoPublishedCandidates, true));
 
-  // 4. 公開用の下書き（確認済み新規候補の詳細）
-  sections.push(`## 4. 公開用下書き詳細`);
-  if (report.newCandidates.length === 0) {
-    sections.push(`_今回、公開用下書き（\`publishedAutoNews.json\`）に追加された記事はありません。_\n`);
-  } else {
-    for (const c of report.newCandidates) {
+  if (report.autoPublishedCandidates.length > 0) {
+    for (const c of report.autoPublishedCandidates) {
       sections.push(`### ${escapeMd(c.title)}`);
       sections.push(`- **articleId**: \`${c.articleId}\``);
-      sections.push(`- **カテゴリ**: \`${c.category}\``);
-      sections.push(`- **発表日**: \`${c.publishedAt}\` ／ **放送・開催日**: \`${c.eventDate ?? "未定・記載なし"}\``);
+      sections.push(`- **公開URL**: ${getPublishedPageUrls(c.category)} （トップ: ${SITE_BASE_URL}/）`);
+      sections.push(`- **発表日**: \`${c.publishedAt}\` ／ **放送・発売・開催日**: \`${c.eventDate ?? "記載なし"}\``);
       sections.push(`- **出典URL**: ${c.sourceUrl}`);
       sections.push(`- **検証根拠**: ${c.verificationNotes}`);
-      sections.push(`- **概要下書き**: ${c.summary}\n`);
+      sections.push(`- **公開概要**: ${c.summary}\n`);
     }
   }
 
-  // 5. 自動検証結果・ソース別取得結果
-  sections.push(`## 5. 自動検証・取得ステータス`);
+  // 2. 1日上限による次回繰り越し
+  if (report.deferredByLimitCandidates.length > 0) {
+    sections.push(`## 2. 1日上限超過による次回繰り越し（翌朝8:00に自動処理）`);
+    sections.push(renderCandidateTable(report.deferredByLimitCandidates, false));
+  }
+
+  // 3. 公開保留（要確認：GoogleニュースRSS・SNS未確認・出典未直接確認）
+  sections.push(`## 3. 公開保留台帳への追加（要確認・本番未公開）`);
+  sections.push(renderCandidateTable(report.needsVerificationCandidates, false));
+
+  // 4. 既存記事の続報・更新候補（自動上書きせず保留）
+  sections.push(`## 4. 既存記事の続報候補（自動上書きせず保留）`);
+  sections.push(renderCandidateTable(report.updateCandidates, false));
+
+  // 5. 取得ソース別ステータス
+  sections.push(`## 5. 取得ソース別ステータス・重複除外`);
   const statusLines = [
     "| 取得元 | ステータス | 取得件数 | 抽出件数 | 詳細 |",
     "| :--- | :---: | :---: | :---: | :--- |",
@@ -90,7 +130,7 @@ export function buildPrBody(report: CollectorRunReport): string {
   }
   sections.push(statusLines.join("\n"));
   sections.push(
-    `\n- **重複として自動除外**: ${report.skippedDuplicates.length} 件\n- **過去記事として自動除外**: ${report.skippedStaleCount} 件`
+    `\n- **重複として自動除外**: ${report.skippedDuplicates.length} 件\n- **期間外（過去記事等）として除外**: ${report.skippedStaleCount} 件`
   );
 
   if (report.warnings.length > 0) {
@@ -98,12 +138,6 @@ export function buildPrBody(report: CollectorRunReport): string {
       `\n### 警告事項\n${report.warnings.map((w) => `- ⚠️ ${w}`).join("\n")}`
     );
   }
-
-  // 6. 承認手順チェックリスト
-  sections.push(`## 6. 運営者承認手順`);
-  sections.push(
-    `- [ ] 出典URLと事実関係（発表日・放送日・出演者）に誤りがないことを確認する\n- [ ] 不要な記事・表現修正が必要な場合は、このPRブランチ上の \`src/data/publishedAutoNews.json\` を編集する\n- [ ] 「要確認候補」を公開する場合は、一次出典（本人公式Instagram/X等）を確認したうえで \`src/data/publishedAutoNews.json\` に追記する\n- [ ] 問題なければ **Merge pull request** を押す（Vercel Production へ自動デプロイされます）`
-  );
 
   return sections.join("\n\n");
 }

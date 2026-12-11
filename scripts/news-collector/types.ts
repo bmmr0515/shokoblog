@@ -6,6 +6,7 @@ export type VerificationStatus =
   | "unverified";
 
 export type ReviewStatus =
+  | "auto_published"
   | "pending_review"
   | "update_candidate"
   | "approved"
@@ -17,6 +18,17 @@ export type SourceKind =
   | "youtube_official_rss"
   | "google_news_rss"
   | "manual_seed";
+
+export interface NewsCollectorConfig {
+  autoPublishEnabled: boolean;
+  maxPublishPerRun: number;
+  lookbackDays: number;
+  scheduleForwardDays: number;
+  maxAllowedCandidatesPerRun: number;
+  minAutoPublishRelevanceScore: number;
+  allowedAutoPublishSourceKinds: SourceKind[];
+  allowedAutoPublishDomains: string[];
+}
 
 export interface NewsCandidate {
   articleId: string;
@@ -37,7 +49,7 @@ export interface NewsCandidate {
   detectedAtJst: string;
   verificationNotes: string;
   evidenceUrls: string[];
-  draftLinkItem: LinkItem | null; // verified かつ新規候補のみ公開用下書きを生成
+  draftLinkItem: LinkItem | null;
 }
 
 export interface NewsCandidatesStore {
@@ -58,6 +70,7 @@ export interface RawFetchedItem {
   contentType: ContentType;
   tags: string[];
   verificationStatus: VerificationStatus;
+  directSourceVerified?: boolean;
   verificationNotes: string;
   evidenceUrls: string[];
   relevanceScore: number;
@@ -87,7 +100,11 @@ export interface CollectorRunReport {
   runDateJst: string;
   lookbackDays: number;
   dryRun: boolean;
+  autoPublishEnabled: boolean;
+  maxPublishPerRun: number;
   sourceResults: SourceFetchResult[];
+  autoPublishedCandidates: NewsCandidate[];
+  deferredByLimitCandidates: NewsCandidate[];
   newCandidates: NewsCandidate[];
   updateCandidates: NewsCandidate[];
   needsVerificationCandidates: NewsCandidate[];
@@ -98,7 +115,9 @@ export interface CollectorRunReport {
     reason: string;
   }>;
   skippedStaleCount: number;
+  shouldCommitChanges: boolean;
   shouldCreateOrUpdatePr: boolean;
   hasCriticalFailure: boolean;
+  abortedReason: string | null;
   warnings: string[];
 }

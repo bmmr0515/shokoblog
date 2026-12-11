@@ -1,0 +1,17 @@
+{
+  "autoPublishEnabled": true,
+  "maxPublishPerRun": 3,
+  "lookbackDays": 14,
+  "scheduleForwardDays": 31,
+  "maxAllowedCandidatesPerRun": 20,
+  "minAutoPublishRelevanceScore": 75,
+  "allowedAutoPublishSourceKinds": [
+    "equal_love_news",
+    "equal_love_schedule",
+    "youtube_official_rss"
+  ],
+  "allowedAutoPublishDomains": [
+    "equal-love.jp",
+    "www.youtube.com"
+  ]
+}

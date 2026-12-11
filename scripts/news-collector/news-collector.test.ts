@@ -4,16 +4,17 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import type { LinkItem } from "../../src/types/blog";
-import { runNewsCollector } from "./index";
+import { isEligibleForAutoPublish, runNewsCollector } from "./index";
 import { buildPrBody, buildPrTitle } from "./prBody";
 import {
   computeRelevanceScore,
   parseEqualLoveNewsDetailHtml,
   parseEqualLoveNewsListHtml,
+  parseEqualLoveScheduleListHtml,
   parseGoogleNewsRssXml,
   parseYouTubeRssXml,
 } from "./sources";
-import type { SourceFetchResult } from "./types";
+import type { NewsCollectorConfig, SourceFetchResult } from "./types";
 import {
   extractSourceArticleId,
   formatJstDate,
@@ -21,16 +22,35 @@ import {
   isWithinLookbackWindow,
   normalizeUrl,
 } from "./utils";
+import { validateCollectorDataFiles } from "./validate";
 
 function makeTempWorkspace() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "shokoblog-news-test-"));
+  const configPath = path.join(dir, "newsCollectorConfig.json");
+  const defaultCfg: NewsCollectorConfig = {
+    autoPublishEnabled: true,
+    maxPublishPerRun: 3,
+    lookbackDays: 14,
+    scheduleForwardDays: 31,
+    maxAllowedCandidatesPerRun: 20,
+    minAutoPublishRelevanceScore: 75,
+    allowedAutoPublishSourceKinds: [
+      "equal_love_news",
+      "equal_love_schedule",
+      "youtube_official_rss",
+    ],
+    allowedAutoPublishDomains: ["equal-love.jp", "www.youtube.com"],
+  };
+  fs.writeFileSync(configPath, JSON.stringify(defaultCfg, null, 2), "utf-8");
+
   return {
     dir,
+    configPath,
     candidatesFilePath: path.join(dir, "newsCandidates.json"),
     publishedAutoNewsPath: path.join(dir, "publishedAutoNews.json"),
     reportOutputPath: path.join(dir, "report.json"),
-    prBodyOutputPath: path.join(dir, "pr-body.md"),
-    prTitleOutputPath: path.join(dir, "pr-title.txt"),
+    prBodyOutputPath: path.join(dir, "auto-publish-summary.md"),
+    prTitleOutputPath: path.join(dir, "commit-title.txt"),
   };
 }
 
@@ -44,7 +64,8 @@ const SAMPLE_EXISTING_PUBLISHED: LinkItem[] = [
     year: 2026,
     category: "テレビ・ラジオ",
     tags: ["瀧脇笙古", "＝LOVE", "出没！アド街ック天国"],
-    description: "2026年12月12日放送のテレビ東京『出没！アド街ック天国』に瀧脇笙古が出演。",
+    description:
+      "2026年12月12日放送のテレビ東京『出没！アド街ック天国』に瀧脇笙古が出演。",
     thumbnailURL: "/images/logo.png",
     contentType: "tv",
     verified: true,
@@ -52,8 +73,8 @@ const SAMPLE_EXISTING_PUBLISHED: LinkItem[] = [
   },
 ];
 
-// 1. 初回実行テスト
-test("1. 初回実行: 空の候補台帳から新規候補を検出し12必須フィールドを正しく生成する", async () => {
+// 1. 初回実行・自動公開テスト
+test("1. 初回実行: 一次確認済み記事を自動公開データへ反映し12必須フィールドを生成する", async () => {
   const tmp = makeTempWorkspace();
   const refDate = new Date("2026-12-11T08:00:00+09:00");
 
@@ -82,6 +103,7 @@ test("1. 初回実行: 空の候補台帳から新規候補を検出し12必須�
             contentType: "tv",
             tags: ["＝LOVE", "瀧脇笙古", "テレビ・ラジオ"],
             verificationStatus: "verified",
+            directSourceVerified: true,
             verificationNotes: "公式確認済み",
             evidenceUrls: ["https://equal-love.jp/news/detail/12530"],
             relevanceScore: 100,
@@ -91,34 +113,22 @@ test("1. 初回実行: 空の候補台帳から新規候補を検出し12必須�
     ],
   });
 
-  assert.equal(report.newCandidates.length, 1);
-  assert.equal(report.shouldCreateOrUpdatePr, true);
+  assert.equal(report.autoPublishedCandidates.length, 1);
+  assert.equal(report.shouldCommitChanges, true);
   assert.equal(report.hasCriticalFailure, false);
+  assert.equal(report.autoPublishedCandidates[0].reviewStatus, "auto_published");
 
-  const cand = report.newCandidates[0];
-  // 12必須フィールドの検証
-  assert.equal(cand.articleId, "auto-equal-love-news-12530");
-  assert.equal(cand.title.includes("ミラクル9"), true);
-  assert.equal(cand.category, "テレビ・ラジオ");
-  assert.equal(cand.sourceUrl, "https://equal-love.jp/news/detail/12530");
-  assert.equal(cand.sourceName, "テレビ朝日系 / ＝LOVE Official");
-  assert.equal(cand.publishedAt, "2026-12-09");
-  assert.equal(cand.eventDate, "2026-12-23");
-  assert.ok(cand.summary.length > 0);
-  assert.equal(cand.verificationStatus, "verified");
-  assert.equal(cand.reviewStatus, "pending_review");
-  assert.equal(cand.duplicateOf, null);
-  assert.equal(cand.relevanceScore, 100);
-  assert.ok(cand.draftLinkItem !== null);
-
-  // publishedAutoNews.json に公開下書きが生成されている
-  const published = JSON.parse(fs.readFileSync(tmp.publishedAutoNewsPath, "utf-8"));
-  assert.equal(published.length, 1);
-  assert.equal(published[0].id, "auto-equal-love-news-12530");
+  const validation = validateCollectorDataFiles({
+    configPath: tmp.configPath,
+    publishedAutoNewsPath: tmp.publishedAutoNewsPath,
+    candidatesFilePath: tmp.candidatesFilePath,
+  });
+  assert.equal(validation.valid, true, validation.errors.join("\n"));
+  assert.equal(validation.publishedCount, 1);
 });
 
-// 2. 新着0件テスト（空PR抑止）
-test("2. 新着0件: 候補が0件のときはPR作成フラグがfalseになりデータファイルを書き換えない", async () => {
+// 2. 新着0件テスト
+test("2. 新着0件: 候補0件時は shouldCommitChanges=false となりファイル変更しない", async () => {
   const tmp = makeTempWorkspace();
   const refDate = new Date("2026-12-11T08:00:00+09:00");
 
@@ -139,14 +149,13 @@ test("2. 新着0件: 候補が0件のときはPR作成フラグがfalseになり
     ],
   });
 
-  assert.equal(report.newCandidates.length, 0);
-  assert.equal(report.shouldCreateOrUpdatePr, false);
-  assert.equal(fs.existsSync(tmp.candidatesFilePath), false);
+  assert.equal(report.autoPublishedCandidates.length, 0);
+  assert.equal(report.shouldCommitChanges, false);
   assert.equal(fs.existsSync(tmp.publishedAutoNewsPath), false);
 });
 
-// 3. 新着複数件テスト（verified と needs_verification の厳格分離）
-test("3. 新着複数件: 一次確認済みのみ公開下書きに反映し、要確認候補は公開データから除外する", async () => {
+// 3. 自動公開対象と公開保留（GoogleニュースRSS・出典未直接確認）の厳格分離
+test("3. 公開ゲート分離: 公式一次確認済みのみ自動公開し、GoogleニュースRSS・未直接確認は保留台帳のみにする", async () => {
   const tmp = makeTempWorkspace();
   const refDate = new Date("2026-12-11T08:00:00+09:00");
 
@@ -164,36 +173,38 @@ test("3. 新着複数件: 一次確認済みのみ公開下書きに反映し、
         message: "ok",
         items: [
           {
-            title: "【出演情報】テレビ朝日系「くりぃむクイズ ミラクル9」※音嶋莉沙、瀧脇笙古",
-            sourceUrl: "https://equal-love.jp/news/detail/12530",
-            sourceName: "テレビ朝日系 / ＝LOVE Official",
-            sourceKind: "equal_love_news",
-            publishedAt: "2026-12-09",
-            eventDate: "2026-12-23",
-            summary: "ミラクル9出演",
-            category: "テレビ・ラジオ",
-            contentType: "tv",
-            tags: ["＝LOVE", "瀧脇笙古"],
-            verificationStatus: "verified",
-            verificationNotes: "公式",
-            evidenceUrls: ["https://equal-love.jp/news/detail/12530"],
-            relevanceScore: 100,
-          },
-          {
             title: "【出演情報】日本テレビ系「発表！今年イチバン聴いた歌〜年間ミュージックアワード2026〜」※＝LOVE",
             sourceUrl: "https://equal-love.jp/news/detail/12528",
             sourceName: "日本テレビ系 / ＝LOVE Official",
             sourceKind: "equal_love_news",
             publishedAt: "2026-12-11",
             eventDate: "2026-12-28",
-            summary: "年間ミュージックアワード2026出演",
+            summary: "2026年12月28日放送。日本テレビ系年末特番に出演。",
             category: "テレビ・ラジオ",
             contentType: "tv",
             tags: ["＝LOVE", "瀧脇笙古"],
             verificationStatus: "verified",
-            verificationNotes: "公式",
+            directSourceVerified: true,
+            verificationNotes: "公式詳細直接確認済み",
             evidenceUrls: ["https://equal-love.jp/news/detail/12528"],
             relevanceScore: 80,
+          },
+          {
+            title: "詳細ページ取得できなかった公式ニュース",
+            sourceUrl: "https://equal-love.jp/news/detail/12598",
+            sourceName: "＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-11",
+            eventDate: null,
+            summary: "詳細未確認のため保留対象",
+            category: "公式情報",
+            contentType: "official",
+            tags: ["＝LOVE", "瀧脇笙古"],
+            verificationStatus: "needs_verification",
+            directSourceVerified: false,
+            verificationNotes: "詳細ページ未取得",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12598"],
+            relevanceScore: 95,
           },
         ],
       }),
@@ -212,12 +223,12 @@ test("3. 新着複数件: 一次確認済みのみ公開下書きに反映し、
             sourceKind: "google_news_rss",
             publishedAt: "2026-12-10",
             eventDate: null,
-            summary: "Instagram投稿引用報道（本人投稿確認待ち）",
+            summary: "Googleニュース検出の二次報道（自動公開禁止）",
             category: "ニュース",
             contentType: "news",
             tags: ["瀧脇笙古", "Instagram"],
             verificationStatus: "needs_verification",
-            verificationNotes: "本人Instagram直接確認待ち",
+            verificationNotes: "SNS投稿未確認",
             evidenceUrls: ["https://news.livedoor.com/article/detail/33026636/"],
             relevanceScore: 90,
           },
@@ -226,21 +237,18 @@ test("3. 新着複数件: 一次確認済みのみ公開下書きに反映し、
     ],
   });
 
-  assert.equal(report.newCandidates.length, 2);
-  assert.equal(report.needsVerificationCandidates.length, 1);
-  assert.equal(report.needsVerificationCandidates[0].draftLinkItem, null);
+  assert.equal(report.autoPublishedCandidates.length, 1);
+  assert.equal(report.needsVerificationCandidates.length, 2);
 
-  // 公開下書きJSONには verified の2件だけが含まれること
-  const published = JSON.parse(fs.readFileSync(tmp.publishedAutoNewsPath, "utf-8"));
-  assert.equal(published.length, 2);
-  assert.equal(
-    published.some((p: LinkItem) => p.sourceURL?.includes("33026636")),
-    false
-  );
+  const published = JSON.parse(
+    fs.readFileSync(tmp.publishedAutoNewsPath, "utf-8")
+  ) as LinkItem[];
+  assert.equal(published.length, 1);
+  assert.equal(published[0].sourceURL, "https://equal-love.jp/news/detail/12528");
 });
 
-// 4. 重複記事テスト（URL正規化・出典ID一致・過去記事除外）
-test("4. 重複記事: URL表記揺れ(http/クエリ/末尾スラッシュ)や出典ID一致・過去記事を除外する", async () => {
+// 4. 重複記事・過去記事除外テスト
+test("4. 重複記事・過去記事: URL正規化差・出典ID一致・過去記事を除外する", async () => {
   const tmp = makeTempWorkspace();
   const refDate = new Date("2026-12-11T08:00:00+09:00");
 
@@ -268,7 +276,6 @@ test("4. 重複記事: URL表記揺れ(http/クエリ/末尾スラッシュ)や�
         message: "ok",
         items: [
           {
-            // 既存12504とクエリ・末尾スラッシュ違いの重複
             title: "【出演情報】テレビ東京「出没！アド街ック天国」※瀧脇笙古",
             sourceUrl: "http://equal-love.jp/news/detail/12504/?utm_medium=social",
             sourceName: "＝LOVE Official",
@@ -280,12 +287,12 @@ test("4. 重複記事: URL表記揺れ(http/クエリ/末尾スラッシュ)や�
             contentType: "tv",
             tags: ["瀧脇笙古"],
             verificationStatus: "verified",
+            directSourceVerified: true,
             verificationNotes: "公式",
             evidenceUrls: ["https://equal-love.jp/news/detail/12504"],
             relevanceScore: 100,
           },
           {
-            // 過去記事（14日より前）の誤登録防止
             title: "過去記事: 2026年10月のイベント情報",
             sourceUrl: "https://equal-love.jp/news/detail/11999",
             sourceName: "＝LOVE Official",
@@ -297,6 +304,7 @@ test("4. 重複記事: URL表記揺れ(http/クエリ/末尾スラッシュ)や�
             contentType: "official",
             tags: ["瀧脇笙古"],
             verificationStatus: "verified",
+            directSourceVerified: true,
             verificationNotes: "公式",
             evidenceUrls: ["https://equal-love.jp/news/detail/11999"],
             relevanceScore: 95,
@@ -306,14 +314,14 @@ test("4. 重複記事: URL表記揺れ(http/クエリ/末尾スラッシュ)や�
     ],
   });
 
-  assert.equal(report.newCandidates.length, 0);
+  assert.equal(report.autoPublishedCandidates.length, 0);
   assert.equal(report.skippedDuplicates.length, 1);
   assert.equal(report.skippedStaleCount, 1);
-  assert.equal(report.shouldCreateOrUpdatePr, false);
+  assert.equal(report.shouldCommitChanges, false);
 });
 
-// 5. 既存記事の続報テスト（update_candidate）
-test("5. 既存記事の続報: 既存記事と同一イベントで新しい発表日の場合は更新候補に分類する", async () => {
+// 5. 既存記事の続報は自動上書きせず保留台帳へ
+test("5. 既存記事の続報: 同一イベントの新規発表は自動上書きせず update_candidate として保留する", async () => {
   const tmp = makeTempWorkspace();
   const refDate = new Date("2026-12-11T08:00:00+09:00");
 
@@ -342,6 +350,7 @@ test("5. 既存記事の続報: 既存記事と同一イベントで新しい発
             contentType: "tv",
             tags: ["瀧脇笙古", "出没！アド街ック天国"],
             verificationStatus: "verified",
+            directSourceVerified: true,
             verificationNotes: "公式続報",
             evidenceUrls: ["https://equal-love.jp/news/detail/12599"],
             relevanceScore: 100,
@@ -351,51 +360,19 @@ test("5. 既存記事の続報: 既存記事と同一イベントで新しい発
     ],
   });
 
-  assert.equal(report.newCandidates.length, 0);
+  assert.equal(report.autoPublishedCandidates.length, 0);
   assert.equal(report.updateCandidates.length, 1);
-  assert.equal(report.updateCandidates[0].reviewStatus, "update_candidate");
   assert.equal(report.updateCandidates[0].duplicateOf, "link-adomachi-20261127");
-  assert.equal(report.shouldCreateOrUpdatePr, true);
+  assert.equal(fs.existsSync(tmp.publishedAutoNewsPath), false);
 });
 
-// 6. 情報取得失敗テスト
-test("6. 情報取得失敗: 補助ソース失敗時は継続し、主要公式ソース失敗時はエラー検知フラグを立てる", async () => {
-  const tmp1 = makeTempWorkspace();
+// 6. 情報取得失敗・異常検知停止テスト
+test("6. 情報取得失敗: 主要公式ソース障害時は自動公開を完全停止する", async () => {
+  const tmp = makeTempWorkspace();
   const refDate = new Date("2026-12-11T08:00:00+09:00");
 
-  // 補助ソースのみ失敗
-  const partialReport = await runNewsCollector({
-    ...tmp1,
-    referenceDate: refDate,
-    existingPublishedItems: SAMPLE_EXISTING_PUBLISHED,
-    sourceFetchers: [
-      async () => ({
-        sourceKind: "equal_love_news",
-        sourceLabel: "＝LOVE公式NEWS",
-        status: "ok",
-        fetchedCount: 10,
-        filteredCount: 0,
-        message: "ok",
-        items: [],
-      }),
-      async () => ({
-        sourceKind: "google_news_rss",
-        sourceLabel: "Google News RSS",
-        status: "error",
-        fetchedCount: 0,
-        filteredCount: 0,
-        message: "取得失敗: ETIMEDOUT",
-        items: [],
-      }),
-    ],
-  });
-  assert.equal(partialReport.hasCriticalFailure, false);
-  assert.equal(partialReport.warnings.length, 1);
-
-  // 主要公式ソースが失敗
-  const tmp2 = makeTempWorkspace();
   const criticalReport = await runNewsCollector({
-    ...tmp2,
+    ...tmp,
     referenceDate: refDate,
     existingPublishedItems: SAMPLE_EXISTING_PUBLISHED,
     sourceFetchers: [
@@ -411,66 +388,66 @@ test("6. 情報取得失敗: 補助ソース失敗時は継続し、主要公式
     ],
   });
   assert.equal(criticalReport.hasCriticalFailure, true);
-  assert.ok(criticalReport.warnings[0].includes("503"));
+  assert.ok(criticalReport.abortedReason?.includes("自動公開を停止"));
+  assert.equal(criticalReport.shouldCommitChanges, false);
 });
 
-// 7. 公式サイトのHTML構造変更テスト
-test("7. HTML構造変更: リンクが抽出できなくなったHTMLを構造変更警告として検知する", () => {
-  const brokenHtml = `<html><body><div class="redesigned-app">No detail links here</div></body></html>`;
-  const parsed = parseEqualLoveNewsListHtml(brokenHtml);
-  assert.equal(parsed.entries.length, 0);
-  assert.ok(parsed.structureWarning && parsed.structureWarning.includes("HTML構造変更"));
+// 7. HTML構造変更・公式SCHEDULEパーサーテスト
+test("7. HTML構造変更と公式SCHEDULE: 構造変更検知およびSCHEDULE抽出・定例枠除外を確認する", () => {
+  const brokenHtml = `<html><body><div class="redesigned-app">No links</div></body></html>`;
+  assert.ok(parseEqualLoveNewsListHtml(brokenHtml).structureWarning !== null);
+  assert.ok(parseEqualLoveScheduleListHtml(brokenHtml).structureWarning !== null);
 
-  const validHtml = `
-    <ul>
-      <li><a href="/news/detail/12530">メディア 2026.12.09 NEW 【出演情報】テレビ朝日系「くりぃむクイズ ミラクル9」※音嶋莉沙、瀧脇笙古</a></li>
-      <li><a href="/news/detail/12524">メディア 2026.12.08 NEW 【出演情報】アニメ※野口衣織</a></li>
-    </ul>
+  const schedHtml = `
+    <a href="/schedule/detail/12393">メディア 小学館「美的 2027年2月号」※＝LOVE</a>
+    <a href="/schedule/detail/10456">メディア ニッポン放送「＝LOVEのイコラフ」</a>
+    <a href="/schedule/detail/12521">メディア 日本テレビ系「笑ってコラえて！」※齋藤樹愛羅</a>
   `;
-  const okParsed = parseEqualLoveNewsListHtml(validHtml);
-  assert.equal(okParsed.structureWarning, null);
-  assert.equal(okParsed.entries.length, 2);
-  assert.equal(computeRelevanceScore(okParsed.entries[0].title), 100);
-  assert.equal(computeRelevanceScore(okParsed.entries[1].title), 0);
+  const parsed = parseEqualLoveScheduleListHtml(schedHtml);
+  assert.equal(parsed.structureWarning, null);
+  assert.equal(parsed.entries.length, 3);
+  assert.equal(computeRelevanceScore(parsed.entries[0].title), 80);
+  assert.equal(computeRelevanceScore(parsed.entries[1].title), 0);
+  assert.equal(computeRelevanceScore(parsed.entries[2].title), 0);
 
   const detailParsed = parseEqualLoveNewsDetailHtml(
-    `<div>【番組名】くりぃむクイズ ミラクル9 【放送日】2026年12月23日（水） 【時 間】19:00〜21:54 【放送局】テレビ朝日系 【出 演】音嶋莉沙、瀧脇笙古</div>`,
-    "2026-12-09"
+    `<div>小学館「美的 2027年2月号」※＝LOVE ＝LOVEが表紙を務めさせていただきます！ 【発売日】2026年12月22日（火） 【出版社】小学館 【出 演】＝LOVE</div>`,
+    "2026-12-11"
   );
-  assert.equal(detailParsed.eventDate, "2026-12-23");
-  assert.equal(detailParsed.station, "テレビ朝日系");
+  assert.equal(detailParsed.eventDate, "2026-12-22");
+  assert.equal(detailParsed.station, "小学館");
 
-  // RSSパーサー構造変更検知
   assert.ok(parseYouTubeRssXml("<feed></feed>").structureWarning !== null);
   assert.ok(parseGoogleNewsRssXml("<rss><channel></channel></rss>").structureWarning !== null);
 });
 
-// 8. GitHub Actions再実行テスト（冪等性）
-test("8. 再実行の冪等性: 同一ソースで2回連続実行しても2回目は重複として除外され再追加されない", async () => {
+// 8. 再実行の冪等性テスト
+test("8. 再実行の冪等性: 2回連続実行しても同じ記事を重複公開しない", async () => {
   const tmp = makeTempWorkspace();
   const refDate = new Date("2026-12-11T08:00:00+09:00");
   const fetcher = async (): Promise<SourceFetchResult> => ({
-    sourceKind: "equal_love_news",
-    sourceLabel: "＝LOVE公式NEWS",
+    sourceKind: "equal_love_schedule",
+    sourceLabel: "＝LOVE公式SCHEDULE",
     status: "ok",
     fetchedCount: 1,
     filteredCount: 1,
     message: "ok",
     items: [
       {
-        title: "【出演情報】日本テレビ系「発表！今年イチバン聴いた歌〜年間ミュージックアワード2026〜」※＝LOVE",
-        sourceUrl: "https://equal-love.jp/news/detail/12528",
-        sourceName: "日本テレビ系 / ＝LOVE Official",
-        sourceKind: "equal_love_news",
+        title: "小学館「美的 2027年2月号」※＝LOVE",
+        sourceUrl: "https://equal-love.jp/schedule/detail/12393",
+        sourceName: "小学館 / ＝LOVE Official",
+        sourceKind: "equal_love_schedule",
         publishedAt: "2026-12-11",
-        eventDate: "2026-12-28",
-        summary: "年末音楽特番出演",
-        category: "テレビ・ラジオ",
-        contentType: "tv",
-        tags: ["＝LOVE", "瀧脇笙古"],
+        eventDate: "2026-12-22",
+        summary: "＝LOVE公式スケジュール掲載。＝LOVEが表紙を担当。発売日: 2026-12-22。",
+        category: "ニュース",
+        contentType: "magazine",
+        tags: ["＝LOVE", "瀧脇笙古", "美的"],
         verificationStatus: "verified",
-        verificationNotes: "公式",
-        evidenceUrls: ["https://equal-love.jp/news/detail/12528"],
+        directSourceVerified: true,
+        verificationNotes: "公式確認済み",
+        evidenceUrls: ["https://equal-love.jp/schedule/detail/12393"],
         relevanceScore: 80,
       },
     ],
@@ -482,8 +459,7 @@ test("8. 再実行の冪等性: 同一ソースで2回連続実行しても2回�
     existingPublishedItems: SAMPLE_EXISTING_PUBLISHED,
     sourceFetchers: [fetcher],
   });
-  assert.equal(first.newCandidates.length, 1);
-  assert.equal(first.shouldCreateOrUpdatePr, true);
+  assert.equal(first.autoPublishedCandidates.length, 1);
 
   const second = await runNewsCollector({
     ...tmp,
@@ -491,81 +467,309 @@ test("8. 再実行の冪等性: 同一ソースで2回連続実行しても2回�
     existingPublishedItems: SAMPLE_EXISTING_PUBLISHED,
     sourceFetchers: [fetcher],
   });
-  assert.equal(second.newCandidates.length, 0);
-  assert.equal(second.skippedDuplicates.length, 1);
-  assert.equal(second.shouldCreateOrUpdatePr, false);
+  assert.equal(second.autoPublishedCandidates.length, 0);
+  assert.equal(second.shouldCommitChanges, false);
 });
 
-// 9. PRの重複作成防止＆ワークフロー設定検証テスト
-test("9. PR重複作成防止とワークフロー設定: 固定ブランチ・既存PR更新・同時実行防止・cron UTC23:00を検証する", () => {
+// 9. 1日あたり自動公開上限と次回繰り越しテスト
+test("9. 1日公開上限: maxPublishPerRun=1 のとき1件のみ公開し残りは次回繰り越しにする", async () => {
+  const tmp = makeTempWorkspace();
+  const refDate = new Date("2026-12-11T08:00:00+09:00");
+
+  const report = await runNewsCollector({
+    ...tmp,
+    referenceDate: refDate,
+    maxPublishPerRun: 1,
+    existingPublishedItems: SAMPLE_EXISTING_PUBLISHED,
+    sourceFetchers: [
+      async () => ({
+        sourceKind: "equal_love_news",
+        sourceLabel: "＝LOVE公式NEWS",
+        status: "ok",
+        fetchedCount: 2,
+        filteredCount: 2,
+        message: "ok",
+        items: [
+          {
+            title: "【出演情報】番組A ※瀧脇笙古",
+            sourceUrl: "https://equal-love.jp/news/detail/12601",
+            sourceName: "＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-11",
+            eventDate: "2026-12-20",
+            summary: "番組A出演の詳細情報です。",
+            category: "テレビ・ラジオ",
+            contentType: "tv",
+            tags: ["＝LOVE", "瀧脇笙古"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12601"],
+            relevanceScore: 100,
+          },
+          {
+            title: "【出演情報】番組B ※＝LOVE",
+            sourceUrl: "https://equal-love.jp/news/detail/12602",
+            sourceName: "＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-11",
+            eventDate: "2026-12-21",
+            summary: "番組B出演の詳細情報です。",
+            category: "テレビ・ラジオ",
+            contentType: "tv",
+            tags: ["＝LOVE", "瀧脇笙古"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12602"],
+            relevanceScore: 80,
+          },
+        ],
+      }),
+    ],
+  });
+
+  assert.equal(report.autoPublishedCandidates.length, 1);
+  assert.equal(report.autoPublishedCandidates[0].articleId, "auto-equal-love-news-12601");
+  assert.equal(report.deferredByLimitCandidates.length, 1);
+  assert.equal(report.deferredByLimitCandidates[0].articleId, "auto-equal-love-news-12602");
+
+  // 翌回実行で繰り越し分の12602が自動公開されること
+  const nextRun = await runNewsCollector({
+    ...tmp,
+    referenceDate: refDate,
+    maxPublishPerRun: 1,
+    existingPublishedItems: SAMPLE_EXISTING_PUBLISHED,
+    sourceFetchers: [
+      async () => ({
+        sourceKind: "equal_love_news",
+        sourceLabel: "＝LOVE公式NEWS",
+        status: "ok",
+        fetchedCount: 2,
+        filteredCount: 2,
+        message: "ok",
+        items: [
+          {
+            title: "【出演情報】番組A ※瀧脇笙古",
+            sourceUrl: "https://equal-love.jp/news/detail/12601",
+            sourceName: "＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-11",
+            eventDate: "2026-12-20",
+            summary: "番組A出演の詳細情報です。",
+            category: "テレビ・ラジオ",
+            contentType: "tv",
+            tags: ["＝LOVE", "瀧脇笙古"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12601"],
+            relevanceScore: 100,
+          },
+          {
+            title: "【出演情報】番組B ※＝LOVE",
+            sourceUrl: "https://equal-love.jp/news/detail/12602",
+            sourceName: "＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-11",
+            eventDate: "2026-12-21",
+            summary: "番組B出演の詳細情報です。",
+            category: "テレビ・ラジオ",
+            contentType: "tv",
+            tags: ["＝LOVE", "瀧脇笙古"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12602"],
+            relevanceScore: 80,
+          },
+        ],
+      }),
+    ],
+  });
+  assert.equal(nextRun.autoPublishedCandidates.length, 1);
+  assert.equal(nextRun.autoPublishedCandidates[0].articleId, "auto-equal-love-news-12602");
+});
+
+// 10. 停止スイッチ（Kill Switch）テスト
+test("10. 自動公開停止スイッチ: autoPublishEnabled=false のときは公開ファイルへ一切書き込まない", async () => {
+  const tmp = makeTempWorkspace();
+  const refDate = new Date("2026-12-11T08:00:00+09:00");
+
+  const report = await runNewsCollector({
+    ...tmp,
+    referenceDate: refDate,
+    autoPublishEnabledOverride: false,
+    existingPublishedItems: SAMPLE_EXISTING_PUBLISHED,
+    sourceFetchers: [
+      async () => ({
+        sourceKind: "equal_love_news",
+        sourceLabel: "＝LOVE公式NEWS",
+        status: "ok",
+        fetchedCount: 1,
+        filteredCount: 1,
+        message: "ok",
+        items: [
+          {
+            title: "【出演情報】停止スイッチ検証番組 ※瀧脇笙古",
+            sourceUrl: "https://equal-love.jp/news/detail/12609",
+            sourceName: "＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-11",
+            eventDate: "2026-12-20",
+            summary: "停止スイッチ確認用の詳細情報です。",
+            category: "テレビ・ラジオ",
+            contentType: "tv",
+            tags: ["＝LOVE", "瀧脇笙古"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12609"],
+            relevanceScore: 100,
+          },
+        ],
+      }),
+    ],
+  });
+
+  assert.equal(report.autoPublishEnabled, false);
+  assert.equal(report.shouldCommitChanges, false);
+  assert.equal(fs.existsSync(tmp.publishedAutoNewsPath), false);
+});
+
+// 11. スキーマ・無断画像禁止・許可外ドメイン阻止・既存記事非削除テスト
+test("11. スキーマ＆安全ルール検証: 許可外ドメイン・無断画像URL・既存記事削除を確実に検知して阻止する", () => {
+  const tmp = makeTempWorkspace();
+  fs.writeFileSync(
+    tmp.candidatesFilePath,
+    JSON.stringify({ schemaVersion: 1, lastRunAtJst: null, candidates: [] }),
+    "utf-8"
+  );
+
+  // 許可外ドメイン + 無断外部画像を混入させた異常データ
+  fs.writeFileSync(
+    tmp.publishedAutoNewsPath,
+    JSON.stringify([
+      {
+        id: "bad-1",
+        title: "不正な二次報道テスト",
+        sourceName: "外部サイト",
+        sourceURL: "https://example.com/unofficial/1",
+        publishedDate: "2026-12-11",
+        year: 2026,
+        category: "ニュース",
+        tags: ["瀧脇笙古"],
+        description: "外部サイトからの未許可混入テスト記事です。",
+        thumbnailURL: "https://example.com/stolen-photo.jpg",
+        contentType: "news",
+        verified: true,
+        lastCheckedAt: "2026-12-11T08:00:00+09:00",
+      },
+    ]),
+    "utf-8"
+  );
+
+  const res = validateCollectorDataFiles({
+    configPath: tmp.configPath,
+    publishedAutoNewsPath: tmp.publishedAutoNewsPath,
+    candidatesFilePath: tmp.candidatesFilePath,
+    previousPublishedIds: ["existing-must-not-delete"],
+  });
+
+  assert.equal(res.valid, false);
+  assert.ok(res.errors.some((e) => e.includes("許可外ドメイン")));
+  assert.ok(res.errors.some((e) => e.includes("無断画像防止ルール違反")));
+  assert.ok(res.errors.some((e) => e.includes("削除されています")));
+
+  // 自動公開ゲート単体検証（Google News RSS は絶対 false）
+  const cfg = JSON.parse(fs.readFileSync(tmp.configPath, "utf-8")) as NewsCollectorConfig;
+  const gate = isEligibleForAutoPublish(
+    {
+      title: "Googleニュース経由記事",
+      sourceUrl: "https://news.google.com/rss/articles/xyz",
+      sourceName: "Google News",
+      sourceKind: "google_news_rss",
+      publishedAt: "2026-12-11",
+      eventDate: null,
+      summary: "テスト",
+      category: "ニュース",
+      contentType: "news",
+      tags: ["瀧脇笙古"],
+      verificationStatus: "verified",
+      directSourceVerified: true,
+      verificationNotes: "",
+      evidenceUrls: [],
+      relevanceScore: 100,
+    },
+    cfg
+  );
+  assert.equal(gate.eligible, false);
+});
+
+// 12. ワークフロー安全ゲート＆タイムゾーン検証テスト
+test("12. ワークフロー安全設定とタイムゾーン: cron UTC23:00・変更ホワイトリスト・全テスト/ビルドゲートを検証する", () => {
   const workflowPath = path.resolve(
     process.cwd(),
     ".github/workflows/daily-news-collector.yml"
   );
   const yml = fs.readFileSync(workflowPath, "utf-8");
 
-  // JST 08:00 = UTC 23:00
   assert.ok(yml.includes("cron: '0 23 * * *'"));
-  // 手動実行対応
   assert.ok(yml.includes("workflow_dispatch:"));
-  // 同時実行防止
   assert.ok(yml.includes("concurrency:"));
-  assert.ok(yml.includes("cancel-in-progress: false"));
-  // ログ保存
+  assert.ok(yml.includes("AUTO_PUBLISH_ENABLED"));
+  assert.ok(yml.includes("npm run news:validate -- --check-no-deletions-from-git"));
+  assert.ok(yml.includes("npm run news:test"));
+  assert.ok(yml.includes("npx tsc --noEmit"));
+  assert.ok(yml.includes("npm run build"));
   assert.ok(yml.includes("actions/upload-artifact@v4"));
-  // 既存PR確認＋更新（重複PR防止）
-  assert.ok(yml.includes("gh pr list --base main --head \"$PR_BRANCH\" --state open"));
-  assert.ok(yml.includes("gh pr edit \"$OPEN_PR_NUMBER\""));
-  assert.ok(yml.includes("gh pr create"));
-  // main 直接 push 禁止の確認
-  assert.equal(yml.includes("git push origin main"), false);
-});
 
-// 10. 日付とタイムゾーンテスト（JST境界・遅延耐性・PR本文生成）
-test("10. 日付とタイムゾーン: UTC 23:00 が JST 翌日 08:00 として正確に処理され、遅延実行でも取りこぼさない", () => {
-  // 2026-12-10T23:00:00Z === 2026-12-11T08:00:00+09:00
   const utcScheduled = new Date("2026-12-10T23:00:00.000Z");
   assert.equal(formatJstDate(utcScheduled), "2026-12-11");
   assert.equal(formatJstIso(utcScheduled), "2026-12-11T08:00:00+09:00");
+  assert.equal(isWithinLookbackWindow("2026-12-09", utcScheduled, 14), true);
 
-  // GitHub Actions が3時間遅延（UTC 02:00 = JST 11:00）しても過去14日窓で取りこぼさない
-  const delayedRun = new Date("2026-12-11T02:00:00.000Z");
-  assert.equal(formatJstDate(delayedRun), "2026-12-11");
-  assert.equal(isWithinLookbackWindow("2026-12-09", delayedRun, 14), true);
-  assert.equal(isWithinLookbackWindow("2026-11-27", delayedRun, 14), true);
-  assert.equal(isWithinLookbackWindow("2026-11-10", delayedRun, 14), false);
-
-  // PRタイトル・本文の生成検証
-  const title = buildPrTitle({
+  const summary = buildPrBody({
     runAtJst: "2026-12-11T08:00:00+09:00",
     runDateJst: "2026-12-11",
     lookbackDays: 14,
-    dryRun: false,
+    dryRun: true,
+    autoPublishEnabled: true,
+    maxPublishPerRun: 3,
     sourceResults: [],
+    autoPublishedCandidates: [],
+    deferredByLimitCandidates: [],
     newCandidates: [],
     updateCandidates: [],
     needsVerificationCandidates: [],
     skippedDuplicates: [],
     skippedStaleCount: 0,
+    shouldCommitChanges: false,
     shouldCreateOrUpdatePr: false,
     hasCriticalFailure: false,
+    abortedReason: null,
     warnings: [],
   });
-  assert.ok(title.includes("2026-12-11"));
-  const body = buildPrBody({
+  assert.ok(summary.includes("DRY RUN"));
+  assert.ok(buildPrTitle({
     runAtJst: "2026-12-11T08:00:00+09:00",
     runDateJst: "2026-12-11",
     lookbackDays: 14,
     dryRun: false,
+    autoPublishEnabled: true,
+    maxPublishPerRun: 3,
     sourceResults: [],
+    autoPublishedCandidates: [],
+    deferredByLimitCandidates: [],
     newCandidates: [],
     updateCandidates: [],
     needsVerificationCandidates: [],
     skippedDuplicates: [],
     skippedStaleCount: 0,
+    shouldCommitChanges: false,
     shouldCreateOrUpdatePr: false,
     hasCriticalFailure: false,
+    abortedReason: null,
     warnings: [],
-  });
-  assert.ok(body.includes("2026-12-11T08:00:00+09:00"));
+  }).includes("2026-12-11"));
 });

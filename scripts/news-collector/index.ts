@@ -6,6 +6,7 @@ import { DuplicateDetector } from "./dedupe";
 import { buildPrBody, buildPrTitle } from "./prBody";
 import {
   fetchEqualLoveNews,
+  fetchEqualLoveSchedule,
   fetchGoogleNewsShokoRss,
   fetchManualSeedUrl,
   fetchOfficialYouTubeRss,
@@ -14,6 +15,7 @@ import type {
   CollectorRunReport,
   NewsCandidate,
   NewsCandidatesStore,
+  NewsCollectorConfig,
   RawFetchedItem,
   SourceFetchResult,
 } from "./types";
@@ -24,12 +26,16 @@ import {
   formatJstIso,
   normalizeUrl,
 } from "./utils";
+import { loadCollectorConfig } from "./validate";
 
 export interface CollectorOptions {
   referenceDate?: Date;
   lookbackDays?: number;
+  maxPublishPerRun?: number;
+  autoPublishEnabledOverride?: boolean;
   dryRun?: boolean;
   seedUrls?: string[];
+  configPath?: string;
   candidatesFilePath?: string;
   publishedAutoNewsPath?: string;
   reportOutputPath?: string;
@@ -39,6 +45,10 @@ export interface CollectorOptions {
   sourceFetchers?: Array<() => Promise<SourceFetchResult>>;
 }
 
+const DEFAULT_CONFIG_PATH = path.resolve(
+  process.cwd(),
+  "src/data/newsCollectorConfig.json"
+);
 const DEFAULT_CANDIDATES_PATH = path.resolve(
   process.cwd(),
   "src/data/newsCandidates.json"
@@ -53,11 +63,11 @@ const DEFAULT_REPORT_PATH = path.resolve(
 );
 const DEFAULT_PR_BODY_PATH = path.resolve(
   process.cwd(),
-  "reports/pr-body.md"
+  "reports/auto-publish-summary.md"
 );
 const DEFAULT_PR_TITLE_PATH = path.resolve(
   process.cwd(),
-  "reports/pr-title.txt"
+  "reports/commit-title.txt"
 );
 
 export function loadCandidatesStore(filePath: string): NewsCandidatesStore {
@@ -88,6 +98,53 @@ export function loadPublishedAutoNews(filePath: string): LinkItem[] {
   }
 }
 
+function isUrlOnAllowedDomain(
+  rawUrl: string,
+  allowedDomains: string[]
+): boolean {
+  try {
+    const u = new URL(rawUrl);
+    if (u.protocol !== "https:") return false;
+    return allowedDomains.includes(u.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 自動公開ゲート: すべての安全条件を満たす一次情報のみ true を返す
+ */
+export function isEligibleForAutoPublish(
+  item: RawFetchedItem,
+  config: NewsCollectorConfig
+): { eligible: boolean; reason: string } {
+  if (item.verificationStatus !== "verified") {
+    return { eligible: false, reason: "一次検証済み(verified)ではないため保留" };
+  }
+  if (item.directSourceVerified === false) {
+    return { eligible: false, reason: "出典詳細ページの直接確認が未完了のため保留" };
+  }
+  if (!config.allowedAutoPublishSourceKinds.includes(item.sourceKind)) {
+    return {
+      eligible: false,
+      reason: `自動公開対象外ソース(${item.sourceKind})のため保留`,
+    };
+  }
+  if (!isUrlOnAllowedDomain(item.sourceUrl, config.allowedAutoPublishDomains)) {
+    return {
+      eligible: false,
+      reason: `許可外ドメイン(${item.sourceUrl})のため保留`,
+    };
+  }
+  if (item.relevanceScore < config.minAutoPublishRelevanceScore) {
+    return {
+      eligible: false,
+      reason: `関連度スコア(${item.relevanceScore})が基準(${config.minAutoPublishRelevanceScore})未満のため保留`,
+    };
+  }
+  return { eligible: true, reason: "自動公開条件をすべて満たしています" };
+}
+
 function buildDraftLinkItem(
   articleId: string,
   item: RawFetchedItem,
@@ -99,8 +156,7 @@ function buildDraftLinkItem(
     id: articleId,
     title: item.title,
     sourceName: item.sourceName,
-    channelName:
-      item.contentType === "youtube" ? item.sourceName : undefined,
+    channelName: item.contentType === "youtube" ? item.sourceName : undefined,
     sourceURL: item.sourceUrl,
     publishedDate: item.publishedAt,
     year,
@@ -119,14 +175,45 @@ function buildDraftLinkItem(
 }
 
 /**
- * ニュース自動収集パイプライン（ユニット・統合テストから直接呼び出し可能）
+ * 完全自動公開対応 ニュース自動収集・検証パイプライン
  */
 export async function runNewsCollector(
   options: CollectorOptions = {}
 ): Promise<CollectorRunReport> {
   const referenceDate = options.referenceDate ?? new Date();
-  const lookbackDays = options.lookbackDays ?? 14;
+  const configPath = options.configPath ?? DEFAULT_CONFIG_PATH;
+  const config: NewsCollectorConfig = fs.existsSync(configPath)
+    ? loadCollectorConfig(configPath)
+    : {
+        autoPublishEnabled: true,
+        maxPublishPerRun: 3,
+        lookbackDays: 14,
+        scheduleForwardDays: 31,
+        maxAllowedCandidatesPerRun: 20,
+        minAutoPublishRelevanceScore: 75,
+        allowedAutoPublishSourceKinds: [
+          "equal_love_news",
+          "equal_love_schedule",
+          "youtube_official_rss",
+        ],
+        allowedAutoPublishDomains: ["equal-love.jp", "www.youtube.com"],
+      };
+
+  // 二重停止スイッチ（configファイル + 環境変数 AUTO_PUBLISH_ENABLED=false）
+  const envKillSwitchDisabled =
+    process.env.AUTO_PUBLISH_ENABLED?.toLowerCase() === "false";
+  const autoPublishEnabled =
+    options.autoPublishEnabledOverride !== undefined
+      ? options.autoPublishEnabledOverride
+      : config.autoPublishEnabled && !envKillSwitchDisabled;
+
+  const lookbackDays = options.lookbackDays ?? config.lookbackDays;
+  const maxPublishPerRun = Math.max(
+    1,
+    Math.min(10, options.maxPublishPerRun ?? config.maxPublishPerRun)
+  );
   const dryRun = options.dryRun ?? false;
+
   const candidatesPath = options.candidatesFilePath ?? DEFAULT_CANDIDATES_PATH;
   const publishedAutoPath =
     options.publishedAutoNewsPath ?? DEFAULT_PUBLISHED_AUTO_PATH;
@@ -138,7 +225,7 @@ export async function runNewsCollector(
   const existingAutoPublished = loadPublishedAutoNews(publishedAutoPath);
   const basePublished = options.existingPublishedItems ?? INITIAL_LINK_ITEMS;
 
-  // 既存公開データ + 承認済み自動公開データ + 既存候補台帳で重複判定器を初期化
+  // 既存公開データ + 既存自動公開データ + 既存候補台帳で重複判定器を初期化
   const detector = new DuplicateDetector(
     [...existingAutoPublished, ...basePublished],
     store.candidates
@@ -147,6 +234,7 @@ export async function runNewsCollector(
   // ソース取得実行
   const fetchers = options.sourceFetchers ?? [
     () => fetchEqualLoveNews(),
+    () => fetchEqualLoveSchedule(referenceDate),
     () => fetchOfficialYouTubeRss(),
     () => fetchGoogleNewsShokoRss(),
   ];
@@ -179,26 +267,39 @@ export async function runNewsCollector(
     allFetched.push(...seededItems);
   }
 
-  // 関連度・発表日降順・一次情報優先でソート（公式情報を二次報道より優先採用するため）
-  const priorityOrder = (item: RawFetchedItem): number => {
-    const vBonus = item.verificationStatus === "verified" ? 1000 : 0;
-    const seedBonus = item.sourceKind === "manual_seed" ? 500 : 0;
-    return vBonus + seedBonus + item.relevanceScore;
+  // 一次公式NEWS最優先 → 公式SCHEDULE → YouTube公式 → 二次報道、その中で関連度＆日付降順
+  const sourcePriority = (item: RawFetchedItem): number => {
+    const kindScore =
+      item.sourceKind === "equal_love_news"
+        ? 3000
+        : item.sourceKind === "equal_love_schedule"
+          ? 2000
+          : item.sourceKind === "youtube_official_rss"
+            ? 1500
+            : 0;
+    const vBonus = item.verificationStatus === "verified" ? 500 : 0;
+    return kindScore + vBonus + item.relevanceScore;
   };
   allFetched.sort((a, b) => {
-    const pDiff = priorityOrder(b) - priorityOrder(a);
+    const pDiff = sourcePriority(b) - sourcePriority(a);
     if (pDiff !== 0) return pDiff;
     return b.publishedAt.localeCompare(a.publishedAt);
   });
 
-  const newCandidates: NewsCandidate[] = [];
+  const autoPublishedCandidates: NewsCandidate[] = [];
+  const deferredByLimitCandidates: NewsCandidate[] = [];
   const needsVerificationCandidates: NewsCandidate[] = [];
   const updateCandidates: NewsCandidate[] = [];
   const skippedDuplicates: CollectorRunReport["skippedDuplicates"] = [];
   let skippedStaleCount = 0;
 
   for (const item of allFetched) {
-    const decision = detector.classify(item, referenceDate, lookbackDays);
+    const decision = detector.classify(
+      item,
+      referenceDate,
+      lookbackDays,
+      config.scheduleForwardDays
+    );
 
     if (decision.kind === "stale_past") {
       skippedStaleCount++;
@@ -218,12 +319,49 @@ export async function runNewsCollector(
     const normUrl = normalizeUrl(item.sourceUrl);
     const sourceArticleId = extractSourceArticleId(normUrl);
     const articleId = buildArticleId(sourceArticleId, normUrl, item.publishedAt);
-
     const isUpdate = decision.kind === "update_candidate";
-    const isAutoPublishDraftEligible =
-      !isUpdate && item.verificationStatus === "verified";
 
-    const candidate: NewsCandidate = {
+    const gate = isUpdate
+      ? { eligible: false, reason: "既存記事の続報のため自動上書きせず保留" }
+      : isEligibleForAutoPublish(item, config);
+
+    if (gate.eligible) {
+      const draftLinkItem = buildDraftLinkItem(articleId, item, runAtJst);
+      const candidate: NewsCandidate = {
+        articleId,
+        title: item.title,
+        category: item.category,
+        sourceUrl: normUrl,
+        sourceName: item.sourceName,
+        publishedAt: item.publishedAt,
+        eventDate: item.eventDate,
+        summary: item.summary,
+        verificationStatus: "verified",
+        reviewStatus: autoPublishEnabled ? "auto_published" : "pending_review",
+        duplicateOf: null,
+        relevanceScore: item.relevanceScore,
+        sourceKind: item.sourceKind,
+        sourceArticleId,
+        detectedAtJst: runAtJst,
+        verificationNotes: item.verificationNotes,
+        evidenceUrls: item.evidenceUrls,
+        draftLinkItem,
+      };
+
+      detector.addCandidateToIndex(candidate);
+
+      if (autoPublishedCandidates.length < maxPublishPerRun) {
+        autoPublishedCandidates.push(candidate);
+      } else {
+        // 1日上限超過分は今回書き込まず次回繰り越し（翌朝8:00に自動公開）
+        candidate.reviewStatus = "pending_review";
+        deferredByLimitCandidates.push(candidate);
+      }
+      continue;
+    }
+
+    // 自動公開条件を満たさない記事（GoogleニュースRSS・出典未直接確認・続報候補）は保留台帳のみ
+    const heldCandidate: NewsCandidate = {
       articleId,
       title: item.title,
       category: item.category,
@@ -239,22 +377,16 @@ export async function runNewsCollector(
       sourceKind: item.sourceKind,
       sourceArticleId,
       detectedAtJst: runAtJst,
-      verificationNotes: item.verificationNotes,
+      verificationNotes: `${item.verificationNotes}（保留理由: ${gate.reason}）`,
       evidenceUrls: item.evidenceUrls,
-      draftLinkItem: isAutoPublishDraftEligible
-        ? buildDraftLinkItem(articleId, item, runAtJst)
-        : null,
+      draftLinkItem: null,
     };
 
-    // 同一実行内の後続重複を防ぐため即座にインデックス登録
-    detector.addCandidateToIndex(candidate);
-
+    detector.addCandidateToIndex(heldCandidate);
     if (isUpdate) {
-      updateCandidates.push(candidate);
-    } else if (item.verificationStatus === "verified") {
-      newCandidates.push(candidate);
+      updateCandidates.push(heldCandidate);
     } else {
-      needsVerificationCandidates.push(candidate);
+      needsVerificationCandidates.push(heldCandidate);
     }
   }
 
@@ -267,77 +399,114 @@ export async function runNewsCollector(
     }
   }
 
-  // 主要ソース（＝LOVE公式NEWS）がエラーまたは構造変更の場合は重大失敗フラグ
+  // 異常検知ロジック（異常時は自動公開を完全停止）
   const primaryOfficial = sourceResults.find(
     (s) => s.sourceKind === "equal_love_news"
   );
   const allSourcesFailed =
     sourceResults.length > 0 && sourceResults.every((s) => s.status !== "ok");
-  const hasCriticalFailure =
-    allSourcesFailed ||
-    (primaryOfficial !== undefined && primaryOfficial.status !== "ok");
+  const totalAutoEligible =
+    autoPublishedCandidates.length + deferredByLimitCandidates.length;
+  const anomalyTooMany = totalAutoEligible > config.maxAllowedCandidatesPerRun;
 
-  const addedTotal =
-    newCandidates.length +
-    needsVerificationCandidates.length +
-    updateCandidates.length;
+  let abortedReason: string | null = null;
+  if (allSourcesFailed) {
+    abortedReason = "全ソースの取得に失敗したため自動公開を停止しました";
+  } else if (primaryOfficial && primaryOfficial.status !== "ok") {
+    abortedReason = `主要一次ソース（＝LOVE公式NEWS）で異常（${primaryOfficial.status}）を検出したため自動公開を停止しました`;
+  } else if (anomalyTooMany) {
+    abortedReason = `1回の検出件数(${totalAutoEligible}件)が異常閾値(${config.maxAllowedCandidatesPerRun}件)を超えたため安全停止しました`;
+  } else if (!autoPublishEnabled) {
+    warnings.push("自動公開停止スイッチ（autoPublishEnabled=false / AUTO_PUBLISH_ENABLED=false）が有効のため本番公開をスキップします");
+  }
 
-  const shouldCreateOrUpdatePr = addedTotal > 0;
+  const hasCriticalFailure = Boolean(abortedReason);
+
+  // 今回ファイルへ書き込む対象があるか
+  const hasAutoPublishWrites =
+    autoPublishEnabled && !hasCriticalFailure && autoPublishedCandidates.length > 0;
+  const hasHeldWrites =
+    !hasCriticalFailure &&
+    (needsVerificationCandidates.length > 0 || updateCandidates.length > 0);
+  const shouldCommitChanges = !dryRun && (hasAutoPublishWrites || hasHeldWrites);
 
   const report: CollectorRunReport = {
     runAtJst,
     runDateJst,
     lookbackDays,
     dryRun,
+    autoPublishEnabled,
+    maxPublishPerRun,
     sourceResults,
-    newCandidates,
+    autoPublishedCandidates:
+      hasCriticalFailure ? [] : autoPublishedCandidates,
+    deferredByLimitCandidates:
+      hasCriticalFailure ? [] : deferredByLimitCandidates,
+    newCandidates: hasCriticalFailure ? [] : autoPublishedCandidates,
     updateCandidates,
     needsVerificationCandidates,
     skippedDuplicates,
     skippedStaleCount,
-    shouldCreateOrUpdatePr,
+    shouldCommitChanges,
+    shouldCreateOrUpdatePr:
+      !hasCriticalFailure &&
+      (autoPublishedCandidates.length > 0 ||
+        needsVerificationCandidates.length > 0 ||
+        updateCandidates.length > 0),
     hasCriticalFailure,
+    abortedReason,
     warnings,
   };
 
-  // ファイル出力（dryRun=false かつ 候補が1件以上ある場合のみデータファイルを更新）
-  if (!dryRun && addedTotal > 0) {
-    const mergedCandidates = [
-      ...newCandidates,
+  // ファイル反映（dryRun=false かつ 異常なし かつ 書き込み対象がある場合のみ）
+  if (shouldCommitChanges) {
+    // 1. 保留台帳 + 公開履歴（newsCandidates.json）を更新（次回繰り越し分は入れず次回再検出させる）
+    const recordsToRecord: NewsCandidate[] = [
+      ...(hasAutoPublishWrites ? autoPublishedCandidates : []),
       ...needsVerificationCandidates,
       ...updateCandidates,
-      ...store.candidates,
     ];
-    const nextStore: NewsCandidatesStore = {
-      schemaVersion: 1,
-      lastRunAtJst: runAtJst,
-      candidates: mergedCandidates,
-    };
-    fs.mkdirSync(path.dirname(candidatesPath), { recursive: true });
-    fs.writeFileSync(
-      candidatesPath,
-      `${JSON.stringify(nextStore, null, 2)}\n`,
-      "utf-8"
-    );
 
-    // 公開用データ（publishedAutoNews.json）には verified な新規候補のみ追記
-    const newDrafts = newCandidates
-      .map((c) => c.draftLinkItem)
-      .filter((d): d is LinkItem => d !== null);
-    if (newDrafts.length > 0) {
-      const existingIds = new Set(existingAutoPublished.map((i) => i.id));
-      const dedupedDrafts = newDrafts.filter((d) => !existingIds.has(d.id));
-      const nextPublished = [...dedupedDrafts, ...existingAutoPublished];
-      fs.mkdirSync(path.dirname(publishedAutoPath), { recursive: true });
+    if (recordsToRecord.length > 0) {
+      const existingIds = new Set(store.candidates.map((c) => c.articleId));
+      const uniqueNewRecords = recordsToRecord.filter(
+        (c) => !existingIds.has(c.articleId)
+      );
+      const nextStore: NewsCandidatesStore = {
+        schemaVersion: 1,
+        lastRunAtJst: runAtJst,
+        candidates: [...uniqueNewRecords, ...store.candidates],
+      };
+      fs.mkdirSync(path.dirname(candidatesPath), { recursive: true });
       fs.writeFileSync(
-        publishedAutoPath,
-        `${JSON.stringify(nextPublished, null, 2)}\n`,
+        candidatesPath,
+        `${JSON.stringify(nextStore, null, 2)}\n`,
         "utf-8"
       );
     }
+
+    // 2. 公開データ（publishedAutoNews.json）への追記（既存記事は一切削除しない）
+    if (hasAutoPublishWrites) {
+      const newLinkItems = autoPublishedCandidates
+        .map((c) => c.draftLinkItem)
+        .filter((d): d is LinkItem => d !== null);
+      const existingPubIds = new Set(existingAutoPublished.map((i) => i.id));
+      const dedupedNewPubs = newLinkItems.filter(
+        (i) => !existingPubIds.has(i.id)
+      );
+      if (dedupedNewPubs.length > 0) {
+        const nextPublished = [...dedupedNewPubs, ...existingAutoPublished];
+        fs.mkdirSync(path.dirname(publishedAutoPath), { recursive: true });
+        fs.writeFileSync(
+          publishedAutoPath,
+          `${JSON.stringify(nextPublished, null, 2)}\n`,
+          "utf-8"
+        );
+      }
+    }
   }
 
-  // レポート・PR本文の書き出し
+  // ログ・サマリー出力
   const reportPath = options.reportOutputPath ?? DEFAULT_REPORT_PATH;
   const prBodyPath = options.prBodyOutputPath ?? DEFAULT_PR_BODY_PATH;
   const prTitlePath = options.prTitleOutputPath ?? DEFAULT_PR_TITLE_PATH;
@@ -345,15 +514,14 @@ export async function runNewsCollector(
   fs.mkdirSync(path.dirname(reportPath), { recursive: true });
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf-8");
 
-  const prTitle = buildPrTitle(report);
-  const prBody = buildPrBody(report);
-  fs.writeFileSync(prTitlePath, `${prTitle}\n`, "utf-8");
-  fs.writeFileSync(prBodyPath, `${prBody}\n`, "utf-8");
+  const summaryMd = buildPrBody(report);
+  const commitTitle = buildPrTitle(report);
+  fs.writeFileSync(prTitlePath, `${commitTitle}\n`, "utf-8");
+  fs.writeFileSync(prBodyPath, `${summaryMd}\n`, "utf-8");
 
-  // GitHub Actions Step Summary 出力
   const stepSummaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (stepSummaryPath) {
-    fs.appendFileSync(stepSummaryPath, `${prBody}\n`, "utf-8");
+    fs.appendFileSync(stepSummaryPath, `${summaryMd}\n`, "utf-8");
   }
 
   return report;
@@ -365,8 +533,12 @@ async function runCli() {
   const dryRun = args.includes("--dry-run");
   const lookbackArg = args.find((a) => a.startsWith("--lookback="));
   const lookbackDays = lookbackArg
-    ? parseInt(lookbackArg.split("=")[1], 10) || 14
-    : 14;
+    ? parseInt(lookbackArg.split("=")[1], 10) || undefined
+    : undefined;
+  const maxPubArg = args.find((a) => a.startsWith("--max-publish="));
+  const maxPublishPerRun = maxPubArg
+    ? parseInt(maxPubArg.split("=")[1], 10) || undefined
+    : undefined;
   const seedArg = args.find((a) => a.startsWith("--seed-urls="));
   const seedUrls = seedArg
     ? seedArg
@@ -377,38 +549,54 @@ async function runCli() {
     : [];
 
   console.log("==================================================");
-  console.log("📰 しょこらの部屋｜新着記事自動収集システム 開始");
-  console.log(`   dryRun=${dryRun} / lookbackDays=${lookbackDays}`);
+  console.log("📰 しょこらの部屋｜完全自動公開ニュース収集 開始");
+  console.log(
+    `   dryRun=${dryRun} / maxPublish=${maxPublishPerRun ?? "config"}`
+  );
   console.log("==================================================");
 
   const report = await runNewsCollector({
     dryRun,
     lookbackDays,
+    maxPublishPerRun,
     seedUrls,
   });
 
   console.log(`🕒 実行日時 (JST): ${report.runAtJst}`);
-  console.log(`✨ 新規候補（一次確認済）: ${report.newCandidates.length}件`);
-  console.log(`⚠️ 要確認候補（公開保留）: ${report.needsVerificationCandidates.length}件`);
-  console.log(`🔄 既存記事の更新候補: ${report.updateCandidates.length}件`);
-  console.log(`⏭️ 重複除外: ${report.skippedDuplicates.length}件 / 過去記事除外: ${report.skippedStaleCount}件`);
-  console.log(`📬 PR作成・更新対象: ${report.shouldCreateOrUpdatePr}`);
+  console.log(`🚦 自動公開設定: ${report.autoPublishEnabled ? "ENABLED" : "STOPPED"}`);
+  console.log(
+    `🚀 自動公開対象: ${report.autoPublishedCandidates.length}件 (上限: ${report.maxPublishPerRun}件 / 次回繰り越し: ${report.deferredByLimitCandidates.length}件)`
+  );
+  console.log(
+    `📥 公開保留（要確認）: ${report.needsVerificationCandidates.length}件 / 続報保留: ${report.updateCandidates.length}件`
+  );
+  console.log(
+    `⏭️ 重複除外: ${report.skippedDuplicates.length}件 / 期間外除外: ${report.skippedStaleCount}件`
+  );
+  console.log(`💾 データ反映対象: ${report.shouldCommitChanges}`);
+
+  if (report.autoPublishedCandidates.length > 0) {
+    console.log("公開記事一覧:");
+    for (const c of report.autoPublishedCandidates) {
+      console.log(`  - [${c.publishedAt}] ${c.title} (${c.sourceUrl})`);
+    }
+  }
 
   if (report.warnings.length > 0) {
     console.warn("警告一覧:");
     for (const w of report.warnings) console.warn("  ", w);
   }
 
-  // GitHub Actions 出力連携
   const githubOutput = process.env.GITHUB_OUTPUT;
   if (githubOutput) {
     fs.appendFileSync(
       githubOutput,
       [
-        `should_create_pr=${report.shouldCreateOrUpdatePr}`,
-        `new_count=${report.newCandidates.length}`,
-        `verify_count=${report.needsVerificationCandidates.length}`,
-        `update_count=${report.updateCandidates.length}`,
+        `should_commit=${report.shouldCommitChanges}`,
+        `auto_published_count=${report.autoPublishedCandidates.length}`,
+        `deferred_count=${report.deferredByLimitCandidates.length}`,
+        `held_count=${report.needsVerificationCandidates.length + report.updateCandidates.length}`,
+        `auto_publish_enabled=${report.autoPublishEnabled}`,
         `run_date_jst=${report.runDateJst}`,
         `has_critical_failure=${report.hasCriticalFailure}`,
       ].join("\n") + "\n",
@@ -417,7 +605,7 @@ async function runCli() {
   }
 
   if (report.hasCriticalFailure) {
-    console.error("❌ 主要ソースの取得失敗またはHTML構造変更を検知しました。");
+    console.error(`❌ 異常検知のため処理を停止しました: ${report.abortedReason}`);
     process.exit(1);
   }
 }

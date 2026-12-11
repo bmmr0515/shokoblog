@@ -109,8 +109,14 @@ export function computeRelevanceScore(title: string, body = ""): number {
     return 0;
   }
 
-  // バースデーメッセージ募集など他メンバー向け企画も除外
-  if (title.includes("バースデーメッセージ") || title.includes("生誕祭")) {
+  // バースデーメッセージ募集・定例レギュラー枠（出演メンバー未指定の繰り返し枠）は除外
+  if (
+    title.includes("バースデーメッセージ") ||
+    title.includes("生誕祭") ||
+    title.includes("＝LOVEのイコラフ") ||
+    title.includes("キミはもっと＝LOVEを愛せるか") ||
+    title.includes("アイ=ラブ！げーみんぐ")
+  ) {
     return 0;
   }
 
@@ -209,6 +215,7 @@ function buildTags(title: string, body: string, category: Category): string[] {
     ["バンテリンドーム", "バンテリンドーム ナゴヤ"],
     ["ベイスターズ", "横浜DeNAベイスターズ"],
     ["FLASH", "FLASH"],
+    ["美的", "美的"],
     ["バブーシュカ", "Instagram"],
   ];
   for (const [kw, tag] of tagMap) {
@@ -369,6 +376,7 @@ export async function fetchEqualLoveNews(
       let eventDate: string | null = null;
       let summary = `＝LOVE公式サイト発表（${entry.publishedAt}）：${entry.title}。詳細は公式出典ページをご確認ください。`;
       let station: string | null = null;
+      let directSourceVerified = false;
 
       if (detailFetched < maxDetailFetches) {
         try {
@@ -377,16 +385,20 @@ export async function fetchEqualLoveNews(
             timeout: HTTP_TIMEOUT_MS,
             headers: { "User-Agent": USER_AGENT },
           });
-          const detail = parseEqualLoveNewsDetailHtml(
-            detailResp.data,
-            entry.publishedAt
-          );
-          eventDate = detail.eventDate;
-          summary = detail.bodySummary;
-          station = detail.station;
-          detailFetched++;
+          if (detailResp.status === 200 && typeof detailResp.data === "string") {
+            const detail = parseEqualLoveNewsDetailHtml(
+              detailResp.data,
+              entry.publishedAt
+            );
+            eventDate = detail.eventDate;
+            summary = detail.bodySummary;
+            station = detail.station;
+            directSourceVerified = true;
+            detailFetched++;
+          }
         } catch {
-          // 詳細取得のみ失敗した場合は一覧情報のみで安全に継続
+          // 詳細取得失敗時は出典直接確認未了として公開保留扱い
+          directSourceVerified = false;
         }
       }
 
@@ -407,8 +419,11 @@ export async function fetchEqualLoveNews(
         category,
         contentType,
         tags: buildTags(entry.title, summary, category),
-        verificationStatus: "verified",
-        verificationNotes: "＝LOVE公式サイトの一次情報から取得・確認済み",
+        verificationStatus: directSourceVerified ? "verified" : "needs_verification",
+        directSourceVerified,
+        verificationNotes: directSourceVerified
+          ? "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み"
+          : "＝LOVE公式詳細ページの直接確認が完了しなかったため公開保留",
         evidenceUrls: [entry.url],
         relevanceScore: score,
       });
@@ -428,6 +443,188 @@ export async function fetchEqualLoveNews(
     return {
       sourceKind: "equal_love_news",
       sourceLabel: "＝LOVE公式NEWS",
+      status: "error",
+      fetchedCount: 0,
+      filteredCount: 0,
+      message: `取得失敗: ${msg}`,
+      items: [],
+    };
+  }
+}
+
+/**
+ * 1-B. ＝LOVE公式 SCHEDULE 一覧HTMLの純粋パーサー（テスト可能）
+ */
+export function parseEqualLoveScheduleListHtml(html: string): {
+  entries: Array<{ title: string; url: string }>;
+  structureWarning: string | null;
+} {
+  const $ = cheerio.load(html);
+  const seen = new Set<string>();
+  const entries: Array<{ title: string; url: string }> = [];
+
+  $("a[href*='/schedule/detail/']").each((_, el) => {
+    const href = $(el).attr("href");
+    if (!href) return;
+    const url = href.startsWith("http")
+      ? href
+      : `https://equal-love.jp${href.startsWith("/") ? href : `/${href}`}`;
+    const norm = normalizeUrl(url);
+    if (seen.has(norm)) return;
+
+    const rawText = sanitizeExternalText($(el).text(), 220);
+    const cleanTitle = rawText
+      .replace(/^(メディア|リリース|ライブ\/イベント|お知らせ|グッズ)\s*/i, "")
+      .trim();
+
+    if (cleanTitle.length >= 4) {
+      seen.add(norm);
+      entries.push({ title: cleanTitle, url: norm });
+    }
+  });
+
+  if (entries.length === 0) {
+    return {
+      entries: [],
+      structureWarning:
+        "＝LOVE公式SCHEDULE一覧から /schedule/detail/ リンクを1件も抽出できませんでした（HTML構造変更の可能性あり）",
+    };
+  }
+
+  return { entries, structureWarning: null };
+}
+
+/**
+ * 1-B. ＝LOVE公式 SCHEDULE 取得（詳細ページを直接検証して一次確認）
+ */
+export async function fetchEqualLoveSchedule(
+  referenceDate: Date = new Date(),
+  maxDetailFetches = 12
+): Promise<SourceFetchResult> {
+  const scheduleUrl = "https://equal-love.jp/schedule/";
+  const refDateStr = parseJapaneseOrIsoDate(referenceDate.toISOString()) || "2026-12-11";
+  try {
+    const resp = await axios.get<string>(scheduleUrl, {
+      timeout: HTTP_TIMEOUT_MS,
+      headers: { "User-Agent": USER_AGENT },
+    });
+
+    const { entries, structureWarning } = parseEqualLoveScheduleListHtml(resp.data);
+    if (structureWarning) {
+      return {
+        sourceKind: "equal_love_schedule",
+        sourceLabel: "＝LOVE公式SCHEDULE",
+        status: "structure_warning",
+        fetchedCount: 0,
+        filteredCount: 0,
+        message: structureWarning,
+        items: [],
+      };
+    }
+
+    const items: RawFetchedItem[] = [];
+    let detailFetched = 0;
+
+    for (const entry of entries) {
+      // 定例レギュラーや他メンバー単独を先に除外して過剰アクセスを防ぐ
+      const score = computeRelevanceScore(entry.title);
+      if (score <= 0) continue;
+      if (detailFetched >= maxDetailFetches) break;
+
+      let eventDate: string | null = null;
+      let station: string | null = null;
+      let summary = "";
+      let directSourceVerified = false;
+
+      try {
+        await sleep(REQUEST_INTERVAL_MS);
+        const detailResp = await axios.get<string>(entry.url, {
+          timeout: HTTP_TIMEOUT_MS,
+          headers: { "User-Agent": USER_AGENT },
+        });
+        if (detailResp.status === 200 && typeof detailResp.data === "string") {
+          const detail = parseEqualLoveNewsDetailHtml(detailResp.data, refDateStr);
+          eventDate = detail.eventDate;
+          station = detail.station;
+
+          // 公式スケジュール詳細に表紙や特記文がある場合は事実のみ抽出
+          const $d = cheerio.load(detailResp.data);
+          $d("script, style, header, footer, nav").remove();
+          const detailText = sanitizeExternalText($d.root().text(), 1500);
+          const coverNote = detailText.includes("表紙を務め")
+            ? "＝LOVEが表紙を担当。"
+            : "";
+
+          const parts: string[] = [];
+          if (eventDate) {
+            parts.push(
+              `放送・発売日: ${eventDate}${detail.broadcastTime ? `（${detail.broadcastTime}）` : ""}`
+            );
+          }
+          if (station) parts.push(`放送局・出版社: ${station}`);
+          if (detail.cast) parts.push(`出演: ${detail.cast}`);
+
+          summary = `＝LOVE公式スケジュール掲載。${coverNote}${parts.join("／")}。詳細は公式出典ページをご確認ください。`;
+          directSourceVerified = Boolean(eventDate);
+          detailFetched++;
+        }
+      } catch {
+        directSourceVerified = false;
+      }
+
+      if (!eventDate) continue;
+
+      const isMagazine =
+        entry.title.includes("号") ||
+        entry.title.includes("FLASH") ||
+        entry.title.includes("美的") ||
+        entry.title.includes("小学館") ||
+        entry.title.includes("光文社");
+      const category = isMagazine
+        ? "ニュース"
+        : inferCategory(entry.title, summary, "＝LOVE Official");
+      const contentType = isMagazine
+        ? "magazine"
+        : inferContentType(category, entry.url, entry.title);
+      const sourceName = station
+        ? `${station} / ＝LOVE Official`
+        : "＝LOVE Official";
+
+      items.push({
+        title: entry.title,
+        sourceUrl: entry.url,
+        sourceName,
+        sourceKind: "equal_love_schedule",
+        publishedAt: refDateStr,
+        eventDate,
+        summary,
+        category,
+        contentType,
+        tags: buildTags(entry.title, summary, category),
+        verificationStatus: directSourceVerified ? "verified" : "needs_verification",
+        directSourceVerified,
+        verificationNotes: directSourceVerified
+          ? "＝LOVE公式SCHEDULE詳細ページを直接取得し一次情報で確認済み"
+          : "公式SCHEDULE詳細ページの直接確認未了のため公開保留",
+        evidenceUrls: [entry.url],
+        relevanceScore: score,
+      });
+    }
+
+    return {
+      sourceKind: "equal_love_schedule",
+      sourceLabel: "＝LOVE公式SCHEDULE",
+      status: "ok",
+      fetchedCount: entries.length,
+      filteredCount: items.length,
+      message: `スケジュール${entries.length}件中、対象候補${items.length}件を抽出`,
+      items,
+    };
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return {
+      sourceKind: "equal_love_schedule",
+      sourceLabel: "＝LOVE公式SCHEDULE",
       status: "error",
       fetchedCount: 0,
       filteredCount: 0,
@@ -478,6 +675,7 @@ export function parseYouTubeRssXml(xml: string): {
       contentType: "youtube",
       tags: buildTags(title, "", "YouTube"),
       verificationStatus: "verified",
+      directSourceVerified: true,
       verificationNotes: "＝LOVE公式YouTubeチャンネルRSS（一次公開フィード）から取得",
       evidenceUrls: [url],
       relevanceScore: score,
