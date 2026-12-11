@@ -1,43 +1,32 @@
 import React from "react";
-import { LinkItem } from "@/types/blog";
-import { getBaseUrl } from "@/lib/site";
 
 interface JsonLdProps {
-  item: LinkItem;
+  data: Record<string, unknown>;
 }
 
-export const JsonLd: React.FC<JsonLdProps> = ({ item }) => {
-  const baseUrl = getBaseUrl();
-  const jsonLdData = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": item.title,
-    "image": [item.thumbnailURL],
-    "datePublished": item.publishedDate,
-    "author": {
-      "@type": "Organization",
-      "name": item.sourceName,
-      "url": item.sourceURL
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "しょこらの部屋 (=LOVE 瀧脇笙古ファンサイト)",
-      "url": baseUrl
-    },
-    "description": item.description,
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": item.sourceURL
-    }
-  };
-
-  // </script> タグの早期終了によるインジェクションを防止するために < をユニコードエスケープ
-  const safeJson = JSON.stringify(jsonLdData).replace(/</g, "\\u003c");
-
+/**
+ * 構造化データ (JSON-LD) 出力用コンポーネント
+ */
+export function JsonLd({ data }: JsonLdProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: safeJson }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
     />
   );
-};
+}
+
+export function buildBreadcrumbJsonLd(
+  items: Array<{ name: string; url: string }>
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}

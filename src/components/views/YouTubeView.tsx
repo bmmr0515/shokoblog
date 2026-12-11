@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState, useMemo } from "react";
 import { LinkItem } from "@/types/blog";
+import { INITIAL_LINK_ITEMS } from "@/data/mockData";
 import { getLinkItems } from "@/lib/store";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { YouTubeEmbedCard } from "@/components/YouTubeEmbedCard";
@@ -10,20 +11,22 @@ import { Video, ArrowUpDown } from "lucide-react";
 import { getUnifiedCategory } from "@/lib/youtube";
 import { sortItemsByDate } from "@/lib/date-sort";
 
+function filterYouTubeItems(all: LinkItem[]): LinkItem[] {
+  return all.filter(
+    (i) =>
+      (i.contentType === "youtube" || !!i.youtubeURL || i.category === "YouTube" || i.category === "ライブ映像") &&
+      i.videoStatus !== "unavailable" &&
+      i.verified !== false
+  );
+}
+
 export function YouTubeView() {
-  const [items, setItems] = useState<LinkItem[]>([]);
+  const [items, setItems] = useState<LinkItem[]>(() => filterYouTubeItems(INITIAL_LINK_ITEMS));
   const [selectedCategory, setSelectedCategory] = useState<string>("すべて");
   const [sortOrder, setSortOrder] = useState<"desc" | "asc">("desc");
 
   useEffect(() => {
-    const all = getLinkItems();
-    const ytList = all.filter(
-      (i) =>
-        (i.contentType === "youtube" || !!i.youtubeURL || i.category === "YouTube" || i.category === "ライブ映像") &&
-        i.videoStatus !== "unavailable" &&
-        i.verified !== false
-    );
-    setItems(ytList);
+    setItems(filterYouTubeItems(getLinkItems()));
   }, []);
 
   const categoryList = [

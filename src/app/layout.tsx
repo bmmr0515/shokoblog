@@ -2,26 +2,41 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { getBaseUrl, DEFAULT_TITLE, DEFAULT_DESCRIPTION } from "@/lib/site";
+import { getBaseUrl, DEFAULT_TITLE, DEFAULT_DESCRIPTION, SITE_NAME, toAbsoluteUrl } from "@/lib/site";
 import { Analytics } from "@vercel/analytics/react";
+import { JsonLd } from "@/components/JsonLd";
+
+const baseUrl = getBaseUrl();
+const gscVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 export const metadata: Metadata = {
-  metadataBase: new URL(getBaseUrl()),
+  metadataBase: new URL(baseUrl),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
   keywords: ["瀧脇笙古", "=LOVE", "イコラブ", "しょこちゃん", "しょこらの部屋", "横浜DeNAベイスターズ", "マラソン", "サブ4", "ファンサイト"],
+  alternates: {
+    canonical: `${baseUrl}/`,
+  },
+  ...(gscVerification
+    ? {
+        verification: {
+          google: gscVerification,
+        },
+      }
+    : {}),
   openGraph: {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
+    url: `${baseUrl}/`,
     type: "website",
     locale: "ja_JP",
-    siteName: "しょこらの部屋",
+    siteName: SITE_NAME,
     images: [
       {
-        url: "/images/logo.png",
+        url: toAbsoluteUrl("/images/logo.png"),
         width: 1200,
         height: 800,
-        alt: "しょこらの部屋",
+        alt: SITE_NAME,
       },
     ],
   },
@@ -29,11 +44,29 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: ["/images/logo.png"],
+    images: [toAbsoluteUrl("/images/logo.png")],
   },
   icons: {
     icon: "/images/logo.png",
     apple: "/images/logo.png",
+  },
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: SITE_NAME,
+  alternateName: "瀧脇笙古さん非公式ファンサイト しょこらの部屋",
+  url: `${baseUrl}/`,
+  description: DEFAULT_DESCRIPTION,
+  inLanguage: "ja",
+  potentialAction: {
+    "@type": "SearchAction",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: `${baseUrl}/search?q={search_term_string}`,
+    },
+    "query-input": "required name=search_term_string",
   },
 };
 
@@ -50,6 +83,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+        <JsonLd data={websiteJsonLd} />
         {adsenseClient && (
           <script
             async

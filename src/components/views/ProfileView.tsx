@@ -4,11 +4,12 @@ import React, { useEffect, useState } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Sidebar } from "@/components/Sidebar";
 import { getLinkItems } from "@/lib/store";
+import { INITIAL_LINK_ITEMS } from "@/data/mockData";
 import { LinkItem } from "@/types/blog";
 import { ExternalLink, Award, Trophy, User, Heart, Sparkles, Flame, Users } from "lucide-react";
 
 export function ProfileView() {
-  const [items, setItems] = useState<LinkItem[]>([]);
+  const [items, setItems] = useState<LinkItem[]>(INITIAL_LINK_ITEMS);
 
   useEffect(() => {
     setItems(getLinkItems());

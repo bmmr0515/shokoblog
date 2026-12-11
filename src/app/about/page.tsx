@@ -1,6 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Heart, Sparkles, ShieldAlert } from "lucide-react";
+import { createPageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "このサイトについて｜しょこらの部屋（瀧脇笙古さん非公式ファンサイト）",
+  description:
+    "＝LOVE 瀧脇笙古さんの非公式ファンサイト「しょこらの部屋」の運営目的・編集方針・非公式表示についてのご案内ページです。",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

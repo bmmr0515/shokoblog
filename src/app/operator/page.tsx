@@ -1,6 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { UserCheck } from "lucide-react";
+import { createPageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "運営者情報｜しょこらの部屋",
+  description:
+    "＝LOVE 瀧脇笙古さんの非公式ファンサイト「しょこらの部屋」の運営者情報および連絡先案内ページです。",
+  path: "/operator",
+});
 
 export default function OperatorPage() {
   return (

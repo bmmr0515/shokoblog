@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { LinkItem, Category } from "@/types/blog";
+import { INITIAL_LINK_ITEMS } from "@/data/mockData";
 import { getLinkItems } from "@/lib/store";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Sidebar } from "@/components/Sidebar";
@@ -14,7 +15,7 @@ interface CategoryViewProps {
 
 export function CategoryView({ rawCategory }: CategoryViewProps) {
   const category = decodeURIComponent(rawCategory) as Category;
-  const [items, setItems] = useState<LinkItem[]>([]);
+  const [items, setItems] = useState<LinkItem[]>(INITIAL_LINK_ITEMS);
 
   useEffect(() => {
     setItems(getLinkItems());

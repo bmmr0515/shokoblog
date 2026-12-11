@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Lock, ShieldAlert, Globe, ExternalLink, HelpCircle } from "lucide-react";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "プライバシーポリシー｜しょこらの部屋",
-  description: "＝LOVE 瀧脇笙古さんの非公式ファンサイト「しょこらの部屋」のプライバシーポリシーです。個人情報の取り扱い、Cookieの利用、Google AdSense、Vercel Web Analyticsについて定めています。",
-};
+  description:
+    "＝LOVE 瀧脇笙古さんの非公式ファンサイト「しょこらの部屋」のプライバシーポリシーです。個人情報の取り扱い、Cookieの利用、Google AdSense、Vercel Web Analyticsについて定めています。",
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

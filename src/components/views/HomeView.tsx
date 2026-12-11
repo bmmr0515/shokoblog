@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { LinkItem, Category } from "@/types/blog";
+import { INITIAL_LINK_ITEMS } from "@/data/mockData";
 import { getLinkItems } from "@/lib/store";
 import { Sidebar } from "@/components/Sidebar";
 import { DiscoverRandomModal } from "@/components/DiscoverRandomModal";
@@ -17,7 +18,7 @@ import { NowPickupSection } from "@/components/NowPickupSection";
 import { AdSenseAd } from "@/components/ads/AdSenseAd";
 
 export function HomeView() {
-  const [items, setItems] = useState<LinkItem[]>([]);
+  const [items, setItems] = useState<LinkItem[]>(INITIAL_LINK_ITEMS);
 
   useEffect(() => {
     setItems(getLinkItems());

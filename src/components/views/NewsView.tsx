@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { LinkItem } from "@/types/blog";
+import { INITIAL_LINK_ITEMS } from "@/data/mockData";
 import { getLinkItems } from "@/lib/store";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FashionArticleRow } from "@/components/FashionArticleRow";
@@ -11,16 +12,18 @@ import { sortItemsByDate } from "@/lib/date-sort";
 
 import { AdSenseAd } from "@/components/ads/AdSenseAd";
 
+function filterNewsItems(all: LinkItem[]): LinkItem[] {
+  const newsList = all.filter(
+    (i) => i.category === "ニュース" || i.category === "公式情報" || i.category === "テレビ・ラジオ" || i.category === "メディア"
+  );
+  return sortItemsByDate(newsList, "desc");
+}
+
 export function NewsView() {
-  const [items, setItems] = useState<LinkItem[]>([]);
+  const [items, setItems] = useState<LinkItem[]>(() => filterNewsItems(INITIAL_LINK_ITEMS));
 
   useEffect(() => {
-    const all = getLinkItems();
-    const newsList = all.filter(
-      (i) => i.category === "ニュース" || i.category === "公式情報" || i.category === "テレビ・ラジオ" || i.category === "メディア"
-    );
-    // 新しい順(降順)ソートを維持
-    setItems(sortItemsByDate(newsList, "desc"));
+    setItems(filterNewsItems(getLinkItems()));
   }, []);
 
   return (

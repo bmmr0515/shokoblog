@@ -1,6 +1,15 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ShieldAlert, AlertTriangle } from "lucide-react";
+import { createPageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = createPageMetadata({
+  title: "免責事項｜しょこらの部屋",
+  description:
+    "＝LOVE 瀧脇笙古さんの非公式ファンサイト「しょこらの部屋」の免責事項、著作権・肖像権への配慮方針について記載しています。",
+  path: "/disclaimer",
+});
 
 export default function DisclaimerPage() {
   return (

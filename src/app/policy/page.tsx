@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ShieldCheck, Heart, ExternalLink, HelpCircle } from "lucide-react";
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "運営方針・広告について｜しょこらの部屋",
-  description: "＝LOVE 瀧脇笙古さんの非公式ファンサイト「しょこらの部屋」の運営方針、広告掲載、著作権・権利配慮についてのご案内です。",
-};
+  description:
+    "＝LOVE 瀧脇笙古さんの非公式ファンサイト「しょこらの部屋」の運営方針、広告掲載、著作権・権利配慮についてのご案内です。",
+  path: "/policy",
+});
 
 export default function PolicyPage() {
   return (

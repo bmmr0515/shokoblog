@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { LinkItem } from "@/types/blog";
+import { INITIAL_LINK_ITEMS } from "@/data/mockData";
 import { getLinkItems } from "@/lib/store";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { FashionArticleRow } from "@/components/FashionArticleRow";
@@ -11,13 +12,16 @@ import { sortItemsByDate } from "@/lib/date-sort";
 
 import { AdSenseAd } from "@/components/ads/AdSenseAd";
 
+function filterArticleItems(all: LinkItem[]): LinkItem[] {
+  const articleList = all.filter((i) => i.contentType !== "youtube" && !i.youtubeURL && i.category !== "YouTube");
+  return sortItemsByDate(articleList, "desc");
+}
+
 export function ArticlesView() {
-  const [items, setItems] = useState<LinkItem[]>([]);
+  const [items, setItems] = useState<LinkItem[]>(() => filterArticleItems(INITIAL_LINK_ITEMS));
 
   useEffect(() => {
-    const all = getLinkItems();
-    const articleList = all.filter((i) => i.contentType !== "youtube" && !i.youtubeURL && i.category !== "YouTube");
-    setItems(sortItemsByDate(articleList, "desc"));
+    setItems(filterArticleItems(getLinkItems()));
   }, []);
 
   return (
