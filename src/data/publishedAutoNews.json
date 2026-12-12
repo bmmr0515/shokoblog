@@ -1,5 +1,47 @@
 [
   {
+    "id": "auto-equal-love-news-12539",
+    "title": "【出演情報】TBS系「第68回 輝く！日本レコード大賞」※＝LOVE",
+    "sourceName": "TBS系 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12539",
+    "publishedDate": "2026-12-11",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-11）。放送・開催日: 2026-12-30（17:30～22:00）／放送局・媒体: TBS系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-12T21:07:18+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
+    "id": "auto-equal-love-news-12532",
+    "title": "生写真セット(ぬいぐるみマスコット②)発売！",
+    "sourceName": "＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12532",
+    "publishedDate": "2026-12-12",
+    "year": 2026,
+    "category": "公式情報",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "公式情報"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-12）。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "official",
+    "verified": true,
+    "lastCheckedAt": "2026-12-12T21:07:18+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
     "id": "auto-equal-love-schedule-12393",
     "title": "小学館「美的 2027年2月号」※＝LOVE",
     "sourceName": "小学館 / ＝LOVE Official",

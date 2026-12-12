@@ -1,7 +1,135 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-11T09:16:21+09:00",
+  "lastRunAtJst": "2026-12-12T21:07:18+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-news-12539",
+      "title": "【出演情報】TBS系「第68回 輝く！日本レコード大賞」※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12539",
+      "sourceName": "TBS系 / ＝LOVE Official",
+      "publishedAt": "2026-12-11",
+      "eventDate": "2026-12-30",
+      "summary": "＝LOVE公式サイト発表（2026-12-11）。放送・開催日: 2026-12-30（17:30～22:00）／放送局・媒体: TBS系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 80,
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12539",
+      "detectedAtJst": "2026-12-12T21:07:18+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12539"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12539",
+        "title": "【出演情報】TBS系「第68回 輝く！日本レコード大賞」※＝LOVE",
+        "sourceName": "TBS系 / ＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12539",
+        "publishedDate": "2026-12-11",
+        "year": 2026,
+        "category": "テレビ・ラジオ",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "テレビ・ラジオ"
+        ],
+        "description": "＝LOVE公式サイト発表（2026-12-11）。放送・開催日: 2026-12-30（17:30～22:00）／放送局・媒体: TBS系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "tv",
+        "verified": true,
+        "lastCheckedAt": "2026-12-12T21:07:18+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
+    {
+      "articleId": "auto-equal-love-news-12532",
+      "title": "生写真セット(ぬいぐるみマスコット②)発売！",
+      "category": "公式情報",
+      "sourceUrl": "https://equal-love.jp/news/detail/12532",
+      "sourceName": "＝LOVE Official",
+      "publishedAt": "2026-12-12",
+      "eventDate": null,
+      "summary": "＝LOVE公式サイト発表（2026-12-12）。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 75,
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12532",
+      "detectedAtJst": "2026-12-12T21:07:18+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12532"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12532",
+        "title": "生写真セット(ぬいぐるみマスコット②)発売！",
+        "sourceName": "＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12532",
+        "publishedDate": "2026-12-12",
+        "year": 2026,
+        "category": "公式情報",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "公式情報"
+        ],
+        "description": "＝LOVE公式サイト発表（2026-12-12）。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "official",
+        "verified": true,
+        "lastCheckedAt": "2026-12-12T21:07:18+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
+    {
+      "articleId": "auto-20261208-8e467f8c42c6",
+      "title": "瀧脇笙古の画像・写真 | 【紅白】＝LOVE、結成9周年で初出場 指原莉乃Ｐへ「感謝の気持ちでいっぱい」 1枚目",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOSEFUVXdiRm5xZjBja1p4WnlBMnRTLXVaZmpUdW5KaWc1RHc3WnJkeE02ZEZyQV9XTVBvVG0yZEFRZkpMUkRnWGNPZ3BhMmF2OFdZY0NjMHc2NzU4aVNVZEd5UnNLaVNhWE5WTjljMFRWZWVHWEtrWkh3b2ZVam5raHN1SXRQdw",
+      "sourceName": "オリコンニュース",
+      "publishedAt": "2026-12-08",
+      "eventDate": null,
+      "summary": "オリコンニュースによる報道（公開日: 2026-12-08）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 90,
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-12T21:07:18+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 一次検証済み(verified)ではないため保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMihgFBVV95cUxOSEFUVXdiRm5xZjBja1p4WnlBMnRTLXVaZmpUdW5KaWc1RHc3WnJkeE02ZEZyQV9XTVBvVG0yZEFRZkpMUkRnWGNPZ3BhMmF2OFdZY0NjMHc2NzU4aVNVZEd5UnNLaVNhWE5WTjljMFRWZWVHWEtrWkh3b2ZVam5raHN1SXRQdw"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-youtube--Ek030kiS4w",
+      "title": "【祝】「第77回NHK紅白歌合戦」初出場決定 / ＝LOVE（イコールラブ）",
+      "category": "YouTube",
+      "sourceUrl": "https://www.youtube.com/watch?v=-Ek030kiS4w",
+      "sourceName": "＝LOVE（イコールラブ）公式チャンネル",
+      "publishedAt": "2026-12-12",
+      "eventDate": "2026-12-12",
+      "summary": "＝LOVE公式YouTubeチャンネルで公開された公式動画（公開日: 2026-12-12）。",
+      "verificationStatus": "verified",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-nhk-kouhaku-20261113",
+      "relevanceScore": 75,
+      "sourceKind": "youtube_official_rss",
+      "sourceArticleId": "youtube:-Ek030kiS4w",
+      "detectedAtJst": "2026-12-12T21:07:18+09:00",
+      "verificationNotes": "＝LOVE公式YouTubeチャンネルRSS（一次公開フィード）から取得（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://www.youtube.com/watch?v=-Ek030kiS4w"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-equal-love-schedule-12393",
       "title": "小学館「美的 2027年2月号」※＝LOVE",
