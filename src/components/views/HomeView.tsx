@@ -271,15 +271,15 @@ export function HomeView() {
       </Reveal>
 
       {/* ======================================================== */}
-      {/* 特設バナー: しょこら検定 (新コンテンツ導線) */}
+      {/* 特設バナー: 参加型コンテンツ（しょこら検定 ＆ しょこらタイプ診断） */}
       {/* ======================================================== */}
-      <Reveal id="quiz-banner">
+      <Reveal id="quiz-banner" className="space-y-4">
         <div className="relative overflow-hidden bg-gradient-to-r from-[#FFF9ED] via-[#FFF4C7] to-[#FFF9ED] border-2 border-[#F6C744] rounded-2xl p-6 sm:p-8 shadow-xs">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
             <div className="space-y-2.5 max-w-[680px]">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-0.5 bg-[#E99A32] text-white font-mono font-black text-[10px] rounded-full uppercase tracking-wider">
-                  NEW CONTENT
+                  POPULAR
                 </span>
                 <span className="text-xs font-mono font-bold text-[#8C694D]">
                   瀧脇笙古ファン度診断クイズ
@@ -309,6 +309,47 @@ export function HomeView() {
                 className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#191919] hover:bg-[#5C4533] text-[#F6C744] hover:text-white font-maru font-extrabold text-base rounded-xl transition-all shadow-md group cursor-pointer"
               >
                 <span>検定に挑戦する</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* 新・参加型コンテンツ：しょこらタイプ診断 */}
+        <div className="relative overflow-hidden bg-white border-2 border-[#F6C744] rounded-2xl p-6 sm:p-8 shadow-xs">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
+            <div className="space-y-2.5 max-w-[680px]">
+              <div className="flex items-center gap-2">
+                <span className="px-2.5 py-0.5 bg-[#191919] text-[#F6C744] font-mono font-black text-[10px] rounded-full uppercase tracking-wider">
+                  NEW CONTENT
+                </span>
+                <span className="text-xs font-mono font-bold text-[#8C694D]">
+                  SHOKORA TYPE DIAGNOSIS // Ver.1.0
+                </span>
+              </div>
+
+              <h3 className="text-2xl sm:text-3xl font-maru font-extrabold text-[#191919] leading-tight">
+                しょこらタイプ診断 — あなたはどんなしょこら推し？
+              </h3>
+
+              <p className="text-xs sm:text-sm text-[#5C4533] font-sans font-bold leading-relaxed">
+                12の質問から、あなたの推し活スタイルを3軸×8タイプで分析！<br className="hidden sm:inline" />
+                ファン歴や知識量に関係なく楽しめて、1080×1350pxの結果カード画像保存・Xシェアに対応しています。
+              </p>
+
+              <div className="flex items-center gap-2 pt-1 flex-wrap text-[11px] font-mono font-bold text-[#8C694D]">
+                <span className="px-2 py-0.5 bg-[#FFF9ED] rounded border border-[#F0E4CE]">全12問・約2分</span>
+                <span className="px-2 py-0.5 bg-[#FFF9ED] rounded border border-[#F0E4CE]">3軸×8タイプ分析</span>
+                <span className="px-2 py-0.5 bg-[#FFF9ED] rounded border border-[#F0E4CE]">結果カード画像保存</span>
+              </div>
+            </div>
+
+            <div className="shrink-0">
+              <Link
+                href="/shokora-type"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 bg-[#E99A32] hover:bg-[#D97706] text-white font-maru font-extrabold text-base rounded-xl transition-all shadow-md group cursor-pointer"
+              >
+                <span>タイプ診断をはじめる</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>

@@ -97,6 +97,28 @@ export const Sidebar: React.FC<SidebarProps> = ({ items: propItems }) => {
         </Link>
       </div>
 
+      {/* しょこらタイプ診断 導線バナー */}
+      <div className="border border-[#F6C744] p-5 space-y-2.5 bg-white rounded-2xl shadow-2xs">
+        <div className="flex items-center justify-between">
+          <span className="px-2 py-0.5 bg-[#191919] text-[#F6C744] font-mono font-bold text-[10px] rounded-full">
+            TYPE
+          </span>
+          <span className="text-[10px] text-[#8C694D] font-mono font-bold">全12問 / 8タイプ</span>
+        </div>
+        <h4 className="font-maru font-extrabold text-sm text-[#191919] leading-snug">
+          しょこらタイプ診断
+        </h4>
+        <p className="text-[11px] text-[#5C4533] font-sans font-medium leading-relaxed">
+          あなたはどんなしょこら推し？12の質問から推し活スタイルを8タイプで分析！結果画像保存対応。
+        </p>
+        <Link
+          href="/shokora-type"
+          className="block w-full py-2 px-3 bg-[#191919] hover:bg-[#5C4533] text-[#F6C744] hover:text-white text-center rounded-xl font-maru font-bold text-xs transition-colors shadow-2xs"
+        >
+          タイプ診断をはじめる →
+        </Link>
+      </div>
+
       {/* Category Nav */}
       <div className="border border-[#F0E4CE] p-5 sm:p-6 space-y-3 bg-white rounded-2xl shadow-2xs">
         <h3 className="font-extrabold text-[#191919] border-b border-[#F0E4CE] pb-2 text-xs tracking-widest uppercase">

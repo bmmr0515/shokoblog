@@ -19,6 +19,7 @@ import {
   User,
   CheckCircle2,
   XCircle,
+  Compass,
 } from "lucide-react";
 import { AdSenseAd } from "@/components/ads/AdSenseAd";
 
@@ -232,6 +233,29 @@ export const QuizResult: React.FC<QuizResultProps> = ({
             </div>
           ))}
         </div>
+      </div>
+
+      {/* 次の参加型コンテンツ導線：しょこらタイプ診断 */}
+      <div className="bg-gradient-to-r from-[#FFF9ED] via-[#FFF4C7]/70 to-[#FFF9ED] border-2 border-[#F6C744] rounded-2xl p-6 sm:p-7 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#191919] text-[#F6C744] font-mono font-extrabold text-[10px] rounded-full">
+            <Compass className="w-3 h-3" />
+            <span>NEXT // SHOKORA TYPE DIAGNOSIS</span>
+          </div>
+          <h3 className="font-maru font-extrabold text-base sm:text-xl text-[#191919]">
+            次は「しょこらタイプ診断」も試してみませんか？
+          </h3>
+          <p className="text-xs text-[#5C4533] font-sans font-bold leading-relaxed">
+            あなたはどんなしょこら推し？12の質問から、あなたの推し活スタイルを8タイプで分析（結果画像保存・X共有対応）。
+          </p>
+        </div>
+        <Link
+          href="/shokora-type"
+          className="px-6 py-3.5 bg-[#191919] hover:bg-[#5C4533] text-[#F6C744] hover:text-white font-maru font-extrabold text-sm rounded-xl transition-colors inline-flex items-center justify-center gap-2 shrink-0 shadow-xs"
+        >
+          <span>タイプ診断をはじめる</span>
+          <ArrowRight className="w-4 h-4" />
+        </Link>
       </div>
 
       {/* サイト内おすすめコンテンツへの誘導 */}

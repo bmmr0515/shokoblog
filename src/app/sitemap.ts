@@ -84,6 +84,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/shokora-type`,
+      lastModified: new Date("2026-12-14T00:00:00+09:00"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/youtube`,
       lastModified: latestYoutubeDate,
       changeFrequency: "weekly",

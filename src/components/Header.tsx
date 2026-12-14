@@ -30,6 +30,7 @@ export const Header: React.FC = () => {
     { label: "HISTORY", href: "/history" },
     { label: "PROFILE", href: "/profile" },
     { label: "QUIZ", href: "/quiz" },
+    { label: "TYPE", href: "/shokora-type" },
   ];
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -63,8 +64,8 @@ export const Header: React.FC = () => {
           </Link>
 
           {/* Desktop Navigation & Search */}
-          <div className="hidden md:flex items-center gap-8">
-            <nav className="flex items-center gap-8 text-xs font-bold tracking-widest text-[#5C4533] font-mono">
+          <div className="hidden md:flex items-center gap-5 lg:gap-7">
+            <nav className="flex items-center gap-4 lg:gap-6 text-xs font-bold tracking-widest text-[#5C4533] font-mono">
               {navItems.map((item) => (
                 <Link
                   key={item.label}
