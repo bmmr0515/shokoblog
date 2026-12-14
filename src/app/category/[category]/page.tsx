@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { CategoryView } from "@/components/views/CategoryView";
 import { CATEGORY_SEO_MAP, createPageMetadata, toAbsoluteUrl } from "@/lib/site";
 import { INITIAL_LINK_ITEMS } from "@/data/mockData";
+import { getThemeFilteredItems } from "@/data/themeGuides";
+import type { Category } from "@/types/blog";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 interface CategoryPageProps {
@@ -17,11 +19,9 @@ export function generateStaticParams() {
 }
 
 export function generateMetadata({ params }: CategoryPageProps): Metadata {
-  const decodedCategory = decodeURIComponent(params.category);
+  const decodedCategory = decodeURIComponent(params.category) as Category;
   const customSeo = CATEGORY_SEO_MAP[decodedCategory];
-  const itemCount = INITIAL_LINK_ITEMS.filter(
-    (i) => i.category === decodedCategory
-  ).length;
+  const itemCount = getThemeFilteredItems(INITIAL_LINK_ITEMS, decodedCategory).length;
 
   const title =
     customSeo?.title ??

@@ -76,9 +76,10 @@ export function HomeView() {
     .slice(0, 4);
 
   const mainCategories: { name: string; category: Category }[] = [
+    { name: "テレビ・ラジオ", category: "テレビ・ラジオ" },
+    { name: "料理", category: "料理" },
     { name: "ベイスターズ", category: "ベイスターズ" },
     { name: "マラソン・スポーツ", category: "マラソン・スポーツ" },
-    { name: "料理", category: "料理" },
     { name: "インタビュー", category: "インタビュー" },
     { name: "過去記事", category: "過去記事" },
   ];
@@ -110,8 +111,35 @@ export function HomeView() {
                 </div>
 
                 <p className="text-xs sm:text-sm font-bold text-[#5C4533] leading-relaxed font-sans pt-1">
-                  瀧脇笙古さんのニュース、記事、動画、出演情報をまとめた非公式ファンサイトです。
+                  ＝LOVE（イコラブ）メンバー 瀧脇笙古（たきわきしょうこ／しょこちゃん）のニュース、出演情報、プロフィール、料理・マラソン・ベイスターズ記録をまとめた非公式ファンサイトです。
                 </p>
+
+                <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-sans font-bold">
+                  <Link
+                    href="/profile"
+                    className="px-3 py-1 bg-white hover:bg-[#FFF4C7] border border-[#F0E4CE] text-[#5C4533] hover:text-[#191919] rounded-full transition-colors shadow-2xs"
+                  >
+                    プロフィールを見る
+                  </Link>
+                  <Link
+                    href="/news"
+                    className="px-3 py-1 bg-white hover:bg-[#FFF4C7] border border-[#F0E4CE] text-[#5C4533] hover:text-[#191919] rounded-full transition-colors shadow-2xs"
+                  >
+                    最新出演情報
+                  </Link>
+                  <Link
+                    href="/category/%E6%96%99%E7%90%86"
+                    className="px-3 py-1 bg-white hover:bg-[#FFF4C7] border border-[#F0E4CE] text-[#5C4533] hover:text-[#191919] rounded-full transition-colors shadow-2xs"
+                  >
+                    料理・グルメまとめ
+                  </Link>
+                  <Link
+                    href="/history"
+                    className="px-3 py-1 bg-white hover:bg-[#FFF4C7] border border-[#F0E4CE] text-[#5C4533] hover:text-[#191919] rounded-full transition-colors shadow-2xs"
+                  >
+                    活動年表
+                  </Link>
+                </div>
               </div>
             </HeroReveal>
 
@@ -567,7 +595,21 @@ export function HomeView() {
 
               </div>
 
-              <div className="pt-2 flex items-center gap-4 text-xs font-bold border-t border-[#F0E4CE]">
+              <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-bold border-t border-[#F0E4CE]">
+                <Link
+                  href="/profile"
+                  className="text-[#191919] hover:text-[#E99A32] transition-colors"
+                >
+                  詳細プロフィール・基本ガイド →
+                </Link>
+                <span className="text-[#F0E4CE]">/</span>
+                <Link
+                  href="/history"
+                  className="text-[#5C4533] hover:text-[#E99A32] transition-colors"
+                >
+                  2017年からの活動年表 →
+                </Link>
+                <span className="text-[#F0E4CE]">/</span>
                 <a
                   href="https://x.com/shoko_takiwaki"
                   target="_blank"

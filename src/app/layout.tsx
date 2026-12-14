@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
-  keywords: ["瀧脇笙古", "=LOVE", "イコラブ", "しょこちゃん", "しょこらの部屋", "横浜DeNAベイスターズ", "マラソン", "サブ4", "ファンサイト"],
+  keywords: ["瀧脇笙古", "たきわきしょうこ", "=LOVE", "イコラブ", "しょこ", "しょこちゃん", "しょこらの部屋", "料理", "横浜DeNAベイスターズ", "マラソン", "ファンサイト"],
   alternates: {
     canonical: `${baseUrl}/`,
   },

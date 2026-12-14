@@ -4,9 +4,9 @@ import { createPageMetadata, toAbsoluteUrl } from "@/lib/site";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "瀧脇笙古 関連記事・インタビュー一覧｜しょこらの部屋",
+  title: "瀧脇笙古（イコラブ）関連記事・インタビュー一覧｜しょこらの部屋",
   description:
-    "＝LOVE 瀧脇笙古さんに関するインタビュー、メディア記事、横浜DeNAベイスターズ・マラソン・料理などの過去記事アーカイブ一覧です。",
+    "＝LOVE（イコラブ）瀧脇笙古（しょこちゃん）に関する雑誌・Webインタビュー、メディア記事、ベイスターズ・マラソン・料理などの活動記録アーカイブをまとめて探せます。",
   path: "/articles",
 });
 

@@ -4,9 +4,9 @@ import { createPageMetadata, toAbsoluteUrl } from "@/lib/site";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "瀧脇笙古 最新ニュース・テレビ出演情報一覧｜しょこらの部屋",
+  title: "瀧脇笙古（イコラブ）最新ニュース・テレビ出演情報まとめ｜しょこらの部屋",
   description:
-    "＝LOVE 瀧脇笙古さんの最新ニュース、テレビ・ラジオ出演情報、公演・イベント・雑誌掲載などの公式発表まとめ一覧ページです。",
+    "＝LOVE（イコラブ）瀧脇笙古（しょこちゃん）の最新ニュース・テレビ・ラジオ出演情報まとめ。プロ野球ニュースMCや地上波バラエティ、音楽特番、ライブ公演・雑誌掲載まで公式発表を時系列で探せます。",
   path: "/news",
 });
 

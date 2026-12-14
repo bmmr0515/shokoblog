@@ -7,10 +7,22 @@ import type { ThemeRelatedLink } from "@/data/themeGuides";
 
 export const CORE_THEME_HUB_LINKS: ThemeRelatedLink[] = [
   {
+    href: "/profile",
+    label: "瀧脇笙古 プロフィール・愛称",
+    badge: "PROFILE",
+    description: "たきわきしょうこ（しょこちゃん）の基本情報・経歴・主な実績",
+  },
+  {
     href: "/category/%E3%83%86%E3%83%AC%E3%83%93%E3%83%BB%E3%83%A9%E3%82%B8%E3%82%AA",
     label: "テレビ・ラジオ出演まとめ",
     badge: "TV / RADIO",
     description: "プロ野球ニュースMC・アド街・ミラクル9・音楽特番の出演一覧",
+  },
+  {
+    href: "/category/%E6%96%99%E7%90%86",
+    label: "料理・グルメ活動記録まとめ",
+    badge: "COOKING",
+    description: "クックアイドル優勝・レシピ企画・ハンバーガー部・餃子パーティ",
   },
   {
     href: "/category/%E3%83%99%E3%82%A4%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA",

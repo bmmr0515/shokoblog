@@ -4,6 +4,7 @@ import React, { useMemo } from "react";
 import Link from "next/link";
 import { LinkItem, Category } from "@/types/blog";
 import { INITIAL_LINK_ITEMS, INITIAL_TAGS, INITIAL_YEARS } from "@/data/mockData";
+import { getThemeFilteredItems } from "@/data/themeGuides";
 import { getLinkItems } from "@/lib/store";
 import { ExternalLink } from "lucide-react";
 
@@ -29,11 +30,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ items: propItems }) => {
 
   const categoriesList: Category[] = [
     "ニュース",
-    "インタビュー",
-    "YouTube",
+    "テレビ・ラジオ",
+    "料理",
     "ベイスターズ",
     "マラソン・スポーツ",
-    "テレビ・ラジオ",
+    "インタビュー",
     "音楽・ライブ",
     "公式情報",
     "過去記事",
@@ -47,11 +48,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ items: propItems }) => {
         <div className="border-b border-[#F0E4CE] pb-2.5 space-y-1">
           <div className="text-[10px] font-bold text-[#E99A32] uppercase font-mono">PROFILE SUMMARY</div>
           <h3 className="font-maru font-extrabold text-[#191919] text-base">
-            瀧脇 笙古 <span className="text-xs font-mono font-normal text-[#8C694D]">（SHOKO）</span>
+            瀧脇 笙古 <span className="text-xs font-mono font-normal text-[#8C694D]">（しょこちゃん）</span>
           </h3>
+          <div className="text-[10px] font-sans font-bold text-[#8C694D]">
+            たきわき しょうこ ／ ＝LOVE（イコラブ）
+          </div>
         </div>
         <p className="text-[#5C4533] leading-relaxed text-xs font-sans font-bold">
-          2001年7月9日生まれ、神奈川県出身。趣味は料理・カフェ巡り。特技はマラソン（サブ4達成）。プロ野球ニュース木曜MC。
+          2001年7月9日生まれ、神奈川県横浜市出身。趣味は料理・カフェ巡り。特技はマラソン（サブ4達成）。プロ野球ニュース木曜MC。
         </p>
         <div className="pt-2 flex gap-2 font-sans font-bold text-xs">
           <Link
@@ -100,7 +104,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ items: propItems }) => {
         </h3>
         <ul className="divide-y divide-[#F0E4CE]/60 font-sans">
           {categoriesList.map((cat) => {
-            const count = allItems.filter((i) => i.category === cat).length;
+            const count = getThemeFilteredItems(allItems, cat).length;
             return (
               <li key={cat}>
                 <Link

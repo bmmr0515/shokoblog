@@ -4,9 +4,9 @@ import { createPageMetadata, toAbsoluteUrl } from "@/lib/site";
 import { JsonLd, buildBreadcrumbJsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "瀧脇笙古 プロフィール・経歴・活動記録｜しょこらの部屋",
+  title: "瀧脇笙古（イコラブ／しょこちゃん）プロフィール・経歴｜しょこらの部屋",
   description:
-    "＝LOVE（イコールラブ）瀧脇笙古（しょこちゃん）のプロフィール。生年月日・神奈川県出身・横浜DeNAベイスターズ愛・東京マラソン サブ4達成・クックアイドル優勝・プロ野球ニュース木曜MCなど主な活動記録を紹介。",
+    "＝LOVE（イコラブ）メンバー瀧脇笙古（たきわきしょうこ／愛称：しょこちゃん）のプロフィール。生年月日・神奈川県出身・サイリウムカラー・料理（クックアイドル優勝）・マラソンサブ4・ベイスターズ関連やプロ野球ニュースMCなど公式情報をもとに紹介。",
   path: "/profile",
 });
 
@@ -14,18 +14,18 @@ const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   url: toAbsoluteUrl("/profile"),
-  name: "瀧脇笙古 プロフィール・経歴・活動記録｜しょこらの部屋",
+  name: "瀧脇笙古（イコラブ／しょこちゃん）プロフィール・経歴｜しょこらの部屋",
   inLanguage: "ja",
   mainEntity: {
     "@type": "Person",
     name: "瀧脇笙古",
-    alternateName: ["たきわき しょうこ", "しょこ", "しょこちゃん", "Shoko Takiwaki"],
+    alternateName: ["たきわきしょうこ", "たきわき しょうこ", "しょこ", "しょこちゃん", "Shoko Takiwaki"],
     birthDate: "2001-07-09",
     birthPlace: "神奈川県",
     memberOf: {
       "@type": "MusicGroup",
       name: "=LOVE",
-      alternateName: "イコールラブ",
+      alternateName: ["イコールラブ", "イコラブ"],
     },
     sameAs: [
       "https://equal-love.jp/feature/takiwaki_shoko",

@@ -1,13 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Sidebar } from "@/components/Sidebar";
 import { getLinkItems } from "@/lib/store";
 import { INITIAL_LINK_ITEMS } from "@/data/mockData";
 import { LinkItem } from "@/types/blog";
 import { RelatedHubLinks } from "@/components/RelatedHubLinks";
-import { ExternalLink, Award, Trophy, User, Heart, Sparkles, Flame, Users } from "lucide-react";
+import { ExternalLink, Award, Trophy, User, HelpCircle, ArrowRight } from "lucide-react";
 
 export function ProfileView() {
   const [items, setItems] = useState<LinkItem[]>(INITIAL_LINK_ITEMS);
@@ -18,9 +19,9 @@ export function ProfileView() {
 
   const profileTable = [
     { label: "氏名", val: "瀧脇 笙古（たきわき しょうこ）" },
-    { label: "愛称", val: "しょこちゃん" },
+    { label: "愛称", val: "しょこちゃん、しょこ" },
     { label: "英語表記", val: "TAKIWAKI SHOKO" },
-    { label: "所属グループ", val: "=LOVE（イコールラブ）" },
+    { label: "所属グループ", val: "＝LOVE（イコールラブ／イコラブ）" },
     { label: "サイリウムカラー", val: "イエロー × オレンジ" },
     { label: "生年月日", val: "2001年7月9日（かに座）" },
     { label: "出身地", val: "神奈川県（横浜市）" },
@@ -32,11 +33,61 @@ export function ProfileView() {
   ];
 
   const mainAchievements = [
-    { title: "クックアイドルNo.1決定戦", detail: "優勝 / 本人考案レシピ公開" },
-    { title: "東京マラソン2023", detail: "3時間57分06秒 / サブ4達成" },
-    { title: "BPM170の君へ", detail: "自身初センターを担当" },
-    { title: "木漏れ日メゾフォルテ", detail: "音嶋莉沙ちゃんとのダブルセンター" },
-    { title: "フジテレビONE『プロ野球ニュース』", detail: "木曜MC" },
+    {
+      title: "クックアイドルNo.1決定戦",
+      detail: "優勝 / 本人考案レシピ公開",
+      href: "/category/%E6%96%99%E7%90%86",
+      linkLabel: "料理・グルメ記録を見る",
+    },
+    {
+      title: "東京マラソン2023",
+      detail: "3時間57分06秒 / サブ4達成",
+      href: "/category/%E3%83%9E%E3%83%A9%E3%82%BD%E3%83%B3%E3%83%BB%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%84",
+      linkLabel: "マラソン記録を見る",
+    },
+    {
+      title: "BPM170の君へ",
+      detail: "自身初センターを担当",
+      href: "/youtube",
+      linkLabel: "公式動画一覧を見る",
+    },
+    {
+      title: "木漏れ日メゾフォルテ",
+      detail: "音嶋莉沙ちゃんとのダブルセンター",
+      href: "/youtube",
+      linkLabel: "公式動画一覧を見る",
+    },
+    {
+      title: "フジテレビONE『プロ野球ニュース』",
+      detail: "木曜MC（2026シーズン〜）",
+      href: "/category/%E3%83%86%E3%83%AC%E3%83%93%E3%83%BB%E3%83%A9%E3%82%B8%E3%82%AA",
+      linkLabel: "出演情報を見る",
+    },
+    {
+      title: "横浜DeNAベイスターズ関連活動",
+      detail: "『BAY☆スタ』連載・ハマスタ始球式・中継出演",
+      href: "/category/%E3%83%99%E3%82%A4%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA",
+      linkLabel: "ベイスターズ記録を見る",
+    },
+  ];
+
+  const profileFaqs = [
+    {
+      q: "瀧脇笙古さんの読み方と愛称は？",
+      a: "読み方は「たきわき しょうこ」です。ファンやメンバーからは「しょこちゃん」「しょこ」の愛称で親しまれています。",
+    },
+    {
+      q: "所属グループとペンライト（サイリウム）カラーは？",
+      a: "指原莉乃さんプロデュースのアイドルグループ「＝LOVE（イコールラブ／イコラブ）」のオリジナルメンバー（2017年加入）です。サイリウムカラーは「イエロー × オレンジ」です。",
+    },
+    {
+      q: "料理やマラソン、野球など代表的な活動は？",
+      a: "TIF2018『クックアイドルNo.1決定戦』優勝をはじめ、東京マラソン2023でのサブ4（3時間57分06秒）達成、サンスポ特別版『BAY☆スタ』連載やハマスタ始球式、フジテレビONE『プロ野球ニュース』木曜MCなど、好きなことを軸に幅広く活動しています。",
+    },
+    {
+      q: "センターを務めた楽曲はどれですか？",
+      a: "ランニングをテーマにした『BPM170の君へ』で自身初センターを担当し、『木漏れ日メゾフォルテ』では音嶋莉沙さんとのダブルセンターを務めています。",
+    },
   ];
 
   return (
@@ -56,9 +107,12 @@ export function ProfileView() {
             PROFILE
           </h1>
           <span className="text-xs sm:text-sm font-maru font-bold text-[#8C694D]">
-            瀧脇笙古 プロフィール ＆ 魅力紹介
+            瀧脇笙古（たきわきしょうこ／しょこちゃん）プロフィール ＆ 魅力紹介
           </span>
         </div>
+        <p className="text-xs sm:text-sm text-[#5C4533] font-sans font-bold leading-relaxed pt-1 max-w-[820px]">
+          ＝LOVE（イコールラブ／イコラブ）メンバー・瀧脇笙古（たきわきしょうこ／愛称：しょこちゃん・しょこ）さんの公式プロフィール情報と、料理・マラソン・横浜DeNAベイスターズ応援・テレビ出演などの主な活動記録をわかりやすくまとめたガイドページです。
+        </p>
       </div>
 
       {/* 2カラム構成 */}
@@ -71,11 +125,16 @@ export function ProfileView() {
           <div className="border border-[#F0E4CE] p-6 sm:p-8 space-y-6 bg-white rounded-2xl shadow-2xs">
             <div className="space-y-1.5 border-b border-[#F0E4CE] pb-4">
               <h2 className="text-2xl sm:text-3xl font-maru font-extrabold text-[#191919]">
-                瀧脇 笙古 <span className="text-xs font-mono font-normal text-[#8C694D]">TAKIWAKI SHOKO</span>
+                瀧脇 笙古 <span className="text-xs sm:text-sm font-sans font-bold text-[#8C694D]">（たきわき しょうこ）</span>
               </h2>
-              <p className="text-[#5C4533] font-bold bg-[#FFF4C7] px-3 py-1 inline-block text-xs border border-[#F6C744]/40 rounded-full font-mono">
-                ＝LOVE メンバー / 神奈川県横浜市出身
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-[#5C4533] font-bold bg-[#FFF4C7] px-3 py-1 inline-block text-xs border border-[#F6C744]/40 rounded-full font-mono">
+                  ＝LOVE（イコラブ）メンバー / 愛称：しょこちゃん
+                </p>
+                <span className="text-[11px] font-mono text-[#8C694D] font-bold">
+                  TAKIWAKI SHOKO / 神奈川県横浜市出身
+                </span>
+              </div>
             </div>
 
             <div className="space-y-3">
@@ -200,24 +259,75 @@ export function ProfileView() {
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
               {mainAchievements.map((ach) => (
-                <div key={ach.title} className="bg-white p-3.5 rounded-xl border border-[#F0E4CE] shadow-2xs space-y-1">
-                  <div className="font-bold text-[#191919] text-xs flex items-center gap-1.5">
-                    <Award className="w-4 h-4 text-[#F6C744] shrink-0" />
-                    <span>{ach.title}</span>
+                <Link
+                  key={ach.title}
+                  href={ach.href}
+                  className="group bg-white hover:bg-[#FFFDF7] p-3.5 rounded-xl border border-[#F0E4CE] hover:border-[#F6C744] shadow-2xs space-y-1.5 transition-colors flex flex-col justify-between"
+                >
+                  <div className="space-y-1">
+                    <div className="font-bold text-[#191919] group-hover:text-[#E99A32] transition-colors text-xs flex items-center gap-1.5">
+                      <Award className="w-4 h-4 text-[#F6C744] shrink-0" />
+                      <span>{ach.title}</span>
+                    </div>
+                    <div className="text-xs text-[#5C4533] font-bold pl-5">
+                      {ach.detail}
+                    </div>
                   </div>
-                  <div className="text-xs text-[#5C4533] font-bold pl-5">
-                    {ach.detail}
+                  <div className="pl-5 pt-1 text-[11px] font-mono font-bold text-[#8C694D] group-hover:text-[#E99A32] inline-flex items-center gap-1">
+                    <span>{ach.linkLabel}</span>
+                    <ArrowRight className="w-3 h-3" />
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
+
+          {/* 3.5 はじめて知る方向けプロフィールQ&A（一次情報のみ） */}
+          <section className="border border-[#F0E4CE] p-6 sm:p-8 space-y-4 bg-white rounded-2xl shadow-2xs">
+            <div className="border-b border-[#F0E4CE] pb-3 space-y-1">
+              <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#E99A32] uppercase">
+                <HelpCircle className="w-3.5 h-3.5" />
+                <span>QUICK GUIDE & FAQ</span>
+              </div>
+              <h3 className="font-maru font-extrabold text-base sm:text-lg text-[#191919]">
+                瀧脇笙古（しょこちゃん）基本ガイド
+              </h3>
+            </div>
+
+            <dl className="space-y-3.5 font-sans">
+              {profileFaqs.map((faq) => (
+                <div
+                  key={faq.q}
+                  className="p-4 bg-[#FFF9ED] border border-[#F0E4CE] rounded-xl space-y-1.5"
+                >
+                  <dt className="font-maru font-extrabold text-xs sm:text-sm text-[#191919]">
+                    Q. {faq.q}
+                  </dt>
+                  <dd className="text-xs text-[#5C4533] font-medium leading-relaxed">
+                    {faq.a}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
 
           {/* 4. プロフィールから関連テーマまとめ・年表・検定へ誘導 */}
           <RelatedHubLinks
             title="プロフィールから気になる活動記録を詳しく見る"
             subtitle="EXPLORE BY THEME"
             links={[
+              {
+                href: "/news",
+                label: "最新ニュース・出演情報（NEWS）",
+                badge: "LATEST",
+                description: "最新のテレビ・ラジオ出演予定、ライブ公演、雑誌掲載をチェック",
+              },
+              {
+                href: "/category/%E6%96%99%E7%90%86",
+                label: "料理・グルメ活動記録まとめ",
+                badge: "COOKING",
+                description: "クックアイドル優勝・レシピ企画・ハンバーガー部・餃子パーティ",
+              },
               {
                 href: "/category/%E3%83%99%E3%82%A4%E3%82%B9%E3%82%BF%E3%83%BC%E3%82%BA",
                 label: "横浜DeNAベイスターズまとめ",

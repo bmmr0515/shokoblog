@@ -1,7 +1,8 @@
 import { MetadataRoute } from "next";
 import { CATEGORY_SEO_MAP, getBaseUrl } from "@/lib/site";
 import { INITIAL_LINK_ITEMS, INITIAL_YEARS } from "@/data/mockData";
-import type { LinkItem } from "@/types/blog";
+import { getThemeFilteredItems } from "@/data/themeGuides";
+import type { Category, LinkItem } from "@/types/blog";
 
 function getLatestDateFromItems(
   items: LinkItem[],
@@ -66,7 +67,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/profile`,
-      lastModified: new Date("2026-11-26T00:00:00+09:00"),
+      lastModified: new Date("2026-12-14T00:00:00+09:00"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
@@ -94,8 +95,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const categoryEntries: MetadataRoute.Sitemap = Object.entries(CATEGORY_SEO_MAP)
     .filter(([, meta]) => meta.sitemapIncluded)
     .map(([categoryName]) => {
-      const catItems = INITIAL_LINK_ITEMS.filter(
-        (i) => i.category === categoryName
+      const catItems = getThemeFilteredItems(
+        INITIAL_LINK_ITEMS,
+        categoryName as Category
       );
       if (catItems.length === 0) return null;
       return {

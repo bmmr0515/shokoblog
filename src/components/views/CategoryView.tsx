@@ -23,6 +23,7 @@ interface CategoryViewProps {
 export function CategoryView({ rawCategory }: CategoryViewProps) {
   const category = decodeURIComponent(rawCategory) as Category;
   const [items, setItems] = useState<LinkItem[]>(INITIAL_LINK_ITEMS);
+  const [mediaFilter, setMediaFilter] = useState<"all" | "articles" | "videos">("all");
 
   useEffect(() => {
     setItems(getLinkItems());
@@ -30,6 +31,20 @@ export function CategoryView({ rawCategory }: CategoryViewProps) {
 
   const guide = THEME_GUIDES[category];
   const categoryItems = getThemeFilteredItems(items, category);
+  const videoItems = categoryItems.filter(
+    (i) => i.contentType === "youtube" || Boolean(i.youtubeURL)
+  );
+  const articleOnlyItems = categoryItems.filter(
+    (i) => i.contentType !== "youtube" && !i.youtubeURL
+  );
+  const hasMixedMedia = videoItems.length > 0 && articleOnlyItems.length > 0;
+  const displayedItems =
+    mediaFilter === "videos"
+      ? videoItems
+      : mediaFilter === "articles"
+      ? articleOnlyItems
+      : categoryItems;
+
   const currentIds = new Set(categoryItems.map((i) => i.id));
   const relatedCrossItems = getRelatedCrossCategoryItems(
     items,
@@ -106,23 +121,55 @@ export function CategoryView({ rawCategory }: CategoryViewProps) {
 
           {/* 確認済み記事・記録アーカイブ一覧 */}
           <section className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-maru font-extrabold text-base sm:text-lg text-[#191919] flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-[#E99A32]" />
                 <span>{category}の記録・記事一覧（新しい順）</span>
               </h2>
               <span className="text-xs font-mono text-[#8C694D] font-bold">
-                全{categoryItems.length}件
+                {displayedItems.length}件表示 / 全{categoryItems.length}件
               </span>
             </div>
 
-            {categoryItems.length === 0 ? (
+            {hasMixedMedia && (
+              <div
+                role="tablist"
+                aria-label="コンテンツ種別で絞り込む"
+                className="flex flex-wrap items-center gap-2 text-xs font-sans font-bold"
+              >
+                {[
+                  { key: "all" as const, label: `すべて (${categoryItems.length})` },
+                  { key: "articles" as const, label: `記事・公式記録 (${articleOnlyItems.length})` },
+                  { key: "videos" as const, label: `公式YouTube動画 (${videoItems.length})` },
+                ].map((tab) => {
+                  const active = mediaFilter === tab.key;
+                  return (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setMediaFilter(tab.key)}
+                      className={`px-3 py-1.5 rounded-full border transition-colors cursor-pointer ${
+                        active
+                          ? "bg-[#191919] text-[#F6C744] border-[#191919]"
+                          : "bg-white text-[#5C4533] border-[#F0E4CE] hover:bg-[#FFF9ED] hover:border-[#F6C744]"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            {displayedItems.length === 0 ? (
               <div className="bg-white rounded-2xl p-10 text-center border border-[#F0E4CE] text-[#8C694D] text-xs font-bold">
                 このカテゴリーの登録リンク・記事はまだありません。
               </div>
             ) : (
               <div className="divide-y divide-[#F0E4CE] bg-white border border-[#F0E4CE] rounded-2xl px-5 sm:px-8 shadow-2xs">
-                {categoryItems.map((item) => (
+                {displayedItems.map((item) => (
                   <FashionArticleRow key={item.id} item={item} />
                 ))}
               </div>
