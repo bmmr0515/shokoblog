@@ -654,26 +654,26 @@ export const ShokoraTypeResultCanvas: React.FC<ShokoraTypeResultCanvasProps> = (
         );
       });
 
-      // 7. フッター（サイト名・URL・非公式ファン企画注記）
+      // 7. フッター（サイト名・URL・非公式ファン企画注記：内枠 y=1294 に重ならない余白配置）
       ctx.textAlign = "center";
       ctx.fillStyle = "#191919";
-      ctx.font = `900 28px ${maruFont}`;
-      ctx.fillText("しょこらの部屋", CANVAS_WIDTH / 2, 1226);
+      ctx.font = `900 26px ${maruFont}`;
+      ctx.fillText("しょこらの部屋", CANVAS_WIDTH / 2, 1212);
 
       ctx.fillStyle = "#5C4533";
-      ctx.font = `700 20px ${monoFont}`;
+      ctx.font = `700 19px ${monoFont}`;
       ctx.fillText(
         "https://shokoblog.vercel.app/shokora-type  #しょこらタイプ診断",
         CANVAS_WIDTH / 2,
-        1260
+        1244
       );
 
       ctx.fillStyle = "#8C694D";
-      ctx.font = `600 17px ${maruFont}`;
+      ctx.font = `600 16px ${maruFont}`;
       ctx.fillText(
         "※＝LOVE 瀧脇笙古さん非公式ファン企画（推し活スタイル診断）",
         CANVAS_WIDTH / 2,
-        1294
+        1274
       );
 
       canvas.toBlob(

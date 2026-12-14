@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   SHOKORA_AXES,
@@ -45,7 +45,14 @@ export const ShokoraTypeResult: React.FC<ShokoraTypeResultProps> = ({
   onRetry,
 }) => {
   const [showAllTypes, setShowAllTypes] = useState(false);
+  const [canUseWebShare, setCanUseWebShare] = useState(false);
   const { profile, axes } = evaluation;
+
+  useEffect(() => {
+    setCanUseWebShare(
+      typeof navigator !== "undefined" && typeof navigator.share === "function"
+    );
+  }, []);
 
   const { shareText, shareUrl } = buildShokoraTypeShareText(
     profile.code,
@@ -72,9 +79,6 @@ export const ShokoraTypeResult: React.FC<ShokoraTypeResultProps> = ({
       // キャンセル時は何もしない
     }
   };
-
-  const canUseWebShare =
-    typeof navigator !== "undefined" && typeof navigator.share === "function";
 
   return (
     <div className="max-w-[820px] mx-auto space-y-8 pb-8">
