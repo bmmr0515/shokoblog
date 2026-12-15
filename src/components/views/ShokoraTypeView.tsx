@@ -203,7 +203,7 @@ export function ShokoraTypeView() {
             しょこらタイプ診断
           </h1>
           <span className="text-xs sm:text-sm font-maru font-bold text-[#8C694D]">
-            あなたはどんなしょこら推し？（全12問・8タイプ分析）
+            あなたはどんなしょこらタイプ？（全12問・8タイプ分析）
           </span>
         </div>
       </div>

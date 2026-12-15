@@ -34,7 +34,7 @@ export function buildShokoraTypeShareText(
   const profile = SHOKORA_TYPES[typeCode];
   const shareUrl = buildShokoraTypeShareUrl(typeCode, version);
 
-  const shareText = `「しょこらタイプ診断」の結果は\n【${profile.name}】でした！\n\n${profile.shareHook}\nあなたはどんなしょこら推し？\n\n#瀧脇笙古 #しょこらタイプ診断\n${shareUrl}`;
+  const shareText = `「しょこらタイプ診断」の結果は\n【${profile.name}】でした！\n\n${profile.shareHook}\nあなたはどんなしょこらタイプ？\n\n#瀧脇笙古 #しょこらタイプ診断\n${shareUrl}`;
 
   const weight = calculateTwitterWeight(shareText);
   if (weight <= 280) {
@@ -47,7 +47,7 @@ export function buildShokoraTypeShareText(
   }
 
   // 万一280重みを超える場合はshareHookを省略した短縮フォーマットにフォールバック
-  const compactText = `「しょこらタイプ診断」の結果は\n【${profile.name}】でした！\n\nあなたはどんなしょこら推し？\n\n#瀧脇笙古 #しょこらタイプ診断\n${shareUrl}`;
+  const compactText = `「しょこらタイプ診断」の結果は\n【${profile.name}】でした！\n\nあなたはどんなしょこらタイプ？\n\n#瀧脇笙古 #しょこらタイプ診断\n${shareUrl}`;
   const compactWeight = calculateTwitterWeight(compactText);
 
   return {

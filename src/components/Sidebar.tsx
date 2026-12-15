@@ -109,7 +109,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ items: propItems }) => {
           しょこらタイプ診断
         </h4>
         <p className="text-[11px] text-[#5C4533] font-sans font-medium leading-relaxed">
-          あなたはどんなしょこら推し？12の質問から推し活スタイルを8タイプで分析！結果画像保存対応。
+          あなたはどんなしょこらタイプ？12の質問から推し活スタイルを8タイプで分析！結果画像保存対応。
         </p>
         <Link
           href="/shokora-type"

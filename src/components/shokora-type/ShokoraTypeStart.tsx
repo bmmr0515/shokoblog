@@ -47,7 +47,7 @@ export const ShokoraTypeStart: React.FC<ShokoraTypeStartProps> = ({
           </h2>
 
           <p className="text-lg sm:text-2xl font-maru font-extrabold text-[#5C4533]">
-            あなたはどんなしょこら推し？
+            あなたはどんなしょこらタイプ？
           </p>
 
           <p className="text-xs sm:text-sm text-[#5C4533] font-sans font-medium leading-relaxed max-w-[520px] mx-auto">

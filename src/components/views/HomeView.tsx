@@ -329,7 +329,7 @@ export function HomeView() {
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-maru font-extrabold text-[#191919] leading-tight">
-                しょこらタイプ診断 — あなたはどんなしょこら推し？
+                しょこらタイプ診断 — あなたはどんなしょこらタイプ？
               </h3>
 
               <p className="text-xs sm:text-sm text-[#5C4533] font-sans font-bold leading-relaxed">

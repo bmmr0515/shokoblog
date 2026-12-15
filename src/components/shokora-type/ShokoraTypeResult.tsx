@@ -72,7 +72,7 @@ export const ShokoraTypeResult: React.FC<ShokoraTypeResultProps> = ({
       trackDiagnosisShareX(profile.code, "web_share");
       await navigator.share({
         title: `しょこらタイプ診断｜${profile.name}`,
-        text: `「しょこらタイプ診断」の結果は【${profile.name}】でした！あなたはどんなしょこら推し？ #瀧脇笙古 #しょこらタイプ診断`,
+        text: `「しょこらタイプ診断」の結果は【${profile.name}】でした！あなたはどんなしょこらタイプ？ #瀧脇笙古 #しょこらタイプ診断`,
         url: shareUrl,
       });
     } catch {

@@ -246,7 +246,7 @@ export const QuizResult: React.FC<QuizResultProps> = ({
             次は「しょこらタイプ診断」も試してみませんか？
           </h3>
           <p className="text-xs text-[#5C4533] font-sans font-bold leading-relaxed">
-            あなたはどんなしょこら推し？12の質問から、あなたの推し活スタイルを8タイプで分析（結果画像保存・X共有対応）。
+            あなたはどんなしょこらタイプ？12の質問から、あなたの推し活スタイルを8タイプで分析（結果画像保存・X共有対応）。
           </p>
         </div>
         <Link

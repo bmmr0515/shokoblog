@@ -8,15 +8,15 @@ const DIAGNOSIS_CANONICAL_URL = toAbsoluteUrl("/shokora-type");
 const DIAGNOSIS_OGP_IMAGE = toAbsoluteUrl("/images/shokora-type-ogp.png");
 
 export const metadata: Metadata = createPageMetadata({
-  title: "しょこらタイプ診断｜あなたはどんなしょこら推し？ - しょこらの部屋",
+  title: "しょこらタイプ診断｜あなたはどんなしょこらタイプ？ - しょこらの部屋",
   description:
-    "＝LOVE（イコラブ）瀧脇笙古さんの推し活スタイルを12の質問×3軸で8タイプに分析する「しょこらタイプ診断」。結果カード画像（1080×1350）の保存やXシェアにも対応した非公式ファン企画です。",
+    "あなたはどんなしょこらタイプ？＝LOVE（イコラブ）瀧脇笙古さんの推し活スタイルを12の質問×3軸で8タイプに分析する「しょこらタイプ診断」。結果カード画像（1080×1350）の保存やXシェアにも対応した非公式ファン企画です。",
   path: "/shokora-type",
   ogImage: {
     url: DIAGNOSIS_OGP_IMAGE,
     width: 1200,
     height: 630,
-    alt: "しょこらタイプ診断｜あなたはどんなしょこら推し？ - しょこらの部屋",
+    alt: "しょこらタイプ診断｜あなたはどんなしょこらタイプ？ - しょこらの部屋",
   },
 });
 
