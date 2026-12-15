@@ -1,7 +1,51 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-12T21:07:18+09:00",
+  "lastRunAtJst": "2026-12-16T01:24:16+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-news-12554",
+      "title": "【出演情報】TBS系「CDTVライブ！ライブ！クリスマス年間ランキングFes.」 ※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12554",
+      "sourceName": "TBS系 / ＝LOVE Official",
+      "publishedAt": "2026-12-14",
+      "eventDate": "2026-12-21",
+      "summary": "＝LOVE公式サイト発表（2026-12-14）。放送・開催日: 2026-12-21（18:00～22:00）／放送局・媒体: TBS系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-cdtv-christmas-20261130",
+      "relevanceScore": 80,
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12554",
+      "detectedAtJst": "2026-12-16T01:24:16+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12554"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-equal-love-news-12552",
+      "title": "【出演情報】「CDTVライブ！ライブ！春の大感謝祭2027」に＝LOVEの出演が決定！",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12552",
+      "sourceName": "＝LOVE Official",
+      "publishedAt": "2026-12-14",
+      "eventDate": null,
+      "summary": "＝LOVE公式サイト発表（2026-12-14）。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-cdtv-christmas-20261130",
+      "relevanceScore": 75,
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12552",
+      "detectedAtJst": "2026-12-16T01:24:16+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12552"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-equal-love-news-12539",
       "title": "【出演情報】TBS系「第68回 輝く！日本レコード大賞」※＝LOVE",
