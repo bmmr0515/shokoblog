@@ -15,7 +15,8 @@
     "news:collect:dry": "npx tsx scripts/news-collector/index.ts --dry-run",
     "news:validate": "npx tsx scripts/news-collector/validate.ts",
     "news:test": "npx tsx --test scripts/news-collector/news-collector.test.ts",
-    "diagnosis:test": "npx tsx --test scripts/shokora-type/shokora-type.test.ts"
+    "diagnosis:test": "npx tsx --test scripts/shokora-type/shokora-type.test.ts",
+    "today:test": "npx tsx --test scripts/today/today-engine.test.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^1.4.1",

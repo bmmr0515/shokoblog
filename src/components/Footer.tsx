@@ -29,6 +29,7 @@ export const Footer: React.FC = () => {
               // SITE INDEX
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold">
+              <Link href="/today" className="hover:text-[#F6C744] text-[#F6C744] transition-colors">TODAY (しょこらTODAY)</Link>
               <Link href="/news" className="hover:text-white transition-colors">NEWS (最新情報)</Link>
               <Link href="/articles" className="hover:text-white transition-colors">ARTICLES (記事)</Link>
               <Link href="/youtube" className="hover:text-white transition-colors">MOVIE (動画)</Link>

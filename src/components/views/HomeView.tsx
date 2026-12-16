@@ -116,6 +116,12 @@ export function HomeView() {
 
                 <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-sans font-bold">
                   <Link
+                    href="/today"
+                    className="px-3 py-1 bg-[#191919] hover:bg-[#5C4533] border border-[#191919] text-[#F6C744] rounded-full transition-colors shadow-2xs"
+                  >
+                    ✦ しょこらTODAY
+                  </Link>
+                  <Link
                     href="/profile"
                     className="px-3 py-1 bg-white hover:bg-[#FFF4C7] border border-[#F0E4CE] text-[#5C4533] hover:text-[#191919] rounded-full transition-colors shadow-2xs"
                   >

@@ -24,6 +24,7 @@ export const Header: React.FC = () => {
   }, []);
 
   const navItems = [
+    { label: "TODAY", href: "/today" },
     { label: "NEWS", href: "/news" },
     { label: "ARTICLES", href: "/articles" },
     { label: "MOVIE", href: "/youtube" },
