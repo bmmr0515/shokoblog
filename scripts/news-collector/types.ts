@@ -19,6 +19,57 @@ export type SourceKind =
   | "google_news_rss"
   | "manual_seed";
 
+export type SubjectScope =
+  | "shoko_personal"
+  | "group_all"
+  | "other_member"
+  | "unclear";
+
+export type AuditDisposition =
+  | "auto_published"
+  | "deferred_limit"
+  | "held_update"
+  | "held_verification"
+  | "held_low_relevance"
+  | "excluded_duplicate"
+  | "excluded_stale"
+  | "excluded_irrelevant";
+
+export type AuditReasonCategory =
+  | "自動公開"
+  | "上限繰越"
+  | "続報保留"
+  | "要一次確認"
+  | "関連性不足"
+  | "重複"
+  | "期間外";
+
+export interface ExcludedSourceItem {
+  title: string;
+  sourceUrl: string;
+  sourceKind: SourceKind;
+  publishedAt: string | null;
+  eventDate: string | null;
+  subjectScope: SubjectScope;
+  relevanceScore: number;
+  reasonCategory: "関連性不足" | "期間外";
+  reasonDetail: string;
+}
+
+export interface ArticleAuditEntry {
+  title: string;
+  sourceUrl: string;
+  sourceKind: SourceKind;
+  publishedAt: string | null;
+  eventDate: string | null;
+  subjectScope: SubjectScope;
+  relevanceScore: number;
+  disposition: AuditDisposition;
+  reasonCategory: AuditReasonCategory;
+  reasonDetail: string;
+  duplicateOf: string | null;
+}
+
 export interface NewsCollectorConfig {
   autoPublishEnabled: boolean;
   maxPublishPerRun: number;
@@ -43,6 +94,7 @@ export interface NewsCandidate {
   reviewStatus: ReviewStatus;
   duplicateOf: string | null;
   relevanceScore: number; // 0-100
+  subjectScope?: SubjectScope;
   // 運用・根拠・下書き用メタデータ
   sourceKind: SourceKind;
   sourceArticleId: string | null;
@@ -74,6 +126,7 @@ export interface RawFetchedItem {
   verificationNotes: string;
   evidenceUrls: string[];
   relevanceScore: number;
+  subjectScope?: SubjectScope;
   thumbnailUrl?: string;
   youtubeUrl?: string | null;
   videoId?: string;
@@ -87,6 +140,9 @@ export interface SourceFetchResult {
   filteredCount: number;
   message: string;
   items: RawFetchedItem[];
+  excludedItems?: ExcludedSourceItem[];
+  pagesFetched?: number;
+  oldestPublishedAt?: string | null;
 }
 
 export interface DuplicateDecision {
@@ -115,6 +171,19 @@ export interface CollectorRunReport {
     reason: string;
   }>;
   skippedStaleCount: number;
+  articleAudits?: ArticleAuditEntry[];
+  auditSummary?: {
+    totalInspected: number;
+    autoPublished: number;
+    deferredLimit: number;
+    heldUpdate: number;
+    heldVerification: number;
+    heldLowRelevance: number;
+    excludedDuplicate: number;
+    excludedStale: number;
+    excludedIrrelevant: number;
+    byScope: Record<SubjectScope, number>;
+  };
   shouldCommitChanges: boolean;
   shouldCreateOrUpdatePr: boolean;
   hasCriticalFailure: boolean;

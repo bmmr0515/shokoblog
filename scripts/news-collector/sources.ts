@@ -1,8 +1,15 @@
 import axios from "axios";
 import * as cheerio from "cheerio";
 import type { Category, ContentType } from "../../src/types/blog";
-import type { RawFetchedItem, SourceFetchResult } from "./types";
+import type {
+  ExcludedSourceItem,
+  RawFetchedItem,
+  SourceFetchResult,
+  SubjectScope,
+} from "./types";
 import {
+  formatJstDate,
+  isWithinLookbackWindow,
   normalizeUrl,
   parseJapaneseOrIsoDate,
   sanitizeExternalText,
@@ -47,7 +54,11 @@ const GROUP_IMPORTANT_KEYWORDS = [
   "※＝LOVE",
   "※=LOVE",
   "東京ドーム",
+  "TOKYO DOME",
+  "DOME LIVE",
+  "STADIUM LIVE",
   "バンテリンドーム",
+  "FC先行",
   "紅白",
   "レコード大賞",
   "FNS歌謡祭",
@@ -67,49 +78,37 @@ const GROUP_IMPORTANT_KEYWORDS = [
   "コンサート",
   "グッズ",
   "生写真",
+  "映像商品",
+];
+
+// 店舗特典・販促キャンペーン系（公式一次情報だが関連度基準75未満の手動確認保留に分類）
+const GROUP_PROMO_KEYWORDS = [
+  "店舗購入者特典",
+  "購入者特典",
+  "購入特典",
+  "応援キャンペーン",
+  "パネル展",
+  "CDショップ",
+  "ショップでの",
 ];
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+export interface RelevanceAssessment {
+  score: number;
+  subjectScope: SubjectScope;
+  reason: string;
+}
+
 /**
- * 瀧脇笙古さんへの関連度スコア (0〜100) を算出
- * 0 は対象外（他メンバー単独など）
+ * 瀧脇笙古さんへの関連度スコア (0〜100) と対象区分（本人 / ＝LOVE全体 / 他メンバー）を算出
  */
-export function computeRelevanceScore(title: string, body = ""): number {
+export function classifyRelevance(title: string, body = ""): RelevanceAssessment {
   const combined = `${title} ${body}`;
-  const hasShoko = SHOKO_KEYWORDS.some((kw) => combined.includes(kw));
 
-  // 「※◯◯」の出演指定がある場合に他メンバー単独かを厳密判定
-  const castMatch = title.match(/※([^\n]+)/);
-  if (castMatch) {
-    const castStr = castMatch[1];
-    if (castStr.includes("瀧脇") || castStr.includes("笙古")) {
-      return 100;
-    }
-    if (castStr.includes("＝LOVE") || castStr.includes("=LOVE")) {
-      return 80;
-    }
-    // 瀧脇笙古でもグループ全体でもない出演指定は対象外
-    return 0;
-  }
-
-  if (hasShoko) {
-    // 本人名明記
-    if (combined.includes("瀧脇笙古") || combined.includes("瀧脇")) {
-      return 95;
-    }
-    return 88;
-  }
-
-  // 他メンバー名のみが含まれ、瀧脇笙古が含まれない記事は除外
-  const hasOtherMember = OTHER_MEMBERS.some((m) => title.includes(m));
-  if (hasOtherMember) {
-    return 0;
-  }
-
-  // バースデーメッセージ募集・定例レギュラー枠（出演メンバー未指定の繰り返し枠）は除外
+  // 1. バースデーメッセージ募集・定例レギュラー枠（出演メンバー未指定の繰り返し枠）を最優先で除外
   if (
     title.includes("バースデーメッセージ") ||
     title.includes("生誕祭") ||
@@ -117,18 +116,115 @@ export function computeRelevanceScore(title: string, body = ""): number {
     title.includes("キミはもっと＝LOVEを愛せるか") ||
     title.includes("アイ=ラブ！げーみんぐ")
   ) {
-    return 0;
+    return {
+      score: 0,
+      subjectScope: "group_all",
+      reason: "定例レギュラー枠・バースデー募集のため自動収集対象外",
+    };
   }
 
-  // ＝LOVE 全体の重要ニュース（次点）
-  const hasGroupImportant = GROUP_IMPORTANT_KEYWORDS.some((kw) =>
+  // 2. 「※◯◯」の出演指定がある場合に本人／グループ全体／他メンバー単独を厳密判定
+  const castMatch = title.match(/※([^\n]+)/);
+  if (castMatch) {
+    const castStr = castMatch[1].trim();
+    if (castStr.includes("瀧脇") || castStr.includes("笙古")) {
+      return {
+        score: 100,
+        subjectScope: "shoko_personal",
+        reason: `公式出演指定に瀧脇笙古を明記 (※${castStr})`,
+      };
+    }
+    if (castStr.includes("＝LOVE") || castStr.includes("=LOVE")) {
+      return {
+        score: 80,
+        subjectScope: "group_all",
+        reason: `＝LOVE全体出演情報 (※${castStr})`,
+      };
+    }
+    return {
+      score: 0,
+      subjectScope: "other_member",
+      reason: `他メンバー単独・出演指定に瀧脇笙古なし (※${castStr})`,
+    };
+  }
+
+  // 3. タイトル・本文に瀧脇笙古本人または本人固有キーワードを含む場合
+  const hasShoko = SHOKO_KEYWORDS.some((kw) => combined.includes(kw));
+  if (hasShoko) {
+    if (combined.includes("瀧脇笙古") || combined.includes("瀧脇")) {
+      return {
+        score: 95,
+        subjectScope: "shoko_personal",
+        reason: "瀧脇笙古さん本人名を明記",
+      };
+    }
+    return {
+      score: 88,
+      subjectScope: "shoko_personal",
+      reason: "瀧脇笙古さん固有活動キーワードに一致",
+    };
+  }
+
+  // 4. 他メンバー名のみがタイトルに含まれ、瀧脇笙古が含まれない記事は除外
+  const matchedOther = OTHER_MEMBERS.find((m) => title.includes(m));
+  if (matchedOther) {
+    return {
+      score: 0,
+      subjectScope: "other_member",
+      reason: `他メンバー単独記事のため除外 (${matchedOther})`,
+    };
+  }
+
+  // 5. ＝LOVE全体の店舗別購入特典・応援キャンペーン系（関連度65: 自動公開せず手動確認保留）
+  const matchedPromo = GROUP_PROMO_KEYWORDS.find((kw) => title.includes(kw));
+  if (matchedPromo) {
+    return {
+      score: 65,
+      subjectScope: "group_all",
+      reason: `＝LOVE全体リリース関連の店舗特典・キャンペーン情報 (${matchedPromo}) のため手動確認保留対象`,
+    };
+  }
+
+  // 6. ＝LOVE全体の出演情報（タイトルに【出演情報】＋＝LOVE）
+  if (
+    title.includes("出演情報") &&
+    (title.includes("＝LOVE") || title.includes("=LOVE"))
+  ) {
+    return {
+      score: 80,
+      subjectScope: "group_all",
+      reason: "＝LOVE全体の公式出演情報",
+    };
+  }
+
+  // 7. ＝LOVE 全体の重要ニュース（次点）
+  const matchedGroup = GROUP_IMPORTANT_KEYWORDS.find((kw) =>
     combined.includes(kw)
   );
-  if (hasGroupImportant) {
-    return 75;
+  if (matchedGroup) {
+    return {
+      score: 75,
+      subjectScope: "group_all",
+      reason: `＝LOVE全体の重要ニュース (${matchedGroup})`,
+    };
   }
 
-  return 0;
+  return {
+    score: 0,
+    subjectScope:
+      title.includes("＝LOVE") || title.includes("=LOVE") || title.includes("イコラブ")
+        ? "group_all"
+        : "unclear",
+    reason: "優先テーマ・出演情報に該当しない一般お知らせのため除外",
+  };
+}
+
+/**
+ * 瀧脇笙古さんへの関連度スコア (0〜100) を算出（既存互換ラッパー）
+ * 0 は対象外（他メンバー単独など）
+ */
+export function computeRelevanceScore(title: string, body = ""): number {
+  return classifyRelevance(title, body).score;
 }
 
 export function inferCategory(title: string, body = "", sourceName = ""): Category {
@@ -294,8 +390,8 @@ export function parseEqualLoveNewsDetailHtml(
     parseInt(fallbackPublishedAt.slice(0, 4), 10) || new Date().getFullYear();
 
   const datePatterns = [
-    /【(?:放送日|発売日|開催日|日時)】\s*([^\s【]{4,30})/,
-    /■\s*日時[：:]\s*([^\s■]{4,30})/,
+    /【(?:放送日|発売日|開催日|出演日|公演日|イベント日|日時)】\s*([^\s【]{4,30})/,
+    /■\s*(?:日時|出演日|開催日|発売日)[：:]\s*([^\s■]{4,30})/,
   ];
   let eventDate: string | null = null;
   for (const pat of datePatterns) {
@@ -306,7 +402,21 @@ export function parseEqualLoveNewsDetailHtml(
     }
   }
 
-  const timeMatch = text.match(/【時\s*間】\s*([0-9０-９:：〜～\-ー]+)/);
+  // 公式SCHEDULE詳細ページのヘッダー表記（例: "12.23 WED.2026"）からの補完抽出
+  if (!eventDate) {
+    const schedHeader = text.match(
+      /\b(\d{1,2})\.(\d{1,2})\s+(?:MON|TUE|WED|THU|FRI|SAT|SUN)\.(\d{4})\b/i
+    );
+    if (schedHeader) {
+      const m = schedHeader[1].padStart(2, "0");
+      const d = schedHeader[2].padStart(2, "0");
+      eventDate = `${schedHeader[3]}-${m}-${d}`;
+    }
+  }
+
+  const timeMatch = text.match(
+    /【時\s*間】\s*([^\n【]{3,40}?)(?=\s*(?:【|番組HP|公式HP|イベント公式|BACK|https?:|$))/
+  );
   const broadcastTime = timeMatch
     ? sanitizeExternalText(timeMatch[1], 40)
     : null;
@@ -316,7 +426,12 @@ export function parseEqualLoveNewsDetailHtml(
     ? sanitizeExternalText(stationMatch[1], 40)
     : null;
 
-  const castMatch = text.match(/【出\s*演】\s*([^\n【]{2,60}?)(?=\s*(?:番組HP|公式HP|公式X|BACK|https?:|$))/);
+  const venueMatch = text.match(
+    /【会\s*場】\s*([^\n【]{2,40}?)(?=\s*(?:【|イベント公式|BACK|https?:|$))/
+  );
+  const venue = venueMatch ? sanitizeExternalText(venueMatch[1], 40) : null;
+
+  const castMatch = text.match(/【出\s*演】\s*([^\n【]{2,60}?)(?=\s*(?:【|番組HP|公式HP|公式X|イベント公式|BACK|https?:|$))/);
   const cast = castMatch ? sanitizeExternalText(castMatch[1], 80) : null;
 
   const parts: string[] = [];
@@ -324,6 +439,7 @@ export function parseEqualLoveNewsDetailHtml(
     parts.push(`放送・開催日: ${eventDate}${broadcastTime ? `（${broadcastTime}）` : ""}`);
   }
   if (station) parts.push(`放送局・媒体: ${station}`);
+  if (venue) parts.push(`会場: ${venue}`);
   if (cast) parts.push(`出演: ${cast}`);
 
   const bodySummary =
@@ -341,37 +457,103 @@ export function parseEqualLoveNewsDetailHtml(
 }
 
 /**
- * 1. ＝LOVE公式 NEWS 取得
+ * 1. ＝LOVE公式 NEWS 取得（ページネーション対応: lookbackDays を網羅するため最大3ページ取得）
  */
 export async function fetchEqualLoveNews(
-  maxDetailFetches = 12
+  maxDetailFetches = 18,
+  referenceDate: Date = new Date(),
+  lookbackDays = 14,
+  maxPages = 3
 ): Promise<SourceFetchResult> {
-  const sourceUrl = "https://equal-love.jp/news/";
   try {
-    const resp = await axios.get<string>(sourceUrl, {
-      timeout: HTTP_TIMEOUT_MS,
-      headers: { "User-Agent": USER_AGENT },
-    });
+    const allEntries: Array<{ title: string; url: string; publishedAt: string }> = [];
+    const seenEntryUrls = new Set<string>();
+    let pagesFetched = 0;
 
-    const { entries, structureWarning } = parseEqualLoveNewsListHtml(resp.data);
-    if (structureWarning) {
-      return {
-        sourceKind: "equal_love_news",
-        sourceLabel: "＝LOVE公式NEWS",
-        status: "structure_warning",
-        fetchedCount: 0,
-        filteredCount: 0,
-        message: structureWarning,
-        items: [],
-      };
+    for (let page = 1; page <= maxPages; page++) {
+      const pageUrl =
+        page === 1
+          ? "https://equal-love.jp/news/"
+          : `https://equal-love.jp/news/?page=${page}`;
+      if (page > 1) {
+        await sleep(REQUEST_INTERVAL_MS);
+      }
+
+      const resp = await axios.get<string>(pageUrl, {
+        timeout: HTTP_TIMEOUT_MS,
+        headers: { "User-Agent": USER_AGENT },
+      });
+
+      const { entries, structureWarning } = parseEqualLoveNewsListHtml(resp.data);
+      if (page === 1 && structureWarning) {
+        return {
+          sourceKind: "equal_love_news",
+          sourceLabel: "＝LOVE公式NEWS",
+          status: "structure_warning",
+          fetchedCount: 0,
+          filteredCount: 0,
+          message: structureWarning,
+          items: [],
+          excludedItems: [],
+          pagesFetched: 1,
+          oldestPublishedAt: null,
+        };
+      }
+      pagesFetched++;
+      if (entries.length === 0) break;
+
+      let addedThisPage = 0;
+      for (const e of entries) {
+        if (seenEntryUrls.has(e.url)) continue;
+        seenEntryUrls.add(e.url);
+        allEntries.push(e);
+        addedThisPage++;
+      }
+      if (addedThisPage === 0) break;
+
+      // このページの最古記事が lookbackDays を超えていれば次ページは不要
+      const oldestOnPage = entries[entries.length - 1]?.publishedAt;
+      if (oldestOnPage && !isWithinLookbackWindow(oldestOnPage, referenceDate, lookbackDays)) {
+        break;
+      }
     }
 
     const items: RawFetchedItem[] = [];
+    const excludedItems: ExcludedSourceItem[] = [];
     let detailFetched = 0;
 
-    for (const entry of entries.slice(0, 25)) {
-      const score = computeRelevanceScore(entry.title);
-      if (score <= 0) continue;
+    for (const entry of allEntries) {
+      const assessment = classifyRelevance(entry.title);
+      if (assessment.score <= 0) {
+        excludedItems.push({
+          title: entry.title,
+          sourceUrl: entry.url,
+          sourceKind: "equal_love_news",
+          publishedAt: entry.publishedAt,
+          eventDate: null,
+          subjectScope: assessment.subjectScope,
+          relevanceScore: assessment.score,
+          reasonCategory: "関連性不足",
+          reasonDetail: assessment.reason,
+        });
+        continue;
+      }
+
+      // 期間外の過去記事は詳細ページへの無駄なアクセスを省いて追跡記録へ
+      if (!isWithinLookbackWindow(entry.publishedAt, referenceDate, lookbackDays)) {
+        excludedItems.push({
+          title: entry.title,
+          sourceUrl: entry.url,
+          sourceKind: "equal_love_news",
+          publishedAt: entry.publishedAt,
+          eventDate: null,
+          subjectScope: assessment.subjectScope,
+          relevanceScore: assessment.score,
+          reasonCategory: "期間外",
+          reasonDetail: `発表日(${entry.publishedAt})が収集対象期間（過去${lookbackDays}日）外のため除外`,
+        });
+        continue;
+      }
 
       let eventDate: string | null = null;
       let summary = `＝LOVE公式サイト発表（${entry.publishedAt}）：${entry.title}。詳細は公式出典ページをご確認ください。`;
@@ -422,21 +604,28 @@ export async function fetchEqualLoveNews(
         verificationStatus: directSourceVerified ? "verified" : "needs_verification",
         directSourceVerified,
         verificationNotes: directSourceVerified
-          ? "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み"
+          ? `＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ${assessment.subjectScope === "shoko_personal" ? "瀧脇笙古本人" : "＝LOVE全体"}）`
           : "＝LOVE公式詳細ページの直接確認が完了しなかったため公開保留",
         evidenceUrls: [entry.url],
-        relevanceScore: score,
+        relevanceScore: assessment.score,
+        subjectScope: assessment.subjectScope,
       });
     }
+
+    const oldestPublishedAt =
+      allEntries.length > 0 ? allEntries[allEntries.length - 1].publishedAt : null;
 
     return {
       sourceKind: "equal_love_news",
       sourceLabel: "＝LOVE公式NEWS",
       status: "ok",
-      fetchedCount: entries.length,
+      fetchedCount: allEntries.length,
       filteredCount: items.length,
-      message: `一覧${entries.length}件中、対象候補${items.length}件を抽出`,
+      message: `${pagesFetched}ページ計${allEntries.length}件取得（最古: ${oldestPublishedAt ?? "-"}）、対象候補${items.length}件・事前除外${excludedItems.length}件`,
       items,
+      excludedItems,
+      pagesFetched,
+      oldestPublishedAt,
     };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
@@ -448,6 +637,7 @@ export async function fetchEqualLoveNews(
       filteredCount: 0,
       message: `取得失敗: ${msg}`,
       items: [],
+      excludedItems: [],
     };
   }
 }
@@ -499,10 +689,10 @@ export function parseEqualLoveScheduleListHtml(html: string): {
  */
 export async function fetchEqualLoveSchedule(
   referenceDate: Date = new Date(),
-  maxDetailFetches = 12
+  maxDetailFetches = 25
 ): Promise<SourceFetchResult> {
   const scheduleUrl = "https://equal-love.jp/schedule/";
-  const refDateStr = parseJapaneseOrIsoDate(referenceDate.toISOString()) || "2026-12-11";
+  const refDateStr = formatJstDate(referenceDate);
   try {
     const resp = await axios.get<string>(scheduleUrl, {
       timeout: HTTP_TIMEOUT_MS,
@@ -519,16 +709,31 @@ export async function fetchEqualLoveSchedule(
         filteredCount: 0,
         message: structureWarning,
         items: [],
+        excludedItems: [],
       };
     }
 
     const items: RawFetchedItem[] = [];
+    const excludedItems: ExcludedSourceItem[] = [];
     let detailFetched = 0;
 
     for (const entry of entries) {
       // 定例レギュラーや他メンバー単独を先に除外して過剰アクセスを防ぐ
-      const score = computeRelevanceScore(entry.title);
-      if (score <= 0) continue;
+      const assessment = classifyRelevance(entry.title);
+      if (assessment.score <= 0) {
+        excludedItems.push({
+          title: entry.title,
+          sourceUrl: entry.url,
+          sourceKind: "equal_love_schedule",
+          publishedAt: null,
+          eventDate: null,
+          subjectScope: assessment.subjectScope,
+          relevanceScore: assessment.score,
+          reasonCategory: "関連性不足",
+          reasonDetail: assessment.reason,
+        });
+        continue;
+      }
       if (detailFetched >= maxDetailFetches) break;
 
       let eventDate: string | null = null;
@@ -572,7 +777,20 @@ export async function fetchEqualLoveSchedule(
         directSourceVerified = false;
       }
 
-      if (!eventDate) continue;
+      if (!eventDate) {
+        excludedItems.push({
+          title: entry.title,
+          sourceUrl: entry.url,
+          sourceKind: "equal_love_schedule",
+          publishedAt: refDateStr,
+          eventDate: null,
+          subjectScope: assessment.subjectScope,
+          relevanceScore: assessment.score,
+          reasonCategory: "期間外",
+          reasonDetail: "公式スケジュール詳細から開催日・発売日を特定できなかったため除外",
+        });
+        continue;
+      }
 
       const isMagazine =
         entry.title.includes("号") ||
@@ -604,10 +822,11 @@ export async function fetchEqualLoveSchedule(
         verificationStatus: directSourceVerified ? "verified" : "needs_verification",
         directSourceVerified,
         verificationNotes: directSourceVerified
-          ? "＝LOVE公式SCHEDULE詳細ページを直接取得し一次情報で確認済み"
+          ? `＝LOVE公式SCHEDULE詳細ページを直接取得し一次情報で確認済み（区分: ${assessment.subjectScope === "shoko_personal" ? "瀧脇笙古本人" : "＝LOVE全体"}）`
           : "公式SCHEDULE詳細ページの直接確認未了のため公開保留",
         evidenceUrls: [entry.url],
-        relevanceScore: score,
+        relevanceScore: assessment.score,
+        subjectScope: assessment.subjectScope,
       });
     }
 
@@ -617,8 +836,9 @@ export async function fetchEqualLoveSchedule(
       status: "ok",
       fetchedCount: entries.length,
       filteredCount: items.length,
-      message: `スケジュール${entries.length}件中、対象候補${items.length}件を抽出`,
+      message: `スケジュール${entries.length}件中、対象候補${items.length}件・事前除外${excludedItems.length}件を抽出`,
       items,
+      excludedItems,
     };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
@@ -630,6 +850,7 @@ export async function fetchEqualLoveSchedule(
       filteredCount: 0,
       message: `取得失敗: ${msg}`,
       items: [],
+      excludedItems: [],
     };
   }
 }
@@ -639,6 +860,8 @@ export async function fetchEqualLoveSchedule(
  */
 export function parseYouTubeRssXml(xml: string): {
   items: RawFetchedItem[];
+  excludedItems: ExcludedSourceItem[];
+  totalEntries: number;
   structureWarning: string | null;
 } {
   const $ = cheerio.load(xml, { xmlMode: true });
@@ -646,12 +869,15 @@ export function parseYouTubeRssXml(xml: string): {
   if (entries.length === 0) {
     return {
       items: [],
+      excludedItems: [],
+      totalEntries: 0,
       structureWarning:
         "YouTube公式RSSから <entry> を抽出できませんでした（フィード構造変更の可能性あり）",
     };
   }
 
   const items: RawFetchedItem[] = [];
+  const excludedItems: ExcludedSourceItem[] = [];
   entries.each((_, el) => {
     const videoId = $(el).find("yt\\:videoId, videoId").text().trim();
     const title = sanitizeExternalText($(el).find("title").text(), 200);
@@ -659,10 +885,23 @@ export function parseYouTubeRssXml(xml: string): {
     const publishedAt = parseJapaneseOrIsoDate(publishedRaw);
     if (!videoId || !title || !publishedAt) return;
 
-    const score = computeRelevanceScore(title);
-    if (score <= 0) return;
-
     const url = `https://www.youtube.com/watch?v=${videoId}`;
+    const assessment = classifyRelevance(title);
+    if (assessment.score <= 0) {
+      excludedItems.push({
+        title,
+        sourceUrl: url,
+        sourceKind: "youtube_official_rss",
+        publishedAt,
+        eventDate: publishedAt,
+        subjectScope: assessment.subjectScope,
+        relevanceScore: assessment.score,
+        reasonCategory: "関連性不足",
+        reasonDetail: assessment.reason,
+      });
+      return;
+    }
+
     items.push({
       title,
       sourceUrl: url,
@@ -676,16 +915,22 @@ export function parseYouTubeRssXml(xml: string): {
       tags: buildTags(title, "", "YouTube"),
       verificationStatus: "verified",
       directSourceVerified: true,
-      verificationNotes: "＝LOVE公式YouTubeチャンネルRSS（一次公開フィード）から取得",
+      verificationNotes: `＝LOVE公式YouTubeチャンネルRSS（一次公開フィード）から取得（区分: ${assessment.subjectScope === "shoko_personal" ? "瀧脇笙古本人" : "＝LOVE全体"}）`,
       evidenceUrls: [url],
-      relevanceScore: score,
+      relevanceScore: assessment.score,
+      subjectScope: assessment.subjectScope,
       thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
       youtubeUrl: url,
       videoId,
     });
   });
 
-  return { items, structureWarning: null };
+  return {
+    items,
+    excludedItems,
+    totalEntries: entries.length,
+    structureWarning: null,
+  };
 }
 
 export async function fetchOfficialYouTubeRss(): Promise<SourceFetchResult> {
@@ -696,7 +941,8 @@ export async function fetchOfficialYouTubeRss(): Promise<SourceFetchResult> {
       timeout: HTTP_TIMEOUT_MS,
       headers: { "User-Agent": USER_AGENT },
     });
-    const { items, structureWarning } = parseYouTubeRssXml(resp.data);
+    const { items, excludedItems, totalEntries, structureWarning } =
+      parseYouTubeRssXml(resp.data);
     if (structureWarning) {
       return {
         sourceKind: "youtube_official_rss",
@@ -706,16 +952,18 @@ export async function fetchOfficialYouTubeRss(): Promise<SourceFetchResult> {
         filteredCount: 0,
         message: structureWarning,
         items: [],
+        excludedItems: [],
       };
     }
     return {
       sourceKind: "youtube_official_rss",
       sourceLabel: "＝LOVE公式YouTube RSS",
       status: "ok",
-      fetchedCount: items.length,
+      fetchedCount: totalEntries,
       filteredCount: items.length,
-      message: `公式YouTube RSSから対象動画${items.length}件を抽出`,
+      message: `公式YouTube RSS ${totalEntries}件中、対象動画${items.length}件・除外${excludedItems.length}件`,
       items,
+      excludedItems,
     };
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
@@ -727,6 +975,7 @@ export async function fetchOfficialYouTubeRss(): Promise<SourceFetchResult> {
       filteredCount: 0,
       message: `取得失敗: ${msg}`,
       items: [],
+      excludedItems: [],
     };
   }
 }

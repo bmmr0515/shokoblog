@@ -5,6 +5,7 @@ import type { LinkItem } from "../../src/types/blog";
 import { DuplicateDetector } from "./dedupe";
 import { buildPrBody, buildPrTitle } from "./prBody";
 import {
+  classifyRelevance,
   fetchEqualLoveNews,
   fetchEqualLoveSchedule,
   fetchGoogleNewsShokoRss,
@@ -12,12 +13,14 @@ import {
   fetchOfficialYouTubeRss,
 } from "./sources";
 import type {
+  ArticleAuditEntry,
   CollectorRunReport,
   NewsCandidate,
   NewsCandidatesStore,
   NewsCollectorConfig,
   RawFetchedItem,
   SourceFetchResult,
+  SubjectScope,
 } from "./types";
 import {
   buildArticleId,
@@ -233,19 +236,45 @@ export async function runNewsCollector(
 
   // ソース取得実行
   const fetchers = options.sourceFetchers ?? [
-    () => fetchEqualLoveNews(),
-    () => fetchEqualLoveSchedule(referenceDate),
+    () => fetchEqualLoveNews(18, referenceDate, lookbackDays, 3),
+    () => fetchEqualLoveSchedule(referenceDate, 25),
     () => fetchOfficialYouTubeRss(),
     () => fetchGoogleNewsShokoRss(),
   ];
 
   const sourceResults: SourceFetchResult[] = [];
   const allFetched: RawFetchedItem[] = [];
+  const articleAudits: ArticleAuditEntry[] = [];
+  let preFilteredStaleCount = 0;
 
   for (const fetcher of fetchers) {
     const res = await fetcher();
     sourceResults.push(res);
     allFetched.push(...res.items);
+
+    if (res.excludedItems && res.excludedItems.length > 0) {
+      for (const ex of res.excludedItems) {
+        if (ex.reasonCategory === "期間外") {
+          preFilteredStaleCount++;
+        }
+        articleAudits.push({
+          title: ex.title,
+          sourceUrl: ex.sourceUrl,
+          sourceKind: ex.sourceKind,
+          publishedAt: ex.publishedAt,
+          eventDate: ex.eventDate,
+          subjectScope: ex.subjectScope,
+          relevanceScore: ex.relevanceScore,
+          disposition:
+            ex.reasonCategory === "期間外"
+              ? "excluded_stale"
+              : "excluded_irrelevant",
+          reasonCategory: ex.reasonCategory,
+          reasonDetail: ex.reasonDetail,
+          duplicateOf: null,
+        });
+      }
+    }
   }
 
   // 手動シードURLが指定された場合のみ追加取得
@@ -291,9 +320,12 @@ export async function runNewsCollector(
   const needsVerificationCandidates: NewsCandidate[] = [];
   const updateCandidates: NewsCandidate[] = [];
   const skippedDuplicates: CollectorRunReport["skippedDuplicates"] = [];
-  let skippedStaleCount = 0;
+  let skippedStaleCount = preFilteredStaleCount;
 
   for (const item of allFetched) {
+    const itemScope: SubjectScope =
+      item.subjectScope ?? classifyRelevance(item.title, item.summary).subjectScope;
+
     const decision = detector.classify(
       item,
       referenceDate,
@@ -303,6 +335,19 @@ export async function runNewsCollector(
 
     if (decision.kind === "stale_past") {
       skippedStaleCount++;
+      articleAudits.push({
+        title: item.title,
+        sourceUrl: item.sourceUrl,
+        sourceKind: item.sourceKind,
+        publishedAt: item.publishedAt,
+        eventDate: item.eventDate,
+        subjectScope: itemScope,
+        relevanceScore: item.relevanceScore,
+        disposition: "excluded_stale",
+        reasonCategory: "期間外",
+        reasonDetail: decision.reason,
+        duplicateOf: null,
+      });
       continue;
     }
 
@@ -312,6 +357,19 @@ export async function runNewsCollector(
         sourceUrl: item.sourceUrl,
         duplicateOf: decision.duplicateOf,
         reason: decision.reason,
+      });
+      articleAudits.push({
+        title: item.title,
+        sourceUrl: item.sourceUrl,
+        sourceKind: item.sourceKind,
+        publishedAt: item.publishedAt,
+        eventDate: item.eventDate,
+        subjectScope: itemScope,
+        relevanceScore: item.relevanceScore,
+        disposition: "excluded_duplicate",
+        reasonCategory: "重複",
+        reasonDetail: decision.reason,
+        duplicateOf: decision.duplicateOf,
       });
       continue;
     }
@@ -340,6 +398,7 @@ export async function runNewsCollector(
         reviewStatus: autoPublishEnabled ? "auto_published" : "pending_review",
         duplicateOf: null,
         relevanceScore: item.relevanceScore,
+        subjectScope: itemScope,
         sourceKind: item.sourceKind,
         sourceArticleId,
         detectedAtJst: runAtJst,
@@ -352,15 +411,43 @@ export async function runNewsCollector(
 
       if (autoPublishedCandidates.length < maxPublishPerRun) {
         autoPublishedCandidates.push(candidate);
+        articleAudits.push({
+          title: item.title,
+          sourceUrl: normUrl,
+          sourceKind: item.sourceKind,
+          publishedAt: item.publishedAt,
+          eventDate: item.eventDate,
+          subjectScope: itemScope,
+          relevanceScore: item.relevanceScore,
+          disposition: "auto_published",
+          reasonCategory: "自動公開",
+          reasonDetail: gate.reason,
+          duplicateOf: null,
+        });
       } else {
-        // 1日上限超過分は今回書き込まず次回繰り越し（翌朝8:00に自動公開）
+        // 1日上限超過分は今回書き込まず次回繰り越し（翌回自動公開）
         candidate.reviewStatus = "pending_review";
         deferredByLimitCandidates.push(candidate);
+        articleAudits.push({
+          title: item.title,
+          sourceUrl: normUrl,
+          sourceKind: item.sourceKind,
+          publishedAt: item.publishedAt,
+          eventDate: item.eventDate,
+          subjectScope: itemScope,
+          relevanceScore: item.relevanceScore,
+          disposition: "deferred_limit",
+          reasonCategory: "上限繰越",
+          reasonDetail: `1回公開上限(${maxPublishPerRun}件)超過のため次回繰り越し`,
+          duplicateOf: null,
+        });
       }
       continue;
     }
 
-    // 自動公開条件を満たさない記事（GoogleニュースRSS・出典未直接確認・続報候補）は保留台帳のみ
+    // 自動公開条件を満たさない記事（GoogleニュースRSS・出典未直接確認・関連度基準未満・続報候補）は保留台帳のみ
+    const isLowRelevance =
+      !isUpdate && item.relevanceScore < config.minAutoPublishRelevanceScore;
     const heldCandidate: NewsCandidate = {
       articleId,
       title: item.title,
@@ -374,6 +461,7 @@ export async function runNewsCollector(
       reviewStatus: isUpdate ? "update_candidate" : "pending_review",
       duplicateOf: decision.duplicateOf,
       relevanceScore: item.relevanceScore,
+      subjectScope: itemScope,
       sourceKind: item.sourceKind,
       sourceArticleId,
       detectedAtJst: runAtJst,
@@ -388,6 +476,28 @@ export async function runNewsCollector(
     } else {
       needsVerificationCandidates.push(heldCandidate);
     }
+
+    articleAudits.push({
+      title: item.title,
+      sourceUrl: normUrl,
+      sourceKind: item.sourceKind,
+      publishedAt: item.publishedAt,
+      eventDate: item.eventDate,
+      subjectScope: itemScope,
+      relevanceScore: item.relevanceScore,
+      disposition: isUpdate
+        ? "held_update"
+        : isLowRelevance
+          ? "held_low_relevance"
+          : "held_verification",
+      reasonCategory: isUpdate
+        ? "続報保留"
+        : isLowRelevance
+          ? "関連性不足"
+          : "要一次確認",
+      reasonDetail: isUpdate ? decision.reason : gate.reason,
+      duplicateOf: decision.duplicateOf,
+    });
   }
 
   const warnings: string[] = [];
@@ -430,6 +540,29 @@ export async function runNewsCollector(
     (needsVerificationCandidates.length > 0 || updateCandidates.length > 0);
   const shouldCommitChanges = !dryRun && (hasAutoPublishWrites || hasHeldWrites);
 
+  const byScope: Record<SubjectScope, number> = {
+    shoko_personal: 0,
+    group_all: 0,
+    other_member: 0,
+    unclear: 0,
+  };
+  for (const a of articleAudits) {
+    byScope[a.subjectScope] = (byScope[a.subjectScope] || 0) + 1;
+  }
+
+  const auditSummary = {
+    totalInspected: articleAudits.length,
+    autoPublished: articleAudits.filter((a) => a.disposition === "auto_published").length,
+    deferredLimit: articleAudits.filter((a) => a.disposition === "deferred_limit").length,
+    heldUpdate: articleAudits.filter((a) => a.disposition === "held_update").length,
+    heldVerification: articleAudits.filter((a) => a.disposition === "held_verification").length,
+    heldLowRelevance: articleAudits.filter((a) => a.disposition === "held_low_relevance").length,
+    excludedDuplicate: articleAudits.filter((a) => a.disposition === "excluded_duplicate").length,
+    excludedStale: articleAudits.filter((a) => a.disposition === "excluded_stale").length,
+    excludedIrrelevant: articleAudits.filter((a) => a.disposition === "excluded_irrelevant").length,
+    byScope,
+  };
+
   const report: CollectorRunReport = {
     runAtJst,
     runDateJst,
@@ -447,6 +580,8 @@ export async function runNewsCollector(
     needsVerificationCandidates,
     skippedDuplicates,
     skippedStaleCount,
+    articleAudits,
+    auditSummary,
     shouldCommitChanges,
     shouldCreateOrUpdatePr:
       !hasCriticalFailure &&
@@ -571,8 +706,17 @@ async function runCli() {
     `📥 公開保留（要確認）: ${report.needsVerificationCandidates.length}件 / 続報保留: ${report.updateCandidates.length}件`
   );
   console.log(
-    `⏭️ 重複除外: ${report.skippedDuplicates.length}件 / 期間外除外: ${report.skippedStaleCount}件`
+    `⏭️ 重複除外: ${report.skippedDuplicates.length}件 / 期間外除外: ${report.skippedStaleCount}件 / 関連性不足除外: ${report.auditSummary?.excludedIrrelevant ?? 0}件`
   );
+  if (report.auditSummary) {
+    const s = report.auditSummary;
+    console.log(
+      `📊 精査計: ${s.totalInspected}件（本人関連: ${s.byScope.shoko_personal} / ＝LOVE全体: ${s.byScope.group_all} / 他メンバー: ${s.byScope.other_member} / その他: ${s.byScope.unclear}）`
+    );
+    console.log(
+      `   内訳: 自動公開=${s.autoPublished}, 繰越=${s.deferredLimit}, 続報保留=${s.heldUpdate}, 要一次確認=${s.heldVerification}, 関連性不足保留=${s.heldLowRelevance}, 重複=${s.excludedDuplicate}, 期間外=${s.excludedStale}, 関連性不足除外=${s.excludedIrrelevant}`
+    );
+  }
   console.log(`💾 データ反映対象: ${report.shouldCommitChanges}`);
 
   if (report.autoPublishedCandidates.length > 0) {

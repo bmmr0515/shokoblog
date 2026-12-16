@@ -1,6 +1,18 @@
-import type { CollectorRunReport, NewsCandidate } from "./types";
+import type {
+  ArticleAuditEntry,
+  CollectorRunReport,
+  NewsCandidate,
+  SubjectScope,
+} from "./types";
 
 const SITE_BASE_URL = "https://shokoblog.vercel.app";
+
+function scopeLabel(scope?: SubjectScope): string {
+  if (scope === "shoko_personal") return "瀧脇笙古本人";
+  if (scope === "group_all") return "＝LOVE全体";
+  if (scope === "other_member") return "他メンバー単独";
+  return "その他";
+}
 
 function escapeMd(text: string): string {
   return text.replace(/\|/g, "\\|").replace(/\n/g, " ");
@@ -130,8 +142,35 @@ export function buildPrBody(report: CollectorRunReport): string {
   }
   sections.push(statusLines.join("\n"));
   sections.push(
-    `\n- **重複として自動除外**: ${report.skippedDuplicates.length} 件\n- **期間外（過去記事等）として除外**: ${report.skippedStaleCount} 件`
+    `\n- **重複として自動除外**: ${report.skippedDuplicates.length} 件\n- **期間外（過去記事等）として除外**: ${report.skippedStaleCount} 件\n- **関連性不足として除外**: ${report.auditSummary?.excludedIrrelevant ?? 0} 件`
   );
+
+  // 6. 記事単位の判定理由追跡テーブル（＝LOVE公式ソース＋保留/公開対象）
+  if (report.articleAudits && report.articleAudits.length > 0) {
+    const officialAndActionable: ArticleAuditEntry[] = report.articleAudits.filter(
+      (a) =>
+        a.sourceKind === "equal_love_news" ||
+        a.sourceKind === "youtube_official_rss" ||
+        a.disposition !== "excluded_irrelevant"
+    );
+    sections.push(`## 6. 記事単位の判定・除外理由トラッキング`);
+    if (report.auditSummary) {
+      const s = report.auditSummary;
+      sections.push(
+        `- **精査総件数**: ${s.totalInspected}件（瀧脇笙古本人: ${s.byScope.shoko_personal}件 / ＝LOVE全体: ${s.byScope.group_all}件 / 他メンバー単独: ${s.byScope.other_member}件 / その他: ${s.byScope.unclear}件）\n- **結果内訳**: 自動公開 ${s.autoPublished} / 繰越 ${s.deferredLimit} / 続報保留 ${s.heldUpdate} / 要一次確認 ${s.heldVerification} / 関連性不足保留 ${s.heldLowRelevance} / 重複除外 ${s.excludedDuplicate} / 期間外除外 ${s.excludedStale} / 関連性不足除外 ${s.excludedIrrelevant}`
+      );
+    }
+    const auditLines = [
+      "| 対象区分 | 判定 | 理由区分 | 発表日 | 開催日 | タイトル | 判定理由詳細 |",
+      "| :--- | :--- | :--- | :---: | :---: | :--- | :--- |",
+    ];
+    for (const a of officialAndActionable.slice(0, 40)) {
+      auditLines.push(
+        `| ${scopeLabel(a.subjectScope)} | \`${a.disposition}\` | ${a.reasonCategory} | ${a.publishedAt ?? "-"} | ${a.eventDate ?? "-"} | [${escapeMd(a.title)}](${a.sourceUrl}) | ${escapeMd(a.reasonDetail)} |`
+      );
+    }
+    sections.push(auditLines.join("\n"));
+  }
 
   if (report.warnings.length > 0) {
     sections.push(

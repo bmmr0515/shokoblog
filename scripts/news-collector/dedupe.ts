@@ -6,6 +6,7 @@ import {
   extractSourceArticleId,
   isWithinLookbackWindow,
   normalizeUrl,
+  parseJapaneseOrIsoDate,
 } from "./utils";
 
 interface IndexedRecord {
@@ -25,6 +26,57 @@ function diffDays(dateA: string, dateB: string): number {
   if (Number.isNaN(msA) || Number.isNaN(msB)) return 9999;
   return Math.abs(msA - msB) / (24 * 60 * 60 * 1000);
 }
+
+/**
+ * 既存公開記事のタイトル・説明文から放送日・開催日・発売日を抽出する
+ * （別放送回や別日程のイベントを誤って続報判定しないために必須）
+ */
+function extractEventDateFromPublishedItem(item: LinkItem): string | null {
+  const combined = `${item.title} ${item.description || ""}`;
+  const fallbackYear =
+    parseInt(item.publishedDate?.slice(0, 4) || "", 10) || item.year || undefined;
+
+  const patterns = [
+    /(?:放送・開催日|放送・発売日|放送日|開催日|出演日|発売日)\s*[：:]\s*([^\s／。（(]{4,25})/,
+    /(\d{4}年\d{1,2}月\d{1,2}日)(?:（[月火水木金土日]）|\([月火水木金土日]\))?(?:\s*[0-9:：〜～\-ー]+)?\s*(?:放送|開催|出演|発売|生出演|生放送)/,
+    /(\d{1,2}月\d{1,2}日)(?:（[月火水木金土日]）|\([月火水木金土日]\))?(?:\s*[0-9:：〜～\-ー]+)?\s*(?:放送|開催|出演|発売|生出演|生放送)/,
+  ];
+
+  for (const pat of patterns) {
+    const m = combined.match(pat);
+    if (m) {
+      const parsed = parseJapaneseOrIsoDate(m[1], fallbackYear);
+      if (parsed) return parsed;
+    }
+  }
+  return null;
+}
+
+// 1回限りではなく複数回・複数企画がある番組シリーズ名（これ単体の一致で別日程を続報扱いしない）
+const RECURRING_SERIES_TOKENS = new Set([
+  "cdtv",
+  "ミュージックステーション",
+  "mステ",
+  "プロ野球ニュース",
+  "bay☆スタ",
+]);
+
+// 同一イベント性を強く示す単発特番・固有イベントトークン
+const SINGLE_EVENT_TOKENS = new Set([
+  "ミラクル9",
+  "今年イチバン聴いた歌",
+  "バブーシュカ",
+  "アド街ック天国",
+  "venue101",
+  "fns歌謡祭",
+  "ベストアーティスト",
+  "相川七瀬",
+  "beyondkyun",
+  "美的",
+  "flash",
+  "紅白歌合戦",
+  "superlive",
+]);
 
 /**
  * 既存公開記事 (mockData.ts) と 既存候補台帳 (newsCandidates.json) の検索インデックスを構築
@@ -51,7 +103,7 @@ export class DuplicateDetector {
         id: item.id,
         title: item.title,
         publishedAt: item.publishedDate,
-        eventDate: null,
+        eventDate: extractEventDateFromPublishedItem(item),
         normalizedUrl: primaryUrl,
         sourceArticleId,
         eventTokens: extractEventSignatureTokens(
@@ -165,38 +217,40 @@ export class DuplicateDetector {
       const dayGap = diffDays(item.publishedAt, rec.publishedAt);
       if (dayGap > 60) continue;
 
+      // 双方の放送日・開催日が確定しており、2日以上離れている場合は別放送回・別イベントと判定
+      const bothHaveEventDates = Boolean(item.eventDate && rec.eventDate);
+      const eventDateGap =
+        bothHaveEventDates && item.eventDate && rec.eventDate
+          ? diffDays(item.eventDate, rec.eventDate)
+          : null;
+      if (eventDateGap !== null && eventDateGap >= 2) {
+        continue;
+      }
+
       const titleSim = calculateTitleSimilarity(item.title, rec.title);
       const sharedTokens = itemTokens.filter((t) =>
         rec.eventTokens.includes(t)
       );
 
-      // 同一話題の強い一致（タイトル高類似、またはイベント固有名詞一致＋中程度類似）
+      const hasSameEventDate = eventDateGap !== null && eventDateGap <= 1;
+      const hasSingleEventToken = sharedTokens.some((t) =>
+        SINGLE_EVENT_TOKENS.has(t)
+      );
+      const onlyRecurringSeriesToken =
+        sharedTokens.length > 0 &&
+        sharedTokens.every((t) => RECURRING_SERIES_TOKENS.has(t));
+
+      // 同一話題の強い一致（タイトル高類似、またはイベント固有名詞一致）
       const isStrongTitleMatch = titleSim >= 0.58;
       const isSameEventMatch =
         sharedTokens.length > 0 &&
-        (titleSim >= 0.30 ||
-          dayGap <= 3 ||
-          (item.eventDate !== null &&
-            rec.eventDate !== null &&
-            item.eventDate === rec.eventDate) ||
-          sharedTokens.some((t) =>
-            [
-              "ミラクル9",
-              "今年イチバン聴いた歌",
-              "バブーシュカ",
-              "アド街ック天国",
-              "venue101",
-              "fns歌謡祭",
-              "ベストアーティスト",
-              "相川七瀬",
-              "beyondkyun",
-              "美的",
-              "flash",
-              "cdtv",
-              "紅白歌合戦",
-              "superlive",
-            ].includes(t)
-          ));
+        (onlyRecurringSeriesToken
+          ? // シリーズ番組名だけの一致では、同日イベントまたは高類似タイトルのみ同一イベントとみなす
+            hasSameEventDate || titleSim >= 0.52
+          : titleSim >= 0.30 ||
+            dayGap <= 3 ||
+            hasSameEventDate ||
+            hasSingleEventToken);
 
       if (!isStrongTitleMatch && !isSameEventMatch) continue;
 
@@ -223,7 +277,7 @@ export class DuplicateDetector {
         return {
           kind: "update_candidate",
           duplicateOf: rec.id,
-          reason: `公開済み記事(${rec.id}, ${rec.publishedAt})の続報・更新候補 (類似度=${titleSim.toFixed(2)}, tokens=[${sharedTokens.join(",")}])`,
+          reason: `公開済み記事(${rec.id}, ${rec.publishedAt}${rec.eventDate ? `, 開催日:${rec.eventDate}` : ""})の続報・更新候補 (類似度=${titleSim.toFixed(2)}, tokens=[${sharedTokens.join(",")}])`,
         };
       }
 
@@ -242,3 +296,4 @@ export class DuplicateDetector {
     };
   }
 }
+

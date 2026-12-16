@@ -7,6 +7,7 @@ import type { LinkItem } from "../../src/types/blog";
 import { isEligibleForAutoPublish, runNewsCollector } from "./index";
 import { buildPrBody, buildPrTitle } from "./prBody";
 import {
+  classifyRelevance,
   computeRelevanceScore,
   parseEqualLoveNewsDetailHtml,
   parseEqualLoveNewsListHtml,
@@ -772,4 +773,199 @@ test("12. ワークフロー安全設定とタイムゾーン: cron UTC23:00・�
     abortedReason: null,
     warnings: [],
   }).includes("2026-12-11"));
+});
+
+// 13. シリーズ番組の別放送回・別イベント誤保留防止テスト
+test("13. 別放送回・別イベント識別: CDTVの12/14回が公開済みでも12/21回と2027/3/27横浜ライブは新規判定される", async () => {
+  const tmp = makeTempWorkspace();
+  const refDate = new Date("2026-12-16T08:00:00+09:00");
+
+  const existingWithCdtv: LinkItem[] = [
+    ...SAMPLE_EXISTING_PUBLISHED,
+    {
+      id: "link-cdtv-christmas-20261130",
+      title: "＝LOVE、CDTVクリスマス特番で『とくべチュ、して』『ラブソングに襲われる』を披露へ！",
+      sourceName: "TBS系 / ＝LOVE Official",
+      sourceURL: "https://equal-love.jp/news/detail/12506",
+      publishedDate: "2026-11-30",
+      year: 2026,
+      category: "テレビ・ラジオ",
+      tags: ["＝LOVE", "瀧脇笙古", "CDTVライブ！ライブ！"],
+      description:
+        "2026年12月14日（月）18:30〜21:30放送のTBS系『CDTVライブ！ライブ！クリスマス LOVE SONG Fes.』に＝LOVEの出演が決定。",
+      thumbnailURL: "/images/logo.png",
+      contentType: "tv",
+      verified: true,
+      lastCheckedAt: "2026-12-09T08:15:00.000Z",
+    },
+  ];
+
+  const report = await runNewsCollector({
+    ...tmp,
+    referenceDate: refDate,
+    existingPublishedItems: existingWithCdtv,
+    sourceFetchers: [
+      async () => ({
+        sourceKind: "equal_love_news",
+        sourceLabel: "＝LOVE公式NEWS",
+        status: "ok",
+        fetchedCount: 3,
+        filteredCount: 3,
+        message: "ok",
+        items: [
+          {
+            title: "【出演情報】TBS系「CDTVライブ！ライブ！クリスマス年間ランキングFes.」 ※＝LOVE",
+            sourceUrl: "https://equal-love.jp/news/detail/12554",
+            sourceName: "TBS系 / ＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-14",
+            eventDate: "2026-12-21",
+            summary: "＝LOVE公式サイト発表（2026-12-14）。放送・開催日: 2026-12-21（18:00～22:00）／放送局・媒体: TBS系／出演: ＝LOVE。",
+            category: "テレビ・ラジオ",
+            contentType: "tv",
+            tags: ["＝LOVE", "瀧脇笙古", "CDTVライブ！ライブ！"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12554"],
+            relevanceScore: 80,
+            subjectScope: "group_all",
+          },
+          {
+            title: "【出演情報】「CDTVライブ！ライブ！春の大感謝祭2027」に＝LOVEの出演が決定！",
+            sourceUrl: "https://equal-love.jp/news/detail/12552",
+            sourceName: "＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-14",
+            eventDate: "2027-03-27",
+            summary: "＝LOVE公式サイト発表（2026-12-14）。放送・開催日: 2027-03-27（開場16:30 開演18:00）／会場: Kアリーナ横浜／出演: ＝LOVE。",
+            category: "テレビ・ラジオ",
+            contentType: "tv",
+            tags: ["＝LOVE", "瀧脇笙古", "CDTVライブ！ライブ！"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12552"],
+            relevanceScore: 80,
+            subjectScope: "group_all",
+          },
+          {
+            title: "TBS系『CDTVライブ！ライブ！クリスマス LOVE SONG Fes.』タイムテーブル発表 ※＝LOVE",
+            sourceUrl: "https://equal-love.jp/news/detail/12599",
+            sourceName: "TBS系 / ＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-14",
+            eventDate: "2026-12-14",
+            summary: "12月14日放送回のタイムテーブル続報。",
+            category: "テレビ・ラジオ",
+            contentType: "tv",
+            tags: ["＝LOVE", "瀧脇笙古", "CDTVライブ！ライブ！"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12599"],
+            relevanceScore: 80,
+            subjectScope: "group_all",
+          },
+        ],
+      }),
+    ],
+  });
+
+  // 12/21回と2027/3/27回は別イベントのため自動公開、同日12/14回のタイムテーブルは続報保留
+  assert.equal(report.autoPublishedCandidates.length, 2);
+  assert.equal(report.updateCandidates.length, 1);
+  assert.equal(report.updateCandidates[0].articleId, "auto-equal-love-news-12599");
+  assert.equal(report.updateCandidates[0].duplicateOf, "link-cdtv-christmas-20261130");
+});
+
+// 14. 関連度分類・定例枠除外・店舗特典保留・詳細日付パーサー・記事単位追跡テスト
+test("14. 精度強化＆追跡監査: 定例枠除外・店舗特典保留・出演日抽出・記事単位レポートを検証する", async () => {
+  // 定例枠に ※＝LOVE が付いていても確実に除外されること
+  const regular = classifyRelevance("フジテレビ・FODプレミアム「キミはもっと＝LOVEを愛せるか!!!」※＝LOVE");
+  assert.equal(regular.score, 0);
+
+  // 本人・全体・他メンバー・店舗特典の明確区分
+  const solo = classifyRelevance("【出演情報】テレビ朝日系「くりぃむクイズ ミラクル9」※音嶋莉沙、瀧脇笙古");
+  assert.equal(solo.subjectScope, "shoko_personal");
+  assert.equal(solo.score, 100);
+
+  const other = classifyRelevance("【出演情報】Netflixシリーズ「フジヤマBOY」大谷映美里の出演が決定！");
+  assert.equal(other.subjectScope, "other_member");
+  assert.equal(other.score, 0);
+
+  const promo = classifyRelevance("12月23日(水)発売 『＝LOVE STADIUM LIVE「Beyond \"KYUN\"♡」』 店舗購入者特典決定！");
+  assert.equal(promo.subjectScope, "group_all");
+  assert.equal(promo.score, 65);
+
+  // 【出演日】と【会 場】と SCHEDULE ヘッダー日付の抽出
+  const liveDetail = parseEqualLoveNewsDetailHtml(
+    "【公演名】CDTVライブ！ライブ！春の大感謝祭2027【会 場】Kアリーナ横浜【出演日】2027年3月27日（土）【時 間】開場16:30 開演18:00【出 演】＝LOVE",
+    "2026-12-14"
+  );
+  assert.equal(liveDetail.eventDate, "2027-03-27");
+  assert.ok(liveDetail.bodySummary.includes("Kアリーナ横浜"));
+
+  const schedDetail = parseEqualLoveNewsDetailHtml(
+    "SCHEDULE 12.23 WED.2026 リリース 【発売日】＝LOVE STADIUM LIVE「Beyond \"KYUN\"♡」 映像商品",
+    "2026-12-16"
+  );
+  assert.equal(schedDetail.eventDate, "2026-12-23");
+
+  // 店舗特典（score=65 < 75）は無条件自動公開されず、関連性不足として保留＆追跡記録されること
+  const tmp = makeTempWorkspace();
+  const report = await runNewsCollector({
+    ...tmp,
+    referenceDate: new Date("2026-12-16T18:00:00+09:00"),
+    existingPublishedItems: SAMPLE_EXISTING_PUBLISHED,
+    sourceFetchers: [
+      async () => ({
+        sourceKind: "equal_love_news",
+        sourceLabel: "＝LOVE公式NEWS",
+        status: "ok",
+        fetchedCount: 2,
+        filteredCount: 1,
+        message: "ok",
+        items: [
+          {
+            title: "12月23日(水)発売 『＝LOVE STADIUM LIVE「Beyond \"KYUN\"♡」』 店舗購入者特典決定！",
+            sourceUrl: "https://equal-love.jp/news/detail/12551",
+            sourceName: "＝LOVE Official",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-16",
+            eventDate: null,
+            summary: "＝LOVE公式サイト発表（2026-12-16）。詳細は公式出典ページをご確認ください。",
+            category: "公式情報",
+            contentType: "official",
+            tags: ["＝LOVE", "瀧脇笙古", "公式情報"],
+            verificationStatus: "verified",
+            directSourceVerified: true,
+            verificationNotes: "公式確認済み",
+            evidenceUrls: ["https://equal-love.jp/news/detail/12551"],
+            relevanceScore: 65,
+            subjectScope: "group_all",
+          },
+        ],
+        excludedItems: [
+          {
+            title: "【お知らせ】メンバーへのファンレター・プレゼントについて",
+            sourceUrl: "https://equal-love.jp/news/detail/12541",
+            sourceKind: "equal_love_news",
+            publishedAt: "2026-12-12",
+            eventDate: null,
+            subjectScope: "unclear",
+            relevanceScore: 0,
+            reasonCategory: "関連性不足",
+            reasonDetail: "優先テーマ・出演情報に該当しない一般お知らせのため除外",
+          },
+        ],
+      }),
+    ],
+  });
+
+  assert.equal(report.autoPublishedCandidates.length, 0);
+  assert.equal(report.needsVerificationCandidates.length, 1);
+  assert.equal(report.auditSummary?.heldLowRelevance, 1);
+  assert.equal(report.auditSummary?.excludedIrrelevant, 1);
+  assert.ok(buildPrBody(report).includes("記事単位の判定・除外理由トラッキング"));
 });
