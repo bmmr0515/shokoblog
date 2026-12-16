@@ -276,6 +276,9 @@ export function HomeView() {
         </div>
       </Reveal>
 
+      {/* NEWSセクション終了後 広告スロット（手動枠#1・近接遅延読み込み） */}
+      <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} />
+
       {/* ======================================================== */}
       {/* 特設バナー: 参加型コンテンツ（しょこら検定 ＆ しょこらタイプ診断） */}
       {/* ======================================================== */}
@@ -687,9 +690,6 @@ export function HomeView() {
         </div>
 
       </div>
-
-      {/* フッター前 広告スロット */}
-      <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME} />
 
     </div>
   );

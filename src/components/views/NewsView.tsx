@@ -195,9 +195,6 @@ export function NewsView() {
             title="ニュースとあわせて見たいプロフィール・活動記録"
             subtitle="EXPLORE MORE ARCHIVES"
           />
-
-          {/* 一覧末尾の広告スロット */}
-          <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_NEWS} />
         </div>
 
         {/* サイドバー (280px〜340px 相当) */}

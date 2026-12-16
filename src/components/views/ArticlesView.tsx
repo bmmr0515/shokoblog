@@ -75,9 +75,6 @@ export function ArticlesView() {
             title="テーマ別の独自まとめ・活動年表を見る"
             subtitle="FEATURED TOPIC GUIDES"
           />
-
-          {/* 一覧末尾の広告スロット */}
-          <AdSenseAd slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLES} />
         </div>
 
         <div className="lg:col-span-4 sticky top-24">
