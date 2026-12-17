@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-16T18:20:33+09:00",
+  "lastRunAtJst": "2026-12-17T11:59:06+09:00",
   "candidates": [
+    {
+      "articleId": "auto-20261205-921caab8f9b3",
+      "title": "“しょこみん”＝LOVE瀧脇笙古＆髙松瞳、ディズニー作品イメージの浴衣姿で登場 息ピッタリな奇跡も「バディですね！」",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOTUF6VHN3RW03T1NSWjNLS2FWN3hxRWdJZVo1b1RQbjRNX040Z1NLMTBHbW4zNWRkcXliTURWaFRBVUdtWWNJMVFuVzNJbDhRaTVjX19hY0xDOUdyUzJYR2VrcmpoZGZwOTBUUDZKclk1T0lvSVJNS0VHRGFQMV9ZSFJEOG5lRE0",
+      "sourceName": "山陽新聞",
+      "publishedAt": "2026-12-05",
+      "eventDate": null,
+      "summary": "山陽新聞による報道（公開日: 2026-12-05）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-17T11:59:06+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 一次検証済み(verified)ではないため保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMihwFBVV95cUxOTUF6VHN3RW03T1NSWjNLS2FWN3hxRWdJZVo1b1RQbjRNX040Z1NLMTBHbW4zNWRkcXliTURWaFRBVUdtWWNJMVFuVzNJbDhRaTVjX19hY0xDOUdyUzJYR2VrcmpoZGZwOTBUUDZKclk1T0lvSVJNS0VHRGFQMV9ZSFJEOG5lRE0"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-equal-love-news-12554",
       "title": "【出演情報】TBS系「CDTVライブ！ライブ！クリスマス年間ランキングFes.」 ※＝LOVE",
