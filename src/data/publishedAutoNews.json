@@ -1,5 +1,68 @@
 [
   {
+    "id": "auto-equal-love-news-12561",
+    "title": "【出演情報】日本テレビ系「ぐるぐるナインティナイン年末SP」※＝LOVE",
+    "sourceName": "日本テレビ系 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12561",
+    "publishedDate": "2026-12-17",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-17）。放送・開催日: 2026-12-24（18:30～23:00）／放送局・媒体: 日本テレビ系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-18T00:54:17+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
+    "id": "auto-equal-love-news-12566",
+    "title": "＝LOVE『恋、はじめました。』コンサート音源配信決定！",
+    "sourceName": "＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12566",
+    "publishedDate": "2026-12-17",
+    "year": 2026,
+    "category": "公式情報",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "公式情報"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-17）。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "official",
+    "verified": true,
+    "lastCheckedAt": "2026-12-18T00:54:17+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
+    "id": "auto-equal-love-news-12567",
+    "title": "＝LOVE in TOKYO DOME「全ては＝LOVE」グッズ事前販売 追加受付のお知らせ",
+    "sourceName": "＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12567",
+    "publishedDate": "2026-12-17",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-17）。放送・開催日: 2027-01-08。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-18T00:54:17+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
     "id": "auto-equal-love-news-12554",
     "title": "【出演情報】TBS系「CDTVライブ！ライブ！クリスマス年間ランキングFes.」 ※＝LOVE",
     "sourceName": "TBS系 / ＝LOVE Official",

@@ -1,7 +1,136 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-17T11:59:06+09:00",
+  "lastRunAtJst": "2026-12-18T00:54:17+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-news-12561",
+      "title": "【出演情報】日本テレビ系「ぐるぐるナインティナイン年末SP」※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12561",
+      "sourceName": "日本テレビ系 / ＝LOVE Official",
+      "publishedAt": "2026-12-17",
+      "eventDate": "2026-12-24",
+      "summary": "＝LOVE公式サイト発表（2026-12-17）。放送・開催日: 2026-12-24（18:30～23:00）／放送局・媒体: 日本テレビ系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 80,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12561",
+      "detectedAtJst": "2026-12-18T00:54:17+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12561"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12561",
+        "title": "【出演情報】日本テレビ系「ぐるぐるナインティナイン年末SP」※＝LOVE",
+        "sourceName": "日本テレビ系 / ＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12561",
+        "publishedDate": "2026-12-17",
+        "year": 2026,
+        "category": "テレビ・ラジオ",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "テレビ・ラジオ"
+        ],
+        "description": "＝LOVE公式サイト発表（2026-12-17）。放送・開催日: 2026-12-24（18:30～23:00）／放送局・媒体: 日本テレビ系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "tv",
+        "verified": true,
+        "lastCheckedAt": "2026-12-18T00:54:17+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
+    {
+      "articleId": "auto-equal-love-news-12566",
+      "title": "＝LOVE『恋、はじめました。』コンサート音源配信決定！",
+      "category": "公式情報",
+      "sourceUrl": "https://equal-love.jp/news/detail/12566",
+      "sourceName": "＝LOVE Official",
+      "publishedAt": "2026-12-17",
+      "eventDate": null,
+      "summary": "＝LOVE公式サイト発表（2026-12-17）。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 75,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12566",
+      "detectedAtJst": "2026-12-18T00:54:17+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12566"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12566",
+        "title": "＝LOVE『恋、はじめました。』コンサート音源配信決定！",
+        "sourceName": "＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12566",
+        "publishedDate": "2026-12-17",
+        "year": 2026,
+        "category": "公式情報",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "公式情報"
+        ],
+        "description": "＝LOVE公式サイト発表（2026-12-17）。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "official",
+        "verified": true,
+        "lastCheckedAt": "2026-12-18T00:54:17+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
+    {
+      "articleId": "auto-equal-love-news-12567",
+      "title": "＝LOVE in TOKYO DOME「全ては＝LOVE」グッズ事前販売 追加受付のお知らせ",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12567",
+      "sourceName": "＝LOVE Official",
+      "publishedAt": "2026-12-17",
+      "eventDate": "2027-01-08",
+      "summary": "＝LOVE公式サイト発表（2026-12-17）。放送・開催日: 2027-01-08。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 75,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12567",
+      "detectedAtJst": "2026-12-18T00:54:17+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12567"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12567",
+        "title": "＝LOVE in TOKYO DOME「全ては＝LOVE」グッズ事前販売 追加受付のお知らせ",
+        "sourceName": "＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12567",
+        "publishedDate": "2026-12-17",
+        "year": 2026,
+        "category": "テレビ・ラジオ",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "テレビ・ラジオ"
+        ],
+        "description": "＝LOVE公式サイト発表（2026-12-17）。放送・開催日: 2027-01-08。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "tv",
+        "verified": true,
+        "lastCheckedAt": "2026-12-18T00:54:17+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
     {
       "articleId": "auto-20261205-921caab8f9b3",
       "title": "“しょこみん”＝LOVE瀧脇笙古＆髙松瞳、ディズニー作品イメージの浴衣姿で登場 息ピッタリな奇跡も「バディですね！」",
