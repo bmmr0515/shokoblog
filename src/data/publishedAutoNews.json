@@ -1,5 +1,68 @@
 [
   {
+    "id": "auto-equal-love-news-12570",
+    "title": "【出演情報】NHK総合「おはよう日本」※＝LOVE",
+    "sourceName": "NHK総合 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12570",
+    "publishedDate": "2026-12-18",
+    "year": 2026,
+    "category": "インタビュー",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "インタビュー"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-18）。放送・開催日: 2026-12-25（05:00〜07:45 ※07:00台 インタビュー出演）／放送局・媒体: NHK総合／出演: ＝LOVE※放送内容は予告なく変更になる場合がございます。。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "interview",
+    "verified": true,
+    "lastCheckedAt": "2026-12-19T00:52:24+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
+    "id": "auto-equal-love-news-12574",
+    "title": "【出演情報】テレビ朝日(関東地区のみ)「とっておきのクリスマスプレゼント！GIFT ～Girls Idol Festival Tokyo～ ダイジェスト」※＝LOVE",
+    "sourceName": "テレビ朝日 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12574",
+    "publishedDate": "2026-12-18",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-18）。放送・開催日: 2026-12-25（24:40～）／放送局・媒体: テレビ朝日／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-19T00:52:24+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
+    "id": "auto-equal-love-news-12568",
+    "title": "＝LOVE DOME LIVE in NAGOYA「全ては＝LOVE」一般先行チケット受付開始のお知らせ",
+    "sourceName": "＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12568",
+    "publishedDate": "2026-12-18",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-18）。放送・開催日: 2027-02-24。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-19T00:52:24+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
     "id": "auto-equal-love-news-12561",
     "title": "【出演情報】日本テレビ系「ぐるぐるナインティナイン年末SP」※＝LOVE",
     "sourceName": "日本テレビ系 / ＝LOVE Official",
