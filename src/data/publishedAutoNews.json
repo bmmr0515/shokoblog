@@ -1,5 +1,47 @@
 [
   {
+    "id": "auto-equal-love-news-12569",
+    "title": "＝LOVE in TOKYO DOME「全ては＝LOVE」開催記念 三井アウトレットパーク・ららぽーとコラボレーション詳細のお知らせ",
+    "sourceName": "＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12569",
+    "publishedDate": "2026-12-18",
+    "year": 2026,
+    "category": "ニュース",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "ニュース"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-18）。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "official",
+    "verified": true,
+    "lastCheckedAt": "2026-12-19T10:52:03+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
+    "id": "auto-equal-love-schedule-12282",
+    "title": "【発売日】＝LOVE STADIUM LIVE「Beyond \"KYUN\"♡」 映像商品",
+    "sourceName": "＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/schedule/detail/12282",
+    "publishedDate": "2026-12-19",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ"
+    ],
+    "description": "＝LOVE公式スケジュール掲載。放送・発売日: 2026-12-23。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-19T10:52:03+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
     "id": "auto-equal-love-news-12570",
     "title": "【出演情報】NHK総合「おはよう日本」※＝LOVE",
     "sourceName": "NHK総合 / ＝LOVE Official",
