@@ -1,5 +1,48 @@
 [
   {
+    "id": "auto-equal-love-news-12512",
+    "title": "【掲載情報】光文社「FLASH」※瀧脇笙古",
+    "sourceName": "光文社 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12512",
+    "publishedDate": "2026-12-19",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ",
+      "FLASH"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-19）。放送・開催日: 2026-12-22／放送局・媒体: 光文社／出演: 瀧脇笙古。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-20T00:04:52+09:00",
+    "isFeatured": true,
+    "isHighlight": true
+  },
+  {
+    "id": "auto-equal-love-news-12563",
+    "title": "【出演情報】カンテレ・フジテレビ系「さんまのまんま 43年目突入！大新年会SP」※＝LOVE",
+    "sourceName": "カンテレ・フジテレビ系 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12563",
+    "publishedDate": "2026-12-19",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-19）。放送・開催日: 2027-01-02（15:40〜18:25）／放送局・媒体: カンテレ・フジテレビ系／出演: ＝LOVE番組。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-20T00:04:52+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
     "id": "auto-equal-love-news-12569",
     "title": "＝LOVE in TOKYO DOME「全ては＝LOVE」開催記念 三井アウトレットパーク・ららぽーとコラボレーション詳細のお知らせ",
     "sourceName": "＝LOVE Official",
