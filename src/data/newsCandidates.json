@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-20T10:39:49+09:00",
+  "lastRunAtJst": "2026-12-21T00:20:37+09:00",
   "candidates": [
+    {
+      "articleId": "auto-20261220-5c6f288351cb",
+      "title": "#もうこれ以上泣かせちゃイヤ 😢💛 #イコールラブ #イコラブ #瀧脇笙古 | TikTok",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9HQUd2eU9ScGtScTNwa3Jya3JjT2xXWDJYUnBUS0xvZ0FyYk93aWdiUXRPVXhta0swUS1J",
+      "sourceName": "Howl.link",
+      "publishedAt": "2026-12-20",
+      "eventDate": null,
+      "summary": "Howl.linkによる報道（公開日: 2026-12-20）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-21T00:20:37+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 一次検証済み(verified)ではないため保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9HQUd2eU9ScGtScTNwa3Jya3JjT2xXWDJYUnBUS0xvZ0FyYk93aWdiUXRPVXhta0swUS1J"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-20261220-40b50366b8cf",
       "title": "ＬＯＶＥ・瀧脇笙古、カチモリヘア×肩出し姿で魅了「あの、好きです」「綺麗でかわいい〜！」「本当に好きすぎる」（スポーツ報知）",
