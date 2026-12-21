@@ -1,7 +1,51 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-21T00:20:37+09:00",
+  "lastRunAtJst": "2026-12-22T04:14:36+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-news-12577",
+      "title": "【出演情報】TBS系「CDTVライブ！ライブ！年越しカウントダウンFes.2026→2027」※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12577",
+      "sourceName": "TBS系 / ＝LOVE Official",
+      "publishedAt": "2026-12-21",
+      "eventDate": "2026-12-31",
+      "summary": "＝LOVE公式サイト発表（2026-12-21）。放送・開催日: 2026-12-31（23:45～）／放送局・媒体: TBS系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 80,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12577",
+      "detectedAtJst": "2026-12-22T04:14:36+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12577"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12577",
+        "title": "【出演情報】TBS系「CDTVライブ！ライブ！年越しカウントダウンFes.2026→2027」※＝LOVE",
+        "sourceName": "TBS系 / ＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12577",
+        "publishedDate": "2026-12-21",
+        "year": 2026,
+        "category": "テレビ・ラジオ",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "テレビ・ラジオ",
+          "CDTVライブ！ライブ！"
+        ],
+        "description": "＝LOVE公式サイト発表（2026-12-21）。放送・開催日: 2026-12-31（23:45～）／放送局・媒体: TBS系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "tv",
+        "verified": true,
+        "lastCheckedAt": "2026-12-22T04:14:36+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
     {
       "articleId": "auto-20261220-5c6f288351cb",
       "title": "#もうこれ以上泣かせちゃイヤ 😢💛 #イコールラブ #イコラブ #瀧脇笙古 | TikTok",
