@@ -1,7 +1,53 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-22T12:40:07+09:00",
+  "lastRunAtJst": "2026-12-24T01:45:09+09:00",
   "candidates": [
+    {
+      "articleId": "auto-20261223-0c8a4a4d239f",
+      "title": "LOVE瀧脇笙古、カチモリヘアの肩出し衣装ショット公開「ラインが綺麗すぎる」「天使かと思った」と反響（モデルプレス）",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5kY016YWNUMXp0aE5EY2t6cVhIS1JLU0pXa1VZOEdKdnRjMnpRazZGR01qYUxmV1NITE13eFFBNHUwNTh1cTlrdnFNYzUxT0FQOUMwZTJ0LWVfS0psRXJjaVFmS1M4UG9zeWdjcURLV01ScjlfNWdEbGRkZm5ab28",
+      "sourceName": "Yahoo!ニュース",
+      "publishedAt": "2026-12-23",
+      "eventDate": null,
+      "summary": "Yahoo!ニュースによる報道（公開日: 2026-12-23）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-24T01:45:09+09:00",
+      "verificationNotes": "SNS発の報道記事のため、本人公式Instagram/Xの該当投稿を運営者が目視確認したうえで公開可否を判断してください（自動公開下書きには未反映）（保留理由: 一次検証済み(verified)ではないため保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMif0FVX3lxTE5kY016YWNUMXp0aE5EY2t6cVhIS1JLU0pXa1VZOEdKdnRjMnpRazZGR01qYUxmV1NITE13eFFBNHUwNTh1cTlrdnFNYzUxT0FQOUMwZTJ0LWVfS0psRXJjaVFmS1M4UG9zeWdjcURLV01ScjlfNWdEbGRkZm5ab28"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-equal-love-news-12580",
+      "title": "＝LOVE in TOKYO DOME「全ては＝LOVE」開催記念 東京ドームシティコラボレーション決定！",
+      "category": "公式情報",
+      "sourceUrl": "https://equal-love.jp/news/detail/12580",
+      "sourceName": "＝LOVE Official",
+      "publishedAt": "2026-12-23",
+      "eventDate": null,
+      "summary": "＝LOVE公式サイト発表（2026-12-23）。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-eqlove-tokyodome-fc-20261026",
+      "relevanceScore": 75,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12580",
+      "detectedAtJst": "2026-12-24T01:45:09+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12580"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-20261219-7dbc54a3feb3",
       "title": "LOVEの瀧脇笙古＆山本杏奈が「プロ野球ニュース」木曜MCに就任！「自分が好きな野球の楽しさを伝えたい」",
