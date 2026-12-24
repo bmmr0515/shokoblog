@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-24T01:45:09+09:00",
+  "lastRunAtJst": "2026-12-24T12:00:04+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-news-12583",
+      "title": "【出演情報】日本テレビ系「発表！今年イチバン聴いた歌〜年間ミュージックアワード2026〜」※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12583",
+      "sourceName": "日本テレビ系 / ＝LOVE Official",
+      "publishedAt": "2026-12-24",
+      "eventDate": "2026-12-28",
+      "summary": "＝LOVE公式サイト発表（2026-12-24）。放送・開催日: 2026-12-28（17:30〜22:54）／放送局・媒体: 日本テレビ系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "auto-equal-love-news-12528",
+      "relevanceScore": 80,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12583",
+      "detectedAtJst": "2026-12-24T12:00:04+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12583"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-20261223-0c8a4a4d239f",
       "title": "LOVE瀧脇笙古、カチモリヘアの肩出し衣装ショット公開「ラインが綺麗すぎる」「天使かと思った」と反響（モデルプレス）",
