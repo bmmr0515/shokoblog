@@ -1,7 +1,97 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-25T11:53:01+09:00",
+  "lastRunAtJst": "2026-12-26T01:42:09+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-schedule-12603",
+      "title": "NHK総合「Venue101」再放送※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/schedule/detail/12603",
+      "sourceName": "NHK総合 / ＝LOVE Official",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-29",
+      "summary": "＝LOVE公式スケジュール掲載。放送・発売日: 2026-12-29（23:38～24:08 ※再放送）／放送局・出版社: NHK総合／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 80,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_schedule",
+      "sourceArticleId": "equal-love-schedule:12603",
+      "detectedAtJst": "2026-12-26T01:42:09+09:00",
+      "verificationNotes": "＝LOVE公式SCHEDULE詳細ページを直接取得し一次情報で確認済み（区分: ＝LOVE全体）",
+      "evidenceUrls": [
+        "https://equal-love.jp/schedule/detail/12603"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-schedule-12603",
+        "title": "NHK総合「Venue101」再放送※＝LOVE",
+        "sourceName": "NHK総合 / ＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/schedule/detail/12603",
+        "publishedDate": "2026-12-26",
+        "year": 2026,
+        "category": "テレビ・ラジオ",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "テレビ・ラジオ",
+          "Venue101"
+        ],
+        "description": "＝LOVE公式スケジュール掲載。放送・発売日: 2026-12-29（23:38～24:08 ※再放送）／放送局・出版社: NHK総合／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "tv",
+        "verified": true,
+        "lastCheckedAt": "2026-12-26T01:42:09+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
+    {
+      "articleId": "auto-20261224-38d0baf2d22f",
+      "title": "しょこのデコ出しどうですか〜？？🎅 #イコラブ #瀧脇笙古 | TikTok",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5LMElJQmc4SG42ZmhIWV95Y1NQZWQyeWZtQTNWNGxlWnZMbFQ3QUZSU3lJYWlQZHFSYWZV",
+      "sourceName": "Howl.link",
+      "publishedAt": "2026-12-24",
+      "eventDate": null,
+      "summary": "Howl.linkによる報道（公開日: 2026-12-24）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "pending_review",
+      "duplicateOf": null,
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-26T01:42:09+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 一次検証済み(verified)ではないため保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5LMElJQmc4SG42ZmhIWV95Y1NQZWQyeWZtQTNWNGxlWnZMbFQ3QUZSU3lJYWlQZHFSYWZV"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-equal-love-news-12602",
+      "title": "【出演情報】NHK総合「Venue101」※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12602",
+      "sourceName": "NHK総合 / ＝LOVE Official",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-12",
+      "summary": "＝LOVE公式サイト発表（2026-12-25）。放送・開催日: 2026-12-12／放送局・媒体: NHK総合／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-nhk-venue101-20261205",
+      "relevanceScore": 80,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12602",
+      "detectedAtJst": "2026-12-26T01:42:09+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12602"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-equal-love-news-12600",
       "title": "【出演情報】テレビ朝日系「MUSIC STATION SUPER LIVE 2026」※＝LOVE",
