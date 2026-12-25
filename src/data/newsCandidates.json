@@ -1,7 +1,76 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-25T01:39:11+09:00",
+  "lastRunAtJst": "2026-12-25T11:53:01+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-news-12600",
+      "title": "【出演情報】テレビ朝日系「MUSIC STATION SUPER LIVE 2026」※＝LOVE",
+      "category": "テレビ・ラジオ",
+      "sourceUrl": "https://equal-love.jp/news/detail/12600",
+      "sourceName": "テレビ朝日系 / ＝LOVE Official",
+      "publishedAt": "2026-12-25",
+      "eventDate": "2026-12-25",
+      "summary": "＝LOVE公式サイト発表（2026-12-25）。放送・開催日: 2026-12-25（16:30～23:10）／放送局・媒体: テレビ朝日系／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-mstation-superlive-20261127",
+      "relevanceScore": 80,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12600",
+      "detectedAtJst": "2026-12-25T11:53:01+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12600"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-20261225-2669603c0d0d",
+      "title": "＝LOVE（イコールラブ）/ それでは聴いてください #08 瀧脇笙古×音嶋莉沙 ＜後篇＞『恋、はじめました。』",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE0xX1Q0NWpuNjRXZUt5LUJsbGUwLU95SXJNNVRIVGJ2OGwxVVlORm01TkhxZWp0aDAyMDU0",
+      "sourceName": "Howl.link",
+      "publishedAt": "2026-12-25",
+      "eventDate": null,
+      "summary": "Howl.linkによる報道（公開日: 2026-12-25）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "auto-youtube-oT5iyD1oXRs",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-25T11:53:01+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMiO0FVX3lxTE0xX1Q0NWpuNjRXZUt5LUJsbGUwLU95SXJNNVRIVGJ2OGwxVVlORm01TkhxZWp0aDAyMDU0"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-20261225-ac105b1a525e",
+      "title": "＝LOVE（イコールラブ）/ それでは聴いてください #07 音嶋莉沙×瀧脇笙古 ＜前篇＞『とくべチュ、して』",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE95UF9zeDBoUEJ4YWo3S3BQbEt6bVZfcnR6S2JTREdLN0libkJybTlkdUFEM3ZRM3FrYWZV",
+      "sourceName": "Howl.link",
+      "publishedAt": "2026-12-25",
+      "eventDate": null,
+      "summary": "Howl.linkによる報道（公開日: 2026-12-25）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "auto-youtube-BDkp-PTfBUw",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-25T11:53:01+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMiO0FVX3lxTE95UF9zeDBoUEJ4YWo3S3BQbEt6bVZfcnR6S2JTREdLN0libkJybTlkdUFEM3ZRM3FrYWZV"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-youtube-oT5iyD1oXRs",
       "title": "＝LOVE（イコールラブ）/ それでは聴いてください #08 瀧脇笙古×音嶋莉沙 ＜後篇＞『恋、はじめました。』",
