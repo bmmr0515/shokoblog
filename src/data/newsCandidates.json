@@ -1,7 +1,77 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-26T11:44:20+09:00",
+  "lastRunAtJst": "2026-12-27T00:46:23+09:00",
   "candidates": [
+    {
+      "articleId": "auto-youtube-owmcci6KuGU",
+      "title": "＝LOVE（イコールラブ）/『とくべチュ、して ～X'mas ver.～』『ラブソングに襲われる ～X'mas ver.～』2026.12.14 TBS系 CDTVライブ！ライブ！【期間限定公開】",
+      "category": "YouTube",
+      "sourceUrl": "https://www.youtube.com/watch?v=owmcci6KuGU",
+      "sourceName": "＝LOVE（イコールラブ）公式チャンネル",
+      "publishedAt": "2026-12-26",
+      "eventDate": "2026-12-26",
+      "summary": "＝LOVE公式YouTubeチャンネルで公開された公式動画（公開日: 2026-12-26）。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 75,
+      "subjectScope": "group_all",
+      "sourceKind": "youtube_official_rss",
+      "sourceArticleId": "youtube:owmcci6KuGU",
+      "detectedAtJst": "2026-12-27T00:46:23+09:00",
+      "verificationNotes": "＝LOVE公式YouTubeチャンネルRSS（一次公開フィード）から取得（区分: ＝LOVE全体）",
+      "evidenceUrls": [
+        "https://www.youtube.com/watch?v=owmcci6KuGU"
+      ],
+      "draftLinkItem": {
+        "id": "auto-youtube-owmcci6KuGU",
+        "title": "＝LOVE（イコールラブ）/『とくべチュ、して ～X'mas ver.～』『ラブソングに襲われる ～X'mas ver.～』2026.12.14 TBS系 CDTVライブ！ライブ！【期間限定公開】",
+        "sourceName": "＝LOVE（イコールラブ）公式チャンネル",
+        "channelName": "＝LOVE（イコールラブ）公式チャンネル",
+        "sourceURL": "https://www.youtube.com/watch?v=owmcci6KuGU",
+        "publishedDate": "2026-12-26",
+        "year": 2026,
+        "category": "YouTube",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "YouTube",
+          "CDTVライブ！ライブ！"
+        ],
+        "description": "＝LOVE公式YouTubeチャンネルで公開された公式動画（公開日: 2026-12-26）。",
+        "thumbnailURL": "https://i.ytimg.com/vi/owmcci6KuGU/hqdefault.jpg",
+        "contentType": "youtube",
+        "youtubeURL": "https://www.youtube.com/watch?v=owmcci6KuGU",
+        "videoId": "owmcci6KuGU",
+        "verified": true,
+        "lastCheckedAt": "2026-12-27T00:46:23+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
+    {
+      "articleId": "auto-20261226-b7a273b5e81b",
+      "title": "【画像】「20代後半に仕事がなくなった」相川七瀬、＝LOVE・瀧脇笙古に説いた芸能活動の覚悟「やめたい、は口にしちゃいけない」 - ライブドアニュース",
+      "category": "公式情報",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5TVWlFME1HT0xQaXlfSWRSVFlSaC13cWJEeDhpN2lfdEwzU2tQa0xLNnc1LUE3Tk94cEIwcWkyeXZxbU9WWVFGMy1aZ1dmbzZOSFZ2R01SRVFPaDFFdW15dkJPdnVEMXVJdW9LOWxrRVVaUk9zZGhodWU3Q2Y",
+      "sourceName": "ライブドアニュース",
+      "publishedAt": "2026-12-26",
+      "eventDate": null,
+      "summary": "ライブドアニュースによる報道（公開日: 2026-12-26）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-smartflash-interview-20261205",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-27T00:46:23+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMifEFVX3lxTE5TVWlFME1HT0xQaXlfSWRSVFlSaC13cWJEeDhpN2lfdEwzU2tQa0xLNnc1LUE3Tk94cEIwcWkyeXZxbU9WWVFGMy1aZ1dmbzZOSFZ2R01SRVFPaDFFdW15dkJPdnVEMXVJdW9LOWxrRVVaUk9zZGhodWU3Q2Y"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-20261226-6abe12b82833",
       "title": "「20代後半に仕事がなくなった」相川七瀬、＝LOVE・瀧脇笙古に説いた芸能活動の覚悟「やめたい、は口にしちゃいけない」",
