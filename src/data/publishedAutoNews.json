@@ -1,5 +1,48 @@
 [
   {
+    "id": "auto-equal-love-news-12630",
+    "title": "【出演情報】NHK総合「まもなく紅白！今年もすごいぞスペシャル2026」※＝LOVE",
+    "sourceName": "NHK総合 / ＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12630",
+    "publishedDate": "2026-12-28",
+    "year": 2026,
+    "category": "テレビ・ラジオ",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "テレビ・ラジオ",
+      "NHK紅白歌合戦"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-28）。放送・開催日: 2026-12-31（第一部：17:00〜18:00 第二部：18:05〜18:50）／放送局・媒体: NHK総合／出演: ＝LOVE。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "tv",
+    "verified": true,
+    "lastCheckedAt": "2026-12-29T05:11:52+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
+    "id": "auto-equal-love-news-12596",
+    "title": "＝LOVE in TOKYO DOME「全ては＝LOVE」配信チケット発売のお知らせ",
+    "sourceName": "＝LOVE Official",
+    "sourceURL": "https://equal-love.jp/news/detail/12596",
+    "publishedDate": "2026-12-28",
+    "year": 2026,
+    "category": "ニュース",
+    "tags": [
+      "＝LOVE",
+      "瀧脇笙古",
+      "ニュース"
+    ],
+    "description": "＝LOVE公式サイト発表（2026-12-28）。詳細は公式出典ページをご確認ください。",
+    "thumbnailURL": "/images/logo.png",
+    "contentType": "official",
+    "verified": true,
+    "lastCheckedAt": "2026-12-29T05:11:52+09:00",
+    "isFeatured": false,
+    "isHighlight": false
+  },
+  {
     "id": "auto-equal-love-news-12611",
     "title": "【出演情報】NHK-FM「ミュージックライン 紅白スペシャル」 ※＝LOVE",
     "sourceName": "NHK-FM（全国ネット）※コメント出演 / ＝LOVE Official",
