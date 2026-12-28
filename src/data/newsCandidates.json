@@ -1,7 +1,30 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-28T01:23:29+09:00",
+  "lastRunAtJst": "2026-12-28T11:39:04+09:00",
   "candidates": [
+    {
+      "articleId": "auto-20261226-5000cd4ced36",
+      "title": "「20代後半に仕事がなくなった」相川七瀬、＝LOVE・瀧脇笙古に説いた芸能活動の覚悟「やめたい、は口にしちゃいけない」",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYzQ3b2NTVWUyUl9iSHVCQ3ZnUFV1cWhNRVk3ckVVdWVmeVlmOU05aUhQLWFQaW81am5rejVpeTJSQ2FPTVNoLWZHY05WS21aZTNVT3pQaTA5LWpOWUFSUWp5QXJNeFBIQ0JEV09BZGRid2pCTUo4WmJHc1g1VUQ5VQ",
+      "sourceName": "UQライフ",
+      "publishedAt": "2026-12-26",
+      "eventDate": null,
+      "summary": "UQライフによる報道（公開日: 2026-12-26）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-smartflash-interview-20261205",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-28T11:39:04+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYzQ3b2NTVWUyUl9iSHVCQ3ZnUFV1cWhNRVk3ckVVdWVmeVlmOU05aUhQLWFQaW81am5rejVpeTJSQ2FPTVNoLWZHY05WS21aZTNVT3pQaTA5LWpOWUFSUWp5QXJNeFBIQ0JEV09BZGRid2pCTUo4WmJHc1g1VUQ5VQ"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-equal-love-news-12611",
       "title": "【出演情報】NHK-FM「ミュージックライン 紅白スペシャル」 ※＝LOVE",
