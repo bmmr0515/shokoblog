@@ -1,7 +1,99 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-29T13:33:06+09:00",
+  "lastRunAtJst": "2026-12-30T02:26:16+09:00",
   "candidates": [
+    {
+      "articleId": "auto-20261229-c88282ac775c",
+      "title": "第77回紅白歌合戦・リハーサル＞ポーズを決める＝LOVEの（前列左から）大谷映美里、齋藤樹愛羅、佐々木舞香、野口衣織、髙松瞳、（後列左から）瀧脇笙古、諸橋沙夏、大場花菜、音嶋莉沙、山本杏奈（撮影・尾崎 有希）",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQSlBfRUxJdVNOMFFENFVMSmJlZVpuWDFJeVVucHZFWXJJMVlaVUhBWVR5bUNBc1lfUFYwTDhiWHBiWWpuUHJVTnlMZVJuSDlCQTNfajJ3MDdlU0V6ZElVSF9OTDdQYmRTTjF4blUyQ2lDVVgyZzFhODNiZUplbUUyNHRJNWY1S1RpRzVZYmhiTENVMHdSaFE",
+      "sourceName": "スポニチ Sponichi Annex",
+      "publishedAt": "2026-12-29",
+      "eventDate": null,
+      "summary": "スポニチ Sponichi Annexによる報道（公開日: 2026-12-29）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-nhk-kouhaku-20261113",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-30T02:26:16+09:00",
+      "verificationNotes": "二次報道RSSからの検出のため、一次出典確認後に公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMilgFBVV95cUxQSlBfRUxJdVNOMFFENFVMSmJlZVpuWDFJeVVucHZFWXJJMVlaVUhBWVR5bUNBc1lfUFYwTDhiWHBiWWpuUHJVTnlMZVJuSDlCQTNfajJ3MDdlU0V6ZElVSF9OTDdQYmRTTjF4blUyQ2lDVVgyZzFhODNiZUplbUUyNHRJNWY1S1RpRzVZYmhiTENVMHdSaFE"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-20261228-1f0cc44c9fd4",
+      "title": "相川七瀬、イコラブ瀧脇笙古と笑顔２ショット「仕事の話をこんなに…」に「５回は読みます」",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdy16OGZjUW9VcGxndGNaSlBMM3VHNDhscnVkd0hSVEJRYlppU1hWSWo4d1FXd2Z4ZWJfNnZrQVBNWkkwRXR4NUJXNWRpcEFXNEhzSGFFUFFRN0RnMThfU0VUZm9UMGFEaUNGZXdycEJCQ3RYSHJpdGhGenJoMW1wbEJaNDIyejdUb2pHNlplRnRtUGZDaUpLRmczU0V4djJCV2NTM9IBpAFBVV95cUxOdy16OGZjUW9VcGxndGNaSlBMM3VHNDhscnVkd0hSVEJRYlppU1hWSWo4d1FXd2Z4ZWJfNnZrQVBNWkkwRXR4NUJXNWRpcEFXNEhzSGFFUFFRN0RnMThfU0VUZm9UMGFEaUNGZXdycEJCQ3RYSHJpdGhGenJoMW1wbEJaNDIyejdUb2pHNlplRnRtUGZDaUpLRmczU0V4djJCV2NTMw",
+      "sourceName": "ｄメニューニュース",
+      "publishedAt": "2026-12-28",
+      "eventDate": null,
+      "summary": "ｄメニューニュースによる報道（公開日: 2026-12-28）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-smartflash-interview-20261205",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-30T02:26:16+09:00",
+      "verificationNotes": "SNS発の報道記事のため、本人公式Instagram/Xの該当投稿を運営者が目視確認したうえで公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMipAFBVV95cUxOdy16OGZjUW9VcGxndGNaSlBMM3VHNDhscnVkd0hSVEJRYlppU1hWSWo4d1FXd2Z4ZWJfNnZrQVBNWkkwRXR4NUJXNWRpcEFXNEhzSGFFUFFRN0RnMThfU0VUZm9UMGFEaUNGZXdycEJCQ3RYSHJpdGhGenJoMW1wbEJaNDIyejdUb2pHNlplRnRtUGZDaUpLRmczU0V4djJCV2NTM9IBpAFBVV95cUxOdy16OGZjUW9VcGxndGNaSlBMM3VHNDhscnVkd0hSVEJRYlppU1hWSWo4d1FXd2Z4ZWJfNnZrQVBNWkkwRXR4NUJXNWRpcEFXNEhzSGFFUFFRN0RnMThfU0VUZm9UMGFEaUNGZXdycEJCQ3RYSHJpdGhGenJoMW1wbEJaNDIyejdUb2pHNlplRnRtUGZDaUpLRmczU0V4djJCV2NTMw"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-20261228-5bcd7682c3b5",
+      "title": "相川七瀬、イコラブ瀧脇笙古と笑顔２ショット「仕事の話をこんなに…」に「５回は読みます」",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9nRWc2QWFoZ2h2ekF6Ry1GRUVDdzU0cGg5OWZYSjR3cnNadjkzSVpDanpUMWNvLTFaakltX05CbG5udHV1OUw3NXpxMEFZMkF1dEsteEJsZ3BlUU5meDVRRU1ObF85MGx6RWNDUGdSdjB3d1NLc2Nz0gF_QVVfeXFMTnVHZXp1aTRqMk1aTmM5SDdsRmJjaE1GeFZra1ZTRXpLX21mQWl0MnUzS0ZhSDQyb1ltdjlfRldocG1kaTNhcEEwRWpOVFE4bWZYVkZGN2gybVFMU01FckNHN2tzM3lqakVLYkJYeGVSWkxGX0pKbk5fX3p1OTVEYw",
+      "sourceName": "日刊スポーツ",
+      "publishedAt": "2026-12-28",
+      "eventDate": null,
+      "summary": "日刊スポーツによる報道（公開日: 2026-12-28）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-smartflash-interview-20261205",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-30T02:26:16+09:00",
+      "verificationNotes": "SNS発の報道記事のため、本人公式Instagram/Xの該当投稿を運営者が目視確認したうえで公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMid0FVX3lxTE9nRWc2QWFoZ2h2ekF6Ry1GRUVDdzU0cGg5OWZYSjR3cnNadjkzSVpDanpUMWNvLTFaakltX05CbG5udHV1OUw3NXpxMEFZMkF1dEsteEJsZ3BlUU5meDVRRU1ObF85MGx6RWNDUGdSdjB3d1NLc2Nz0gF_QVVfeXFMTnVHZXp1aTRqMk1aTmM5SDdsRmJjaE1GeFZra1ZTRXpLX21mQWl0MnUzS0ZhSDQyb1ltdjlfRldocG1kaTNhcEEwRWpOVFE4bWZYVkZGN2gybVFMU01FckNHN2tzM3lqakVLYkJYeGVSWkxGX0pKbk5fX3p1OTVEYw"
+      ],
+      "draftLinkItem": null
+    },
+    {
+      "articleId": "auto-20261228-26ee9583de55",
+      "title": "【画像】相川七瀬、イコラブ瀧脇笙古と笑顔２ショット「仕事の話をこんなに…」に「５回は読みます」",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9tOU42b1ZObHZuVHYtRFhWYlNnY0tCWTlISmY1bmhfUXU1UEE3QVZyeFBkRm5mRUU5LWxEQ2hiMDQ2QW5kVkc4UDJZZ0cwX2VMeFBKVFNRZWJ0blFLQXJFUkthX0toZFFUQWtwUmtUZXlDcXg2enpKQW5iZC0",
+      "sourceName": "ライブドアニュース",
+      "publishedAt": "2026-12-28",
+      "eventDate": null,
+      "summary": "ライブドアニュースによる報道（公開日: 2026-12-28）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-smartflash-interview-20261205",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2026-12-30T02:26:16+09:00",
+      "verificationNotes": "SNS発の報道記事のため、本人公式Instagram/Xの該当投稿を運営者が目視確認したうえで公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMifEFVX3lxTE9tOU42b1ZObHZuVHYtRFhWYlNnY0tCWTlISmY1bmhfUXU1UEE3QVZyeFBkRm5mRUU5LWxEQ2hiMDQ2QW5kVkc4UDJZZ0cwX2VMeFBKVFNRZWJ0blFLQXJFUkthX0toZFFUQWtwUmtUZXlDcXg2enpKQW5iZC0"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-20261228-f9fb16a61d47",
       "title": "相川七瀬、イコラブ瀧脇笙古と笑顔２ショット「仕事の話をこんなに…」に「５回は読みます」 (日刊スポーツ)",
