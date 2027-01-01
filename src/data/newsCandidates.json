@@ -1,7 +1,73 @@
 {
   "schemaVersion": 1,
-  "lastRunAtJst": "2026-12-30T02:26:16+09:00",
+  "lastRunAtJst": "2027-01-02T02:37:16+09:00",
   "candidates": [
+    {
+      "articleId": "auto-equal-love-news-12599",
+      "title": "生写真セット(STADIUM LIVE衣装③)・アクリルスタンドキーホルダー(STADIUM LIVE衣装③) 発売！",
+      "category": "公式情報",
+      "sourceUrl": "https://equal-love.jp/news/detail/12599",
+      "sourceName": "＝LOVE Official",
+      "publishedAt": "2027-01-01",
+      "eventDate": null,
+      "summary": "＝LOVE公式サイト発表（2027-01-01）。詳細は公式出典ページをご確認ください。",
+      "verificationStatus": "verified",
+      "reviewStatus": "auto_published",
+      "duplicateOf": null,
+      "relevanceScore": 75,
+      "subjectScope": "group_all",
+      "sourceKind": "equal_love_news",
+      "sourceArticleId": "equal-love-news:12599",
+      "detectedAtJst": "2027-01-02T02:37:16+09:00",
+      "verificationNotes": "＝LOVE公式サイトの一次情報（一覧＋詳細ページ直接取得）で確認済み（区分: ＝LOVE全体）",
+      "evidenceUrls": [
+        "https://equal-love.jp/news/detail/12599"
+      ],
+      "draftLinkItem": {
+        "id": "auto-equal-love-news-12599",
+        "title": "生写真セット(STADIUM LIVE衣装③)・アクリルスタンドキーホルダー(STADIUM LIVE衣装③) 発売！",
+        "sourceName": "＝LOVE Official",
+        "sourceURL": "https://equal-love.jp/news/detail/12599",
+        "publishedDate": "2027-01-01",
+        "year": 2027,
+        "category": "公式情報",
+        "tags": [
+          "＝LOVE",
+          "瀧脇笙古",
+          "公式情報"
+        ],
+        "description": "＝LOVE公式サイト発表（2027-01-01）。詳細は公式出典ページをご確認ください。",
+        "thumbnailURL": "/images/logo.png",
+        "contentType": "official",
+        "verified": true,
+        "lastCheckedAt": "2027-01-02T02:37:16+09:00",
+        "isFeatured": false,
+        "isHighlight": false
+      }
+    },
+    {
+      "articleId": "auto-20261228-4df11c972a20",
+      "title": "相川七瀬、イコラブ瀧脇笙古と笑顔２ショット「仕事の話をこんなに…」に「５回は読みます」",
+      "category": "ニュース",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVGhtNEZZYk9tdVB3MG1LQmlDcmtlT0xJUERXM2hJSnN4d29IYVJLTURBV2NKRVo4SUV4R0twSXRLM2g5amlYNzhKcjJGSFFac1lDb3NNTXJSRF9RbkZpU2d6aGlwOVRGSUE1RXM4TWM4VC05QmRHVVpKcUp4U2stWHNZci1YeUpV0gF_QVVfeXFMTnVHZXp1aTRqMk1aTmM5SDdsRmJjaE1GeFZra1ZTRXpLX21mQWl0MnUzS0ZhSDQyb1ltdjlfRldocG1kaTNhcEEwRWpOVFE4bWZYVkZGN2gybVFMU01FckNHN2tzM3lqakVLYkJYeGVSWkxGX0pKbk5fX3p1OTVEYw",
+      "sourceName": "日刊スポーツ",
+      "publishedAt": "2026-12-28",
+      "eventDate": null,
+      "summary": "日刊スポーツによる報道（公開日: 2026-12-28）。二次報道のため、公開前に一次出典（本人公式SNS投稿や公式発表）の確認が必要です。",
+      "verificationStatus": "needs_verification",
+      "reviewStatus": "update_candidate",
+      "duplicateOf": "link-smartflash-interview-20261205",
+      "relevanceScore": 90,
+      "subjectScope": "shoko_personal",
+      "sourceKind": "google_news_rss",
+      "sourceArticleId": null,
+      "detectedAtJst": "2027-01-02T02:37:16+09:00",
+      "verificationNotes": "SNS発の報道記事のため、本人公式Instagram/Xの該当投稿を運営者が目視確認したうえで公開可否を判断してください（自動公開下書きには未反映）（保留理由: 既存記事の続報のため自動上書きせず保留）",
+      "evidenceUrls": [
+        "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVGhtNEZZYk9tdVB3MG1LQmlDcmtlT0xJUERXM2hJSnN4d29IYVJLTURBV2NKRVo4SUV4R0twSXRLM2g5amlYNzhKcjJGSFFac1lDb3NNTXJSRF9RbkZpU2d6aGlwOVRGSUE1RXM4TWM4VC05QmRHVVpKcUp4U2stWHNZci1YeUpV0gF_QVVfeXFMTnVHZXp1aTRqMk1aTmM5SDdsRmJjaE1GeFZra1ZTRXpLX21mQWl0MnUzS0ZhSDQyb1ltdjlfRldocG1kaTNhcEEwRWpOVFE4bWZYVkZGN2gybVFMU01FckNHN2tzM3lqakVLYkJYeGVSWkxGX0pKbk5fX3p1OTVEYw"
+      ],
+      "draftLinkItem": null
+    },
     {
       "articleId": "auto-20261229-c88282ac775c",
       "title": "第77回紅白歌合戦・リハーサル＞ポーズを決める＝LOVEの（前列左から）大谷映美里、齋藤樹愛羅、佐々木舞香、野口衣織、髙松瞳、（後列左から）瀧脇笙古、諸橋沙夏、大場花菜、音嶋莉沙、山本杏奈（撮影・尾崎 有希）",
